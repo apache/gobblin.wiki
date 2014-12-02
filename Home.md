@@ -1,3 +1,5 @@
+![Gobblin Image](https://github.com/linkedin/gobblin/wiki/Gobblin.png)
+
 Gobblin is an open source unified data ingestion framework to bring significant amount of data from internal data sources (data generated on premise) and external data sources (data sourced from external web sites) into one central repository (HDFS) for analysis.
 
 As companies are moving more and more towards a data-driven decision making business model, increasing number of business products are driven by business insights from data generated both internally on premise or sourced externally from public web sites or web services.  Gobblin is developed to address ingesting those big data with ease:
