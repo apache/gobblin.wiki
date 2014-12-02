@@ -11,6 +11,15 @@ As companies are moving more and more towards a data-driven decision making busi
 * **Ease of operations**: centralized monitoring, enforcement of SLA-s etc;
 * **Ease of use**: self-serve on-boarding of new datasets to minimize time and involvement of engineers.
 
+Features
+--------
+Gobblin supports the following combination of data sources and protocols:
+* The types of data sources: RDBMS, distributed NoSQL, event streams, log files, etc.;
+* The types of data transport protocols: file copies over HTTP or SFTP, JDBC, REST, Kafka, Databus, vendor-specific APIs, etc.;
+* The semantics of the data bundles: increments, appends, full dumps, change stream, etc.;
+* The types of the data flows: batch, streaming.
+
+
 
 
 
