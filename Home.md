@@ -13,13 +13,29 @@ As companies are moving more and more towards a data-driven decision making busi
 
 Features
 --------
+
+Support Matrix
+--------------
+
 Gobblin supports the following combination of data sources and protocols:
 * The types of data sources: RDBMS, distributed NoSQL, event streams, log files, etc.;
 * The types of data transport protocols: file copies over HTTP or SFTP, JDBC, REST, Kafka, Databus, vendor-specific APIs, etc.;
 * The semantics of the data bundles: increments, appends, full dumps, change stream, etc.;
 * The types of the data flows: batch, streaming.
 
+Community
+---------
+* Discussion Group: [Google Gobblin-Users Group](https://groups.google.com/forum/#!forum/gobblin-users)
+* Issue Tracking: [github issue tracking](https://github.com/linkedin/gobblin/issues)
 
+Requirements
+------------
 
+* Java 1.6+
+* Gradle 1.12+
+* Hadoop 1.2.1+ or Hadoop 2.3.0+
 
+Quickstart Guides and Examples
+------------------------------
 
+* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart)
