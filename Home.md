@@ -23,6 +23,11 @@ Gobblin supports the following combination of data sources and protocols:
 * The semantics of the data bundles: increments, appends, full dumps, change stream, etc.;
 * The types of the data flows: batch, streaming.
 
+Quickstart Guides and Examples
+------------------------------
+
+* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart)
+
 Community
 ---------
 * Discussion Group: [Google Gobblin-Users Group](https://groups.google.com/forum/#!forum/gobblin-users)
@@ -34,11 +39,6 @@ Requirements
 * Java 1.6+
 * Gradle 1.12+
 * Hadoop 1.2.1+ or Hadoop 2.3.0+
-
-Quickstart Guides and Examples
-------------------------------
-
-* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart)
 
 Useful Links
 ------------
