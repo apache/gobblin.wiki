@@ -39,3 +39,9 @@ Quickstart Guides and Examples
 ------------------------------
 
 * [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart)
+
+Useful Links
+------------
+
+* [Engineering Blog Post](http://engineering.linkedin.com/data-ingestion/gobblin-big-data-ease)
+* [QCon presentation](http://www.slideshare.net/LinQiao1/gobblin-big-data-with-ease)
