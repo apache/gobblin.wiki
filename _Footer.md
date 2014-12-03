@@ -1,3 +1,1 @@
-* [Documentation](Home)
-* [Source](https://github.com/linkedin/gobblin)
-* [Discussion Group](https://groups.google.com/forum/#!forum/gobblin-users)
+<p align="center"><a href="https://github.com/linkedin/gobblin">Source</a> | <a href="https://github.com/linkedin/gobblin/wiki">Documentation</a> | <a href="https://groups.google.com/forum/#!forum/gobblin-users">Discussion Group</a></p>
