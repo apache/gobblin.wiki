@@ -72,16 +72,16 @@ extract.primary.key.fields | List of columns those will be used as the primary k
 source.querybased.start.value | Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states | 19700101000000 | Y
 source.querybased.partition.interval | Number of hours to pull in each partition | 1 | N
 source.querybased.hour.column | Delta column with hour for hourly extracts (Ex: hour_sk) |   |
-source.querybased.skip.high.watermark.calc | If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source | false |
+source.querybased .skip.high.watermark.calc | If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source | false |
 source.querybased.query | The based query that the extractor should execute |   | N
 source.querybased.hourly.extract | True if hourly extract is required | false |
 source.querybased.extract.type | "snapshot" for the incremental dimension pulls. "append_daily", "append_hourly" and "append_batch" for the append data append_batch for the data with sequence numbers as watermarks |   |
 source.querybased.end.value | The high watermark which this entire job should pull up to. If this is not specified, pull entire data from the table |   | N
-source.querybased.append.max.watermark.limit | max limit of the high watermark for the append data.  CURRENT_DATE - X CURRENT_HOUR - X where X>=1 | CURRENT_DATE for daily extract CURRENT_HOUR for hourly extract |
+source.querybased .append.max.watermark.limit | max limit of the high watermark for the append data.  CURRENT_DATE - X CURRENT_HOUR - X where X>=1 | CURRENT_DATE for daily extract CURRENT_HOUR for hourly extract |
 source.querybased.is.watermark.override | True if this pull should override previous watermark with start.value and end.value. False otherwise. | false |
-source.querybased.low.watermark.backup.secs | Number of seconds that needs to be backup from the previous high watermark. This is to cover late data.  Ex: Set to 3600 to cover 1 hour late data.  | 0 |
+source.querybased .low.watermark.backup.secs | Number of seconds that needs to be backup from the previous high watermark. This is to cover late data.  Ex: Set to 3600 to cover 1 hour late data.  | 0 |
 source.querybased.schema | Database name |   |  source.querybased.fetch.size | Total number of records that needs to be processed(read from source) in each batch |   |
-source.querybased.is.specific.api.active | True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api | false |
+source.querybased .is.specific.api.active | True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api | false |
 
 ### Job/Task Specific Configuration Properties
 Name | Description | Default | Required
@@ -105,8 +105,7 @@ job.jars | Comma-separated list of jar files the job depends on. |   | N
 job.local.files | Comma-separated list of local files the job depends on. |   | N
 job.hdfs.files | Comma-separated list of files on HDFS the job depends on. |   | N
 writer.builder.class | Fully qualified name of the writer builder class. | |
-com.linkedin.uif.writer.AvroDataWriterBuilder | N
-writer.file.path | The relative path under ${writer.staging.dir} and ${writer.output.dir} the writer output is stored. | ${extract.namespace}/${extract.table.name}/${extract.extract.id}_{full|append} | N
+com.linkedin.uif .writer.AvroDataWriterBuilder | N | writer.file.path | The relative path under ${writer.staging.dir} and ${writer.output.dir} the writer output is stored. | ${extract.namespace}/${extract.table.name}/${extract.extract.id}_{full|append} | N
 writer.file.name | The name of the file the writer writes to. | part | Y
 writer.buffer.size | Writer buffer size in bytes. | 4096 | N
 writer.deflate.level | Writer deflate level. | 9 | N
@@ -117,7 +116,7 @@ qualitychecker.task.policies | Comma-separted list of fully qualified names of t
 qualitychecker.task.policy.types | OPTIONAL implies the corresponding class in qualitychecker.task.policies is optional and if it fails the Task will still succeed, FAIL implies that if the corresponding class fails then the Task will fail too. | OPTIONAL | N
 qualitychecker.row.policies | Comma-separted list of fully qualified names of the RowLevelPolicy classes that will run on each record |   | N
 qualitychecker.row.policy.types | OPTIONAL implies the corresponding class in qualitychecker.row.policies is optional and if it fails the Task will still succeed, FAIL implies that if the corresponding class fails then the Task will fail too, ERR_FILE implies that if the record does not pass the test then the record will be written to an error file | OPTIONAL | N
-qualitychecker.row.err.file | Location of the file to write to if one the record fails a qualitychecker.row.policies; this file will only be written to if the policy type is ERR_FILE |   | N
+qualitychecker.row.err.file | Location of the file to write to if one the record fails a qualitychecker.row.policies; | this file will only be written to if the policy type is ERR_FILE |   | N
 data.publisher.type | The fully qualified name of the DataPublisher class to run, is responsible for publishing task data once all Tasks have been completed |   | Y
 converter.csv.json.delimiter | The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex |   | N
 converter.avro.timestamp.format | Source format of the timestamp columns for Avro-related converters. |   | N
