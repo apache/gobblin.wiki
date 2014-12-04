@@ -69,7 +69,7 @@ extract.is.full | True if this pull should treat the data as a full dump of tabl
 source.querybased.watermark.type | The format of the watermark that is used when extracting data from the source. Possible types are timestamp, date, hour, simple | timestamp | Y
 extract.delta.fields | List of columns those will be used as the delta field for the data |   | Y
 extract.primary.key.fields | List of columns those will be used as the primary key for the data |   |
-source.querybased.start.value | Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states | 19700101000000 | Y
+source.querybased.start.value | Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states |  | Y
 source.querybased.partition.interval | Number of hours to pull in each partition | 1 | N
 source.querybased.hour.column | Delta column with hour for hourly extracts (Ex: hour_sk) |   |
 source.querybased .skip.high.watermark.calc | If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source | false |
