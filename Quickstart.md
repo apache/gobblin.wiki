@@ -240,7 +240,7 @@ A pull file for the HelloWorld classes is shown below.
     data.publisher.type=com.linkedin.uif.publisher.BaseDataPublisher
  
     source.files=<Insert location of files to copy>
-For the pull file, there are a few required properties necessary for all jobs. A list of config properties and their meanings can be found here: Gobblin Configuration Properties
+For the pull file, there are a few required properties necessary for all jobs. A list of config properties and their meanings can be found here: [Configuration Properties](Configuration-Properties)
 
 ## Leveraging an Existing Source
 
