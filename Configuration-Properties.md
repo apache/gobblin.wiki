@@ -54,3 +54,31 @@ source.conn.timeout | The timeout set for connecting the source |   | N
 source.conn.private.key | File location of the private key used for key based authentication |   | N
 source.conn.known.hosts | File location of the known hosts used for key based authentication |   | N
 extract.table.name | Table name in Hadoop which is different table name in source. | Source table name |
+
+### FileBasedExtractor Specific Configuration Properties
+Name | Description | Default | Required
+---- | ----------- | ------- | --------
+source.filebased.data.directory | The data directory from which to pull data |   | Y    
+source.filebased.files.to.pull | A list of files to pull - this should be set in the Source class and the extractor will pull the specified files |   | Y      
+
+### QueryBasedExtractor Specific Configuration Properties
+Name | Description | Default | Required
+---- | ----------- | ------- | --------
+extract.table.type | snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables) |   | Y
+extract.is.full | True if this pull should treat the data as a full dump of table from the source, false otherwise | false | N
+source.querybased.watermark.type | The format of the watermark that is used when extracting data from the source. Possible types are timestamp, date, hour, simple | timestamp | Y
+extract.delta.fields | List of columns those will be used as the delta field for the data |   | Y
+extract.primary.key.fields | List of columns those will be used as the primary key for the data |   |
+source.querybased.start.value | Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states | 19700101000000 | Y
+source.querybased.partition.interval | Number of hours to pull in each partition | 1 | N
+source.querybased.hour.column | Delta column with hour for hourly extracts (Ex: hour_sk) |   |
+source.querybased.skip.high.watermark.calc | If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source | false |
+source.querybased.query | The based query that the extractor should execute |   | N
+source.querybased.hourly.extract | True if hourly extract is required | false |
+source.querybased.extract.type | "snapshot" for the incremental dimension pulls. "append_daily", "append_hourly" and "append_batch" for the append data append_batch for the data with sequence numbers as watermarks |   |
+source.querybased.end.value | The high watermark which this entire job should pull up to. If this is not specified, pull entire data from the table |   | N
+source.querybased.append.max.watermark.limit | max limit of the high watermark for the append data.  CURRENT_DATE - X CURRENT_HOUR - X where X>=1 | CURRENT_DATE for daily extract CURRENT_HOUR for hourly extract |
+source.querybased.is.watermark.override | True if this pull should override previous watermark with start.value and end.value. False otherwise. | false |
+source.querybased.low.watermark.backup.secs | Number of seconds that needs to be backup from the previous high watermark. This is to cover late data.  Ex: Set to 3600 to cover 1 hour late data.  | 0 |
+source.querybased.schema | Database name |   |  source.querybased.fetch.size | Total number of records that needs to be processed(read from source) in each batch |   |
+source.querybased.is.specific.api.active | True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api | false |
