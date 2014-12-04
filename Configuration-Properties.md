@@ -1,4 +1,4 @@
-# System Configuration Properties
+## System Configuration Properties
 Name | Description | Default | Required
 ---- | ----------- | ------- | --------
 fs.uri | Default file system URI for all file storage; over-writable by more specific configuration properties. | file:/// | N
@@ -33,3 +33,24 @@ email.user | User name of the sender email account. |   | N
 email.password | User password of the sender email account. |   | N
 email.from | Sender email address. |   | Y
 email.tos | Comma-separated list of recipient email addresses. |   | Y
+
+## Job Configuration Properties
+### Common Extractor Configuration Properties
+Name | Description | Default | Required
+---- | ----------- | ------- | --------
+source.entity | Name of the source entity (i.e. the source table name) that needs to be pulled from the source |   | Y
+source.timezone | Timezone of the data being pulled in by the extractor | PST | Y
+source.max.number.of.partitions | Maximum number of partitions to split this current run across | 20 | N
+source.skip.first.record | True if you want to skip the first record of each data partition | false | N
+extract.namespace | Namespace for the extract data |   | Y
+source.conn.use.proxy.url | The URL of the proxy to connect to when connecting to the source |   | N
+source.conn.use.proxy.port | The port of the proxy to connect to when connecting to the source |   | N
+source.conn.username | The username to authenticate with the source |   | N
+source.conn.password | The password to authenticate with the source |   | N
+source.conn.host | The host URL |   | N
+source.conn.rest.url | Url for rest api rest api authentication |   |
+source.conn.version | Version number of communication protocol |   |
+source.conn.timeout | The timeout set for connecting the source |   | N
+source.conn.private.key | File location of the private key used for key based authentication |   | N
+source.conn.known.hosts | File location of the known hosts used for key based authentication |   | N
+extract.table.name | Table name in Hadoop which is different table name in source. | Source table name |
