@@ -26,75 +26,99 @@ Gobblin isolates its logic into a few plugin points. The most important of these
 #### Source
 ##### com.linkedin.uif.source.workunit.Extractor
     public interface Source<S, D> {
-
+  
       /**
-       * <p>Returns a list of {@link WorkUnit}.  Each {@link WorkUnit} will be used instantiate
-       * a {@link WorkUnitState} and passed to {@link #getExtractor(WorkUnitState)} method.  The
-       * {@link WorkUnit} instance should have all the properties needed by {@link Extractor}
+       * Get a list of {@link WorkUnit}s, each of which is for extracting a portion of the data.
+       *
+       * <p>
+       *   Each {@link WorkUnit} will be used instantiate a {@link WorkUnitState} that gets passed to the
+       *   {@link #getExtractor(WorkUnitState)} method to get an {@link Extractor} for extracting schema
+       *   and data records from the source. The {@link WorkUnit} instance should have all the properties
+       *   needed for the {@link Extractor} to work.
        * </p>
        *
+       * <p>
+       *   Typically the list of {@link WorkUnit}s for the current run is determined by taking into account
+       *   the list of {@link WorkUnit}s from the previous run so data gets extracted incrementally. The
+       *   method {@link SourceState#getPreviousWorkUnitStates} can be used to get the list of {@link WorkUnit}s
+       *   from the previous run.
+       * </p>
+       * 
        * @param state see {@link SourceState}
-       * @return
+       * @return a list of {@link WorkUnit}s
        */
       public abstract List<WorkUnit> getWorkunits(SourceState state);
 
       /**
-       * <p>
-       * Returns the {@link Extractor} instance responsible for doing the actual pulling of
-       * the data.  The {@link Extractor} can use {@link WorkUnitState} for storing values that
-       * will be persisted to the next scheduled run.
-       * </p>
+       * Get an {@link Extractor} based on a given {@link WorkUnitState}.
        *
-       * @param state
-       * @return
-       * @throws IOException
+       * <p>
+       *   The {@link Extractor} returned can use {@link WorkUnitState} to store arbitrary key-value pairs
+       *   that will be persisted to the state store and loaded in the next scheduled job run.
+       * </p>
+       * 
+       * @param state a {@link WorkUnitState} carrying properties needed by the returned {@link Extractor}
+       * @return an {@link Extractor} used to extract schema and data records from the data source
+       * @throws IOException if it fails to create an {@link Extractor}
        */
       public abstract Extractor<S, D> getExtractor(WorkUnitState state) throws IOException;
-
+  
       /**
-       * <p>Called once when the pull job has completed.  Properties added to this instance of
-       * {@link SourceState} will be persisted and available to the next scheduled run through the
-       * call to {@link #getWorkunits(SourceState)}.  If there is no cleanup or reporting required
-       * for a particular implementation of this interface, then it is acceptable to provided a
-       * default implementation of this method.
-       * </p>
+       * Shutdown this {@link Source} instance.
        *
+       * <p>
+       *   This method is called once when the job completes. Properties (key-value pairs) added to the input
+       *   {@link SourceState} instance will be persisted and available to the next scheduled job run through
+       *   the method {@link #getWorkunits(SourceState)}.  If there is no cleanup or reporting required for a
+       *   particular implementation of this interface, then it is acceptable to have a default implementation
+       *   of this method.
+       * </p>
+       * 
        * @param state see {@link SourceState}
        */
       public abstract void shutdown(SourceState state);
     }
+
 
 The Source class is responsible for splitting the work to be done among a series of WorkUnits. The function getWorkunits should construct a series of WorkUnits and assign a subset of the work to be done to each WorkUnit. The next function is getExtractor which will take in one of the WorkUnits defined in getWorkUnits and construct an Extractor object.
 
 #### Extractor
 ##### com.linkedin.uif.source.workunit.Extractor
     public interface Extractor<S, D> extends Closeable {
-
       /**
-       * get schema(Metadata) corresponding to the data records
-       * @return schema
+       * Get the schema (Metadata) of the extracted data records.
+       *
+       * @return schema of the extracted data records
        */
       public S getSchema();
 
       /**
-       * Read a data record from source
+       * Read a data record from the data source.
        *
-       * @throws DataRecordException,IOException if it can't read data record
-       * @return record of type D
+       * <p>
+       *   This method allows data record object reuse through the one passed in if the
+       *   implementation class decides to do so.
+       * </p>
+       *
+       * @param reuse the data record object to be used
+       * @return a data record
+       * @throws DataRecordException if there is problem with the extracted data record
+       * @throws java.io.IOException if there is problem extract a data record from the source
        */
       public D readRecord(D reuse) throws DataRecordException, IOException;
 
       /**
-       * get source record count from source
-       * @return record count
+       * Get the expected source record count.
+       *
+       * @return expected source record count
        */
       public long getExpectedRecordCount();
 
       /**
-       * get calculated high watermark of the current pull
+       * Get the calculated high watermark up to which data records are to be extracted.
        * @return high watermark
        */
-      public long getHighWatermark()
+      public long getHighWatermark();
     }
 
 The Extractor class is created from a WorkUnit and is responsible for connecting to the external data source, getting the schema for the data that will be pulled, and getting the data. The method readRecord will be called by Gobblin until it returns null, in which case the framework assumes that it has read all the data for that Extractor instance. Thus, the extractor acts as in iterator of a subset of the data to be pulled. The extractor class also requires you to implement two more functions: getExpectedRecordCount and getHighWatermark. The record count method should return the number of expected records that this extractor is going to pull, the get high watermark method should return the high watermark for this extractor (e.g. it should return some value that represents up to what point in the Source this extractor will pull data).
