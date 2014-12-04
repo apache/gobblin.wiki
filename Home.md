@@ -11,9 +11,6 @@ As companies are moving more and more towards a data-driven decision making busi
 * **Ease of operations**: centralized monitoring, enforcement of SLA-s etc;
 * **Ease of use**: self-serve on-boarding of new datasets to minimize time and involvement of engineers.
 
-Features
---------
-
 Support Matrix
 --------------
 
