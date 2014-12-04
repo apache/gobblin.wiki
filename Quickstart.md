@@ -98,6 +98,150 @@ The Source class is responsible for splitting the work to be done among a series
     }
 
 The Extractor class is created from a WorkUnit and is responsible for connecting to the external data source, getting the schema for the data that will be pulled, and getting the data. The method readRecord will be called by Gobblin until it returns null, in which case the framework assumes that it has read all the data for that Extractor instance. Thus, the extractor acts as in iterator of a subset of the data to be pulled. The extractor class also requires you to implement two more functions: getExpectedRecordCount and getHighWatermark. The record count method should return the number of expected records that this extractor is going to pull, the get high watermark method should return the high watermark for this extractor (e.g. it should return some value that represents up to what point in the Source this extractor will pull data).
+
+### HelloWorld Extractor and Source
+Gobblin has a HelloWorld Extractor and Source that shows a provides a simple implementation of reading and writing Avro files. The full code for the HelloWorldSource class can be found below.
+#### com.linkedin.uif.helloworld.source.HelloWorldSource
+    public class HelloWorldSource implements Source<String, String> {
+        private static final String SOURCE_FILE_LIST_KEY = "source.files";
+        private static final String SOURCE_FILE_KEY = "source.file";
+        private static final Splitter SPLITTER = Splitter.on(",")
+                .omitEmptyStrings()
+                .trimResults();
+
+        @Override
+        public List<WorkUnit> getWorkunits(SourceState state) {
+            Extract extract1 = new Extract(state, TableType.SNAPSHOT_ONLY,
+                               state.getProp(ConfigurationKeys.EXTRACT_NAMESPACE_NAME_KEY), "TestTable1");
+
+            Extract extract2 = new Extract(state, TableType.SNAPSHOT_ONLY,
+                               state.getProp(ConfigurationKeys.EXTRACT_NAMESPACE_NAME_KEY), "TestTable2");
+
+            String sourceFileList = state.getProp(SOURCE_FILE_LIST_KEY);
+            List<WorkUnit> workUnits = Lists.newArrayList();
+
+            List<String> list = SPLITTER.splitToList(sourceFileList);
+
+            for (int i = 0; i < list.size(); i++) {
+                WorkUnit workUnit = new WorkUnit(state, i % 2 == 0 ? extract1 : extract2);
+                workUnit.setProp(SOURCE_FILE_KEY, list.get(i));
+                workUnits.add(workUnit);
+            }
+            return workUnits;
+        }
+
+        @Override
+        public Extractor<String, String> getExtractor(WorkUnitState state) {
+            return new TestExtractor(state);
+        }
+
+        @Override
+        public void shutdown(SourceState state) {
+            // Do nothing
+        }
+    }
+The Source class creates a list of two WorkUnits for Gobblin to execute and returns them as a list. In order to construct the WorkUnits an Extract object needs to be created. An Extract object represents all the attributes necessary to pull a subset of the data. These properties include:
+
+1. TableType: The type of data being pulled; is it append only data (fact tables), snapshot + append data (dimension tables), or snapshot only data
+2. Namespace: A dot separated namespace path
+3. Table: Entity name
+
+The Source class is also paired with a pull file (shown below), note that the Source class has access to all key-value pairs created in the pull file. The getExtractor method has a very simple implementation - given a WorkUnitState it creates and returns a TestExtractor object. The code for TestExtractor is shown below.
+
+#### com.linkedin.uif.helloworld.extractor.HelloWorldExtractor
+    public class HelloWorldExtractor implements Extractor<String, String> {
+        private static final Logger log = LoggerFactory.getLogger(HelloWorldExtractor.class);
+        private static final String SOURCE_FILE_KEY = "source.file";
+
+        // Test Avro Schema
+        private static final String AVRO_SCHEMA =
+                "{\"namespace\": \"example.avro\",\n" +
+                " \"type\": \"record\",\n" +
+                " \"name\": \"User\",\n" +
+                " \"fields\": [\n" +
+                "     {\"name\": \"name\", \"type\": \"string\"},\n" +
+                "     {\"name\": \"favorite_number\",  \"type\": \"int\"},\n" +
+                "     {\"name\": \"favorite_color\", \"type\": \"string\"}\n" +
+                " ]\n" +
+                "}";
+
+        private static final int TOTAL_RECORDS = 1000;
+        private DataFileReader<GenericRecord> dataFileReader;
+
+        public HelloWorldExtractor(WorkUnitState workUnitState) {
+            Schema schema = new Schema.Parser().parse(AVRO_SCHEMA);
+            Path sourceFile = new Path(workUnitState.getWorkunit().getProp(SOURCE_FILE_KEY));
+
+            log.info("Reading from source file " + sourceFile);
+            DatumReader<GenericRecord> datumReader = new GenericDatumReader<GenericRecord>(schema);
+
+            try {
+                URI uri = URI.create(workUnitState.getProp(ConfigurationKeys.FS_URI_KEY, ConfigurationKeys.LOCAL_FS_URI));
+                FileSystem fs = FileSystem.get(uri, new Configuration());
+                fs.makeQualified(sourceFile);
+                this.dataFileReader = new DataFileReader<GenericRecord>(
+                                      new FsInput(sourceFile,
+                                      new Configuration()), datumReader);
+            } catch (IOException ioe) {
+                log.error("Failed to read the source file " + sourceFile, ioe);
+            }
+        }
+
+        @Override
+        public String getSchema() {
+            return AVRO_SCHEMA;
+        }
+
+        @Override
+        public String readRecord() {
+            if (this.dataFileReader == null) {
+                return null;
+            }
+            if (this.dataFileReader.hasNext()) {
+                return this.dataFileReader.next().toString();
+            }
+            return null;
+        }
+
+        @Override
+        public void close() throws IOException {
+            try {
+                this.dataFileReader.close();
+            } catch (IOException ioe) {
+                log.error("Error while closing avro file reader", ioe);
+            }
+        }
+
+        @Override
+        public long getExpectedRecordCount() {
+            return TOTAL_RECORDS;
+        }
+
+        @Override
+        public long getHighWatermark()
+        {
+          return 0;
+        }
+    }
+This extractor opens up an Avro file and creates a FileReader over the file. The FileReader object implements the Iterator interface, so the readRecord method becomes very simple. It queries the FileReader to see if has more records, if it does it returns the next record, if not it returns null. The schema is defined in line, but it can open up a connection to the Source and fetch the schema for the Entity that is being pulled. The expected record count is also defined in line, but once again the extractor can pull the value from the Source (e.g. SELECT COUNT() FROM EntityName).
+
+A pull file for the HelloWorld classes is shown below.
+#### helloworld.pull
+    job.name=HelloWorldFilePull
+    job.group=HelloWorldJobs
+    job.description=Simple job to pull move files
+ 
+    source.class=com.linkedin.uif.helloworld.source.HelloWorldSource
+ 
+    writer.destination.type=HDFS
+    writer.output.format=AVRO
+    writer.fs.uri=file://localhost/
+ 
+    data.publisher.type=com.linkedin.uif.publisher.BaseDataPublisher
+ 
+    source.files=<Insert location of files to copy>
+For the pull file, there are a few required properties necessary for all jobs. A list of config properties and their meanings can be found here: Gobblin Configuration Properties
+
 ## Leveraging an Existing Source
 
 Extending the Framework
