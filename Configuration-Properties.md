@@ -62,6 +62,8 @@ source.filebased.data.directory | The data directory from which to pull data |  
 source.filebased.files.to.pull | A list of files to pull - this should be set in the Source class and the extractor will pull the specified files |   | Y      
 
 ### QueryBasedExtractor Specific Configuration Properties
+The following table lists the query based extractor configuration properties:                               
+
 Name | Description | Default | Required
 ---- | ----------- | ------- | --------
 extract.table.type | snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables) |   | Y
