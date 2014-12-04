@@ -242,10 +242,68 @@ A pull file for the HelloWorld classes is shown below.
     source.files=<Insert location of files to copy>
 For the pull file, there are a few required properties necessary for all jobs. A list of config properties and their meanings can be found here: [Configuration Properties](Configuration-Properties)
 
+### Extending Protocol Specific Classes
+While any user is free to directly extend the Source and Extractor class, Gobblin also supports Extractors that implement commonly used protocols. These protocols fall into a few major categories (e.g. QueryBasedExtractor, FileBasedExtractor, etc.). Gobblin currently contains implementations of RestApiExtractor and SftpExtractor and the user is free to extend both of these classes in order to take advantage of existing implementations of both the protocols. For example, if a new data source extracts data using a REST service then the RestApiExtractor can easily be extended, which avoids the need to re-implement any REST logic. The layout of the classes is depicted below.
+    Extractor.java
+        QueryBasedExtractor.java
+            RestApiExtractor.java
+                SalesforceExtractor.java
+            JdbcExtractor.java
+                TeradataExtractor.java
+        FileBasedExtractor.java
+            SftpExtractor.java
+                ResponsysExtractor.java
+
 ## Leveraging an Existing Source
+Once you have your source and extractor class, it is time to create some "pull" files to run the job. A pull file is a list of user specified configuration properties that are fed into the framework. Each WorkUnit has access to each key-value pair in the pull file, this allows the user to pass in Source specific parameters to the framework. An example of a production pull file is below.
+    # Job parameters
+    job.name=Salesforce_Contact
+    job.group=Salesforce_Core
+    job.description=Job to pull data from Contact table
+    job.schedule=0 0 0/1 * * ?
+
+    # Converter parameters
+    converter.classes=com.linkedin.uif.converter.avro.JsonIntermediateToAvroConverter,com.linkedin.uif.converter.LumosAttributesConverter
+    converter.avro.timestamp.format=yyyy-MM-dd'T'HH:mm:ss.SSS'Z',yyyy-MM-dd'T'HH:mm:ss.000+0000
+    converter.avro.date.format=yyyy-MM-dd
+    converter.avro.time.format=HH:mm:ss
+
+    # Writer parameters
+    writer.destination.type=HDFS
+    writer.output.format=AVRO
+    writer.fs.uri=file://localhost/
+
+    # Quality Checker and Publisher parameters
+    qualitychecker.task.policies=com.linkedin.uif.policies.count.RowCountPolicy,com.linkedin.uif.policies.schema.SchemaCompatibilityPolicy,com.linkedin.uif.policies.schema.LumosSchemaValidationPolicy
+    qualitychecker.task.policy.types=FAIL,OPTIONAL,OPTIONAL
+    qualitychecker.row.policies=com.linkedin.uif.policies.schema.SchemaRowCheckPolicy
+    qualitychecker.row.policy.types=ERR_FILE
+    data.publisher.type=com.linkedin.uif.publisher.BaseDataPublisher
+
+    # Extractor parameters
+    extract.namespace=Salesforce_Core
+    extract.table.type=snapshot_append
+    extract.delta.fields=SystemModstamp
+    extract.primary.key.fields=Id
+
+    # Source parameters
+    source.schema=Core
+    source.entity=Contact
+    source.extract.type=snapshot
+    source.watermark.type=timestamp
+    source.start.value=20140101000000
+    source.end.value=201403010000000
+    source.low.watermark.backup.secs=7200
+    source.is.watermark.override=true
+    source.timezone=UTC
+    source.max.number.of.partitions=2
+    source.partition.interval=2
+    source.fetch.size=2000
+    source.is.specific.api.active=true
+    source.timeout=7200000
+    source.class=com.linkedin.uif.source.extractor.extract.restapi.SalesforceSource
+A list of all configuration properties and there meanings can be found here: [Configuration Properties](Configuration-Properties)
 
 Extending the Framework
 -----------------------
-
-Testing Your Jobs
------------------
+WIP
