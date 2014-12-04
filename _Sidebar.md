@@ -1,4 +1,5 @@
 * [Home](Home)
 * [Quick Start](QuickStart) 
 * [Architecture](Gobblin-Architecture)
+* [Deployment](Gobblin Deployment)
 * [Configuration Properties](Configuration-Properties)
