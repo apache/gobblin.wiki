@@ -85,6 +85,7 @@ source.querybased.is.specific.api.active | True if this pull needs to use source
 
 ### Job/Task Specific Configuration Properties
 Name | Description | Default | Required
+---- | ----------- | ------- | --------
 job.name | Job name. |   | Y
 job.group | Job group. |   | N 
 job.description | Job description. |   | N
