@@ -37,7 +37,7 @@ Gobblin has been used to pull data from various external and internal sources as
 * JIRA (mysql)
 * Slideshare (mysql)
 
-Gobblin Architecture
+Gobblin Architecture Overview
 --------------------
 M/R mode and standalone mode. WIP. 
 
