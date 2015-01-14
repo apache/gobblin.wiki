@@ -9,7 +9,7 @@
   * [Troubleshooting(Q&A)](Troubleshooting)
 * Developer Guide
   * [Customization: Add New Source](Customization for New Source)
-  * [Other Customization: Converter/Operator](Other Customization: Converter and Operator)
+  * [Other Customization: Converter/Operator](Customization for Converter and Operator)
   * [Code Style Guide](CodingStyle)
 * Project
   * [Feature List](ProjectFeatureList)
