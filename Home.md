@@ -1,5 +1,5 @@
-* Author: Henry Cai
-* Reviewer: Lin Qiao
+* Author: **Henry**
+* Reviewer: **Lin**
 
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-black.png alt="Gobblin Image" height="200"></p>
 
