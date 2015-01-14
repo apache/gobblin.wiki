@@ -8,7 +8,7 @@
   * [Monitoring](Monitoring)
   * [Troubleshooting(Q&A)](Troubleshooting)
 * Developer Guide
-  * [Customization: Add New Source](Customization: Adding Adapter)
+  * [Customization: Add New Source](Customization:-Adding-Adapter)
   * [Other Customization: Converter/Operator](Other Customization: Converter and Operator)
   * [Code Style Guide](CodingStyle)
 * Project
