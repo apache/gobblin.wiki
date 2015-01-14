@@ -8,11 +8,11 @@
   * [Monitoring](Monitoring)
   * [Troubleshooting(Q&A)](Troubleshooting)
 * Developer Guide
-  * [Customization: Add New Source](Customization for New Source)
+  * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
   * [Code Style Guide](CodingStyle)
 * Project
   * [Feature List](ProjectFeatureList)
   * [Contributors/Team](Team)
   * [Talks/Tech Blogs](Talks)
-  * [News/Announcements/Roadmap](News)
+  * [News/Roadmap](News)
