@@ -6,7 +6,7 @@
   * [Compaction](Compaction)
   * [Configuration](Configuration)
   * [Monitoring](Monitoring)
-  * [Troubleshooting(Q&A)](Troubleshooting)
+  * [Troubleshooting (Q&A)](Troubleshooting)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
