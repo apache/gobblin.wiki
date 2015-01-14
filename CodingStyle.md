@@ -11,5 +11,15 @@ Callout
 
 The coding style is consistent with most of the open source projects with the following callout:
 
+1. Naming Conventions
 1. Import statement
+    Do not use 'star' imports
+1. Indentation
+1. White space
+1. Comments
+1. Compound statements
 
+Code Style Template File
+-------------------------
+* Eclipse
+* IntelliJ
