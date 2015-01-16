@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Getting Started](QuickStart) 
+* [Getting Started](Getting Started) 
 * [Architecture](Gobblin-Architecture)
 * User Guide
   * [Deployment](Gobblin Deployment)
