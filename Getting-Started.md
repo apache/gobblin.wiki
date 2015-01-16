@@ -2,7 +2,7 @@
 * Reviewer: Chavdar
 
 # Introduction
-Gobblin is a general framework that handles ingestion data from external sources (e.g. Salesforce, Oracle, Kafka, etc.).  Gobblin handles the common routine tasks required for all ingestion ETLs; this includes scheduling, fault tolerance, retry logic, quality checking, and consistent publishing semantics. For more info on the architecture and design, see [Gobblin Architecture](Gobblin-Architecture).
+This page will guide you to set up Gobblin, and run a quick and simple first job. In this job we will use Gobblin to extract the latest revisions of several Wikipedia pages.
 
 # Terminology
 Term | Definition
