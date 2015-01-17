@@ -6,10 +6,12 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 # Download and Build
 
 1. Checkout the Gobblin-os project:
-git clone git@gitli.corp.linkedin.com:ds-platform/gobblin-os.git
+
+`git clone git@gitli.corp.linkedin.com:ds-platform/gobblin-os.git`
 
 1. Build Gobblin-os: Gobblin is built using Gradle. Enter the gobblin-os folder and run
-./gradlew clean build
+
+`./gradlew clean build`
 
 
 
