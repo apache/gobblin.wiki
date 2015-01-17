@@ -1,10 +1,26 @@
 * Author: Ziyang
 * Reviewer: Chavdar
 
-# Introduction
-This page will guide you to set up Gobblin, and run a quick and simple first job. In this job we will use Gobblin to extract the latest revisions of several Wikipedia pages.
+This page will guide you to set up Gobblin, and run a quick and simple first job.
 
-# Terminology
+# Download and Build
+
+1. Checkout the Gobblin-os project:
+git clone git@gitli.corp.linkedin.com:ds-platform/gobblin-os.git
+
+1. Build Gobblin-os: Gobblin is built using Gradle. Enter the gobblin-os folder and run
+./gradlew clean build
+
+
+
+
+
+
+
+
+
+
+
 Term | Definition
 ---- | ----------
 Source	| Represents an external data store we need to pull data from (e.g. Oracle, MySQL, Kafka, Salesforce, etc.)
