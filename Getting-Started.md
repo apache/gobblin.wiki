@@ -5,10 +5,12 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 
 # Download and Build
 
-1. Checkout the Gobblin-os project:
+* Checkout the Gobblin-os project:
+
 `git clone git@gitli.corp.linkedin.com:ds-platform/gobblin-os.git`
 
-1. Build Gobblin-os: Gobblin is built using Gradle. Enter the gobblin-os folder and run
+* Build Gobblin-os: Gobblin is built using Gradle. Enter the gobblin-os folder and run
+
 `./gradlew clean build`
 
 # Run Your First Job
@@ -20,11 +22,11 @@ This example job will mainly involve these classes: HelloWorldSource, HelloWorld
 
 ## Steps
 
-1. Create a folder to store the job configuration files. Set environment variable GOBBLIN_JOB_CONFIG_DIR to point to that folder.
+* Create a folder to store the job configuration files. Set environment variable GOBBLIN_JOB_CONFIG_DIR to point to that folder.
 
-2. Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable GOBBLIN_WORKING_DIR to point to that folder.
+* Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable GOBBLIN_WORKING_DIR to point to that folder.
 
-3. Create a job configuration file, with an extension of either .pull or .job (e.g., helloworld.pull), and put it in GOBBLIN_JOB_CONFIG_DIR. By default, Gobblin considers each .pull and .job file in GOBBLIN_JOB_CONFIG_DIR a job configuration file. helloworld.pull should look like the following:
+* Create a job configuration file, with an extension of either .pull or .job (e.g., helloworld.pull), and put it in GOBBLIN_JOB_CONFIG_DIR. By default, Gobblin considers each .pull and .job file in GOBBLIN_JOB_CONFIG_DIR a job configuration file. helloworld.pull should look like the following:
 
 ```
 job.name=HelloWorldFromWikipedia
@@ -52,7 +54,7 @@ Note that since this job configuration file doesn't specify a job schedule, the 
 
 A list of commonly used job configuration properties and their meanings can be found here: Configuration Properties.
 
-4. To run the job, go to the folder Gobblin is installed and run 
+* To run the job, go to the folder Gobblin is installed and run 
 bin/gobblin-test.sh start
 
 The log file, which contains the progress and status of the job, will be written into logs/gobblin-current.log. Stdout will be written into nohup.out.
@@ -78,7 +80,7 @@ INFO  AbstractJobLauncher - Publishing job data of job job_HelloWorldFromWikiped
 INFO  AbstractJobLauncher - Persisting job/task states of job job_HelloWorldFromWikipedia_1421455150410
 ```
 
-1. After the job is done, stop Gobblin by running
+* After the job is done, stop Gobblin by running
 bin/gobblin-test.sh stop
 
 The job output is written in GOBBLIN_WORKING_DIR/job-output folder as an Avro file.
