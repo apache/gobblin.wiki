@@ -95,7 +95,7 @@ data.publisher.type=com.linkedin.uif.publisher.BaseDataPublisher
 
 The job configuration file specifies 4 titles: NASA, LinkedIn, Parris Cues and Barbara Corcoran. It also specifies the desired number of revisions (5). Thus this job should retrieve 20 records, each corresponding to one revision of one of the titles (provided that each page has at least 5 revisions).
 
-Note that since this job configuration file doesn't specify a job schedule, the job will run immediately and will run only once. To schedule a job to run at a certain time and/or repeatedly, set the job.schedule property with a cron-based syntax. For example, `job.schedule=0 0/2 * * * ?` will run the job every two minutes. See [this link](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger) (Quartz CronTrigger) for more details.
+Note that since this job configuration file doesn't specify a job schedule, the job will run immediately and will run only once. To schedule a job to run at a certain time and/or repeatedly, set the `job.schedule` property with a cron-based syntax. For example, `job.schedule=0 0/2 * * * ?` will run the job every two minutes. See [this link](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger) (Quartz CronTrigger) for more details.
 
 ## Steps
 
@@ -140,7 +140,7 @@ To see the content of the job output, use the Avro tools to convert Avro to JSON
 
 `java -jar avro-tools-1.7.7.jar tojson --pretty [job_output].avro > output.json`
 
-`output.json` will contain all retrieved records in json format.
+`output.json` will contain all retrieved records in JSON format.
 
 # Extending Protocol-Specific Source and Extractor Implementations
 
