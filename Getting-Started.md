@@ -20,9 +20,13 @@ Each Gobblin job minimally involves three interfaces: Source, Extractor and Data
 
 Some of the classes relevant to this example include HelloWorldSource, HelloWorldExtractor, HelloWorldConverter, and AvroHdfsDataWriter. We will not use QualityCheckers in this example.
 
+## Configuration Files
+
+To be filled
+
 ## Steps
 
-* Create a folder to store the job configuration files. Set environment variable GOBBLIN_JOB_CONFIG_DIR to point to that folder.
+* Create a folder to store the job configuration file. Set environment variable GOBBLIN_JOB_CONFIG_DIR to point to that folder.
 
 * Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable GOBBLIN_WORKING_DIR to point to that folder.
 
@@ -52,10 +56,11 @@ The job configuration file specifies 4 titles: NASA, LinkedIn, Parris Cues and B
 
 Note that since this job configuration file doesn't specify a job schedule, the job will run immediately and will run only once.
 
-A list of commonly used job configuration properties and their meanings can be found here: Configuration Properties.
+A list of commonly used job configuration properties and their meanings can be found here: [Configuration Properties](Configuration-Properties).
 
-* To run the job, go to the folder Gobblin is installed and run 
-bin/gobblin-test.sh start
+* To run the job, go to the Gobblin-os folder and run 
+
+`bin/gobblin-test.sh start`
 
 The log file, which contains the progress and status of the job, will be written into logs/gobblin-current.log. Stdout will be written into nohup.out.
 
@@ -90,6 +95,6 @@ java -jar avro-tools-1.7.7.jar tojson pretty ???.avro > output.json
 
 output.json will contain all retrieved records in json format.
 
-# Extending protocol-specific Source and Extractor implementations
+# Extending Protocol-Specific Source and Extractor Implementations
 
 While users are free to directly implement the Extractor interface (e.g., HelloWorldExtractor), Gobblin also provides several extractor implementations based on commonly used protocols, e.g., RestApiExtractor, JdbcExtractor, SftpExtractor, etc. The users are encouraged to extend these classes to take advantage of existing implementations.
