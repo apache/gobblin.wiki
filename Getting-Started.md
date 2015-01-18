@@ -18,7 +18,7 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 
 Each Gobblin job minimally involves three interfaces: Source, Extractor and DataWriter. As the names suggest, Source defines the source to pull data from, Extractor implements the logic to extract data records, and DataWriter defines the way the extracted data is output. A job may optionally have one or more Converters, which transform the extracted records (i.e., T in ETL), as well as one or more QualityCheckers that check the quality of the extracted records and determine whether they conform to certain policies.
 
-This example job will mainly involve these classes: HelloWorldSource, HelloWorldExtractor, HelloWorldConverter, and AvroHdfsDataWriter. We will not use QualityCheckers in this example.
+Some of the classes relevant to this example include HelloWorldSource, HelloWorldExtractor, HelloWorldConverter, and AvroHdfsDataWriter. We will not use QualityCheckers in this example.
 
 ## Steps
 
