@@ -7,9 +7,11 @@ Gobblin is built around the idea of extensibility, i.e., it should be easy for u
  
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Architecture-Overview.png alt="Gobblin Image" width="600"></p> 
 
-A Gobblin job is built on a set of constructs (illustrated by light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All those constructs are pluggable through the job configuration and extensible by adding new or extending existing implementations. 
+A Gobblin job is built on a set of constructs (illustrated by the light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All those constructs are pluggable through the job configuration and extensible by adding new or extending existing implementations. 
 
-A Gobblin job consists of a set of tasks, each of which corresponds to a unit of work to be done (formally called a `WorkUnit` in Gobblin's terms) and is responsible for extracting a portion of the data. The tasks of a Gobblin job are executed by the Gobblin runtime on the deployment setting of choice. 
+A Gobblin job consists of a set of tasks, each of which corresponds to a unit of work to be done (formally called a `WorkUnit` in Gobblin's terms) and is responsible for extracting a portion of the data. The tasks of a Gobblin job are executed by the Gobblin runtime (illustrated by the orange boxes in the diagram above) on the deployment setting of choice (illustrated by the red boxes in the diagram above). 
+
+The Gobblin runtime is responsible for running user-defined Gobblin jobs on the deployment setting of choice and and it handles the common tasks including job and task scheduling, error handling and task retries, resource negotiation and management, state management, data quality checking, data publishing, etc.
 
 Gobblin Job Flow
 ----------------
