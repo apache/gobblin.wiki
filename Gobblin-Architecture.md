@@ -3,8 +3,11 @@
 
 Gobblin Architecture Overview
 --------------------
+Gobblin is built around the idea of extensibility, i.e., it should be easy for users to add new adapters or extend existing adapters to work with new sources and start extracting data from the new sources in any deployment settings. The architecture of Gobblin reflects this idea, as shown in the diagram below:
  
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Architecture-Overview.png alt="Gobblin Image" width="600"></p> 
+
+
 
 Gobblin Job Flow
 ----------------
