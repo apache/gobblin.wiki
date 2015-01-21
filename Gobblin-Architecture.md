@@ -23,7 +23,7 @@ A Gobblin job is responsible for extracting data in a defined scope/range from a
 
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Job-Flow.png alt="Gobblin Image" width="600"></p>
 
-A Gobblin job starts with an optional phase of acquiring a job lock. The purpose of doing this is to prevent the next scheduled run of the same job from starting until the current run finishes. This phase is optional because some job schedulers such as [Azkaban](http://azkaban.github.io/) is already doing this.
+A Gobblin job starts with an optional phase of acquiring a job lock. The purpose of doing this is to prevent the next scheduled run of the same job from starting until the current run finishes. This phase is optional because some job schedulers such as [Azkaban](http://azkaban.github.io/) is already doing this. The next phase of the job is to create tasks based on the partitioning of `WorkUnit`s implemented by the `Source` class and execute the tasks.
 
 Gobblin Constructs and Task Flow
 --------------------------------
