@@ -7,7 +7,9 @@ Gobblin is built around the idea of extensibility, i.e., it should be easy for u
  
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Architecture-Overview.png alt="Gobblin Image" width="600"></p> 
 
+A Gobblin job is built on a set of constructs (illustrated by light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All those constructs are pluggable through the job configuration and extensible in the sense that . 
 
+A Gobblin job consists of a set of tasks, each of which corresponds to a unit of work to be done (formally called a `WorkUnit` in Gobblin's terms) and is responsible for extracting a portion of the data. 
 
 Gobblin Job Flow
 ----------------
