@@ -25,6 +25,8 @@ A Gobblin job is responsible for extracting data in a defined scope/range from a
 
 A Gobblin job starts with an optional phase of acquiring a job lock. The purpose of doing this is to prevent the next scheduled run of the same job from starting until the current run finishes. This phase is optional because some job schedulers such as [Azkaban](http://azkaban.github.io/) is already doing this. The next phase of the job is to create tasks based on the partitioning of `WorkUnit`s implemented by the `Source` class and execute the tasks. Normally, a task is created per `WorkUnit`. However, there is a special type of `WorkUnit`s called `MultiWorkUnit` that wraps multiple `WorkUnit`s for which multiple tasks may be created, one per wrapped `WorkUnit`. 
 
+The actual task execution varies, depending on the deployment setting. In the standalone mode on a single node, tasks are running in a dedicated thread pool, the size of which is configurable. 
+
 Gobblin Constructs and Task Flow
 --------------------------------
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="600"></p>
