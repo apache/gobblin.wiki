@@ -4,7 +4,7 @@
 Gobblin Architecture Overview
 --------------------
  
- 
+<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Architecture-Overview.png alt="Gobblin Image" width="600"></p> 
 
 Gobblin Job Flow
 ----------------
