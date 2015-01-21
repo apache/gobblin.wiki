@@ -15,6 +15,8 @@ The Gobblin runtime is responsible for running user-defined Gobblin jobs on the 
 
 Gobblin currently supports two deployment settings: deployment on a single node and deployment on Hadoop MapReduce. We are working on adding support for deploying and running Gobblin as a native application on Yarn. Details on deployment of Gobblin can be found in [Gobblin Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment).
 
+The running and operation of Gobblin are supported by a few components and utilities (illustrated by the blue boxes in the diagram above) that handle important things such as metadata management, state management, metric collection and reporting, and monitoring. Details about those components will be described below. 
+
 Gobblin Job Flow
 ----------------
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Job-Flow.png alt="Gobblin Image" width="600"></p>
