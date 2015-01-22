@@ -25,7 +25,11 @@ A Gobblin job is responsible for extracting data in a defined scope/range from a
 
 A Gobblin job starts with an optional phase of acquiring a job lock. The purpose of doing this is to prevent the next scheduled run of the same job from starting until the current run finishes. This phase is optional because some job schedulers such as [Azkaban](http://azkaban.github.io/) is already doing this. The next phase of the job is to create tasks based on the partitioning of `WorkUnit`s implemented by the `Source` class and execute the tasks. Normally, a task is created per `WorkUnit`. However, there is a special type of `WorkUnit`s called `MultiWorkUnit` that wraps multiple `WorkUnit`s for which multiple tasks may be created, one per wrapped `WorkUnit`. 
 
-The actual task execution varies, depending on the deployment setting. In the standalone mode on a single node, tasks are running in a dedicated thread pool, the size of which is configurable. 
+How tasks are executed and where they run depend on the deployment setting. In the standalone mode on a single node, tasks are running in a thread pool dedicated to that job, the size of which is configurable on a per-job basis. In the Hadoop MapReduce mode on a Hadoop cluster, tasks are running in the mappers (used purely as containers to run tasks). 
+
+After all tasks of a Gobblin job finish (either successfully or unsuccessfully), the job performs necessary cleanup on any temporary working data, persists the the job/task state, and finally commits and publishes the data if the condition allowing data to be committed and published is satisfied. Whether the condition is satisfied is determined by the task states and the `JobCommitPolicy` used (configurable).  
+
+If a Gobblin job is cancelled before it finishes, the job will not persist any job/task state nor commit and publish any data (as the dotted line shows in the diagram).
 
 Gobblin Constructs and Task Flow
 --------------------------------
