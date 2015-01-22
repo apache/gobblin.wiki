@@ -38,9 +38,11 @@ An optional final phase of a Gobblin job is to release the job lock if it is acq
 
 Gobblin Constructs and Task Flow
 --------------------------------
-As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs (to be introduced in more details below) into a flow to extract, transform, checks quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. It also makes it clear that the `Source` class is responsible for partitioning the work into `WorkUnit`s and data gets published by the `Publisher` at the job level upon job completion.
+As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
   
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="600"></p>
+
+A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for work partitioning and creating the list of `WorkUnit`s, based on which tasks are created and executed. It is also responsible for creating an `Extractor` for each given `WorkUnit`. An `Extractor`.
 
 The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
