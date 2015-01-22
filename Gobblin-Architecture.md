@@ -39,11 +39,11 @@ As described above, a Gobblin job creates and runs tasks, each of which is respo
   
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="600"></p>
 
-The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow.
+The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Task-Flow.png alt="Gobblin Image" width="600"></p>
 
-
+A Gobblin task starts with schema extraction from the source using the `Extractor` class specified in the job configuration. The extracted schema will go through a schema transformation phase if at least one `Converter` class is specified in the job configuration. The next phase of the task flow is to repeatedly extract data records one at a time. Each extracted data record will also go through a transformation phase if at least one `Converter` class is specified in the job configuration. Each extracted (or converted if applicable) data record is fed into an optional list of `QualityChecker`s that perform data quality checking on the record.
 
 For each task, a worker node executes an operator chain. The operator chain structure is defined by the framework, but user can specify in job config, for each type of operator, what is the mini-chain of a sequence of operators of the same sort. In the diagram above, it show the execution flow. A worker node first fetches data schema from the source. It then extracts one row at a time, go through a sequence of converters, and a sequence of per row quality checkers, and finally gets written out to HDFS by the writer. The the per task quality check gets fired. Depending on the state of the previous operators, publisher will generate the final state.
 
