@@ -48,21 +48,7 @@ The following diagram zooms in further and shows the details on how different co
 
 A Gobblin task starts with schema extraction from the source using the `Extractor` class specified in the job configuration. The extracted schema will go through a schema transformation phase if at least one `Converter` class is specified in the job configuration. The next phase of the task flow is to repeatedly extract data records one at a time. Each extracted data record will also go through a transformation phase if at least one `Converter` class is specified in the job configuration. Each extracted (or converted if applicable) data record is fed into an optional list of `QualityChecker`s that perform data quality checking on the record.
 
-For each task, a worker node executes an operator chain. The operator chain structure is defined by the framework, but user can specify in job config, for each type of operator, what is the mini-chain of a sequence of operators of the same sort. In the diagram above, it show the execution flow. A worker node first fetches data schema from the source. It then extracts one row at a time, go through a sequence of converters, and a sequence of per row quality checkers, and finally gets written out to HDFS by the writer. The the per task quality check gets fired. Depending on the state of the previous operators, publisher will generate the final state.
-
-All operators marked in green circles can be extended. User can implement their customized logic, and deploy the new operators into the execution chain.
-
-**Partitioner** is responsible to split a job into pieces, so a job can run in parallel across multiple worker nodes.
-
-**Extractor** implements both protocol specific interface and source specific interface. Protocol specific interface includes: getting connection and getting raw data for high watermark, row count, schema, etc. Source specific interface defines function for getting standardized high watermark, schema, row count, result set and converting source data type to Avro data type. 
-
-**Converter** does data masking (e.g. for security requirements), filtering, projection, timezone conversion, generating data in standard format, and generating final schema. 
-
-**Quality Checker** operates at two levels: row level and task level. For row level quality checker, it checks if a primary key column is not-null, individual schema matching, etc. For task level quality checker, it checks if input and output row count matches,  if input output row counts are within a predefined range (based on historical data), or if a new schema if fully compatibility with the previous schema. We allow user to pick and choose quality checker and define policies for them, e.g. if a quality checker is mandatory or optional, and based on the policy and quality checking results, we fail or commit the job. 
-
-**Writer** streams output data files to a staging area on HDFS. 
-
-**Publisher** finally publishes output to final destination on HDFS after checking all the previous state of operators and quality check results. Then it cleans up state and staging data. 
+ 
 
 Job State Management
 --------------------------------
