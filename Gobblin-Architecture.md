@@ -35,7 +35,12 @@ An optional final phase of a Gobblin job is to release the job lock if it is acq
 
 Gobblin Constructs and Task Flow
 --------------------------------
+As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs (to be introduced in more details below) into a flow to extract, transform, checks quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin task flow, particularly on what constructs the task flow uses and in which order they are used.
+  
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="600"></p>
+
+
+
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Task-Flow.png alt="Gobblin Image" width="600"></p>
 For each task, a worker node executes an operator chain. The operator chain structure is defined by the framework, but user can specify in job config, for each type of operator, what is the mini-chain of a sequence of operators of the same sort. In the diagram above, it show the execution flow. A worker node first fetches data schema from the source. It then extracts one row at a time, go through a sequence of converters, and a sequence of per row quality checkers, and finally gets written out to HDFS by the writer. The the per task quality check gets fired. Depending on the state of the previous operators, publisher will generate the final state.
 
