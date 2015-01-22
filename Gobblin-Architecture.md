@@ -31,6 +31,8 @@ After all tasks of a Gobblin job finish (either successfully or unsuccessfully),
 
 If a Gobblin job is cancelled before it finishes, the job will not persist any job/task state nor commit and publish any data (as the dotted line shows in the diagram).
 
+An optional final phase of a Gobblin job is to release the job lock if it is acquired at the beginning. This gives green light to the next scheduled run of the same job to proceed.
+
 Gobblin Constructs and Task Flow
 --------------------------------
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="600"></p>
