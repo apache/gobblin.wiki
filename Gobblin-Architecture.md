@@ -50,7 +50,7 @@ A `QualityChecker`, as the name suggests, is responsible for data quality checki
 
 A `ForkOperator` is a type of control operators that allow a task flow to branch into multiple streams, each of which goes to a separately configured sink. This is useful for situations, e.g., that data records need to be written into multiple different storages, or that data records need to be written out to the same storage (say, HDFS) but in different forms for different downstream consumers. 
 
-
+A `DataWriter` is responsible for writing data records to the sink it is associated to. Gobblin out-of-the-box provides a `AvroHdfsDataWriter` for writing data in [Avro](http://avro.apache.org/) onto HDFS. 
 
 The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
