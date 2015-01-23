@@ -20,7 +20,7 @@ Gobblin provides a Gradle wrapper, which means you do not need to install Gradle
 
 Each Gobblin job minimally involves three interfaces: Source, Extractor and DataWriter. As the names suggest, Source defines the source to pull data from, Extractor implements the logic to extract data records, and DataWriter defines the way the extracted records are output. A job may optionally have one or more Converters, which transform the extracted records (i.e., T in ETL), as well as one or more QualityCheckers that check the quality of the extracted records and determine whether they conform to certain policies.
 
-Some of the classes relevant to this example include HelloWorldSource, HelloWorldExtractor, HelloWorldConverter, and AvroHdfsDataWriter. We will not use QualityCheckers in this example.
+Some of the classes relevant to this example include WikipediaSource, WikipediaExtractor, WikipediaConverter, and AvroHdfsDataWriter. We will not use QualityCheckers in this example.
 
 ## Configuration Files
 
@@ -70,21 +70,24 @@ task.status.reportintervalinms=1000
 
 Additionally, each job should have a job configuration file. Job configuration files should be placed in the directory specified by `jobconf.dir`. By default, Gobblin considers each .pull and .job file in this directory a job configuration file (this is customizable using `jobconf.extensions`), and will launch a job for each such file.
 
-For the purpose of this example, we will create a job configuration file named `helloworld.pull` with the following properties:
+For the purpose of this example, we will create a job configuration file named `wikipedia.pull` with the following properties:
 
-**helloworld.pull**
+**wikipedia.pull**
 ```
-job.name=HelloWorldFromWikipedia
-job.group=HelloWorld
+job.name=PullFromWikipedia
+job.group=Wikipedia
 job.description=A getting started example for Gobblin
 
-source.class=com.linkedin.uif.example.hellowiki.HelloWorldSource
+source.class=com.linkedin.uif.example.wikipedia.WikipediaSource
 source.page.titles=NASA,LinkedIn,Parris_Cues,Barbara_Corcoran
 source.revisions.cnt=5
 
-converter.classes=com.linkedin.uif.example.hellowiki.HelloWorldConverter
+converter.classes=com.linkedin.uif.example.wikipedia.WikipediaConverter
 
-extract.namespace=com.linkedin.uif.helloworldwikipedia
+wikipedia.api.rooturl=http://en.wikipedia.org/w/api.php?format=json&action=query&prop=revisions&rvprop=content|timestamp|user|userid|size
+wikipedia.avro.schema={"namespace": "example.wikipedia.avro","type": "record","name": "WikipediaArticle","fields": [{"name": "pageid", "type": ["double", "null"]},{"name": "title", "type": ["string", "null"]},{"name": "user", "type": ["string", "null"]},{"name": "anon", "type": ["string", "null"]},{"name": "userid",  "type": ["double", "null"]},{"name": "timestamp", "type": ["string", "null"]},{"name": "size",  "type": ["double", "null"]},{"name": "contentformat",  "type": ["string", "null"]},{"name": "contentmodel",  "type": ["string", "null"]},{"name": "content", "type": ["string", "null"]}]}
+
+extract.namespace=com.linkedin.uif.example.wikipedia
 
 writer.destination.type=HDFS
 writer.output.format=AVRO
@@ -99,7 +102,7 @@ Note that since this job configuration file doesn't specify a job schedule, the 
 
 ## Steps
 
-* Create a folder to store the job configuration file. Put `helloworld.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
+* Create a folder to store the job configuration file. Put `wikipedia.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
 
 * Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORKING_DIR` to point to that folder.
 
@@ -113,21 +116,25 @@ Among the job logs there should be the following information:
 
 ```
 INFO JobScheduler - Loaded 1 job configuration
-INFO  AbstractJobLauncher - Starting job job_HelloWorldFromWikipedia_1421455150410
+INFO  AbstractJobLauncher - Starting job job_PullFromWikipedia_1422040355678
 INFO  TaskExecutor - Starting the task executor
 INFO  LocalTaskStateTracker2 - Starting the local task state tracker
-INFO  AbstractJobLauncher - Submitting task task_HelloWorldFromWikipedia_1421455150410_0 to run
-INFO  TaskExecutor - Submitting task task_HelloWorldFromWikipedia_1421455150410_0
-INFO  AbstractJobLauncher - Waiting for submitted tasks of job job_HelloWorldFromWikipedia_1421455150410 to complete...
-INFO  AbstractJobLauncher - 1 out of 1 tasks of job job_HelloWorldFromWikipedia_1421455150410 are running
+INFO  AbstractJobLauncher - Submitting task task_PullFromWikipedia_1422040355678_0 to run
+INFO  TaskExecutor - Submitting task task_PullFromWikipedia_1422040355678_0
+INFO  AbstractJobLauncher - Waiting for submitted tasks of job job_PullFromWikipedia_1422040355678 to complete... to complete...
+INFO  AbstractJobLauncher - 1 out of 1 tasks of job job_PullFromWikipedia_1422040355678 are running
+INFO  WikipediaExtractor - 5 record(s) retrieved for title NASA
+INFO  WikipediaExtractor - 5 record(s) retrieved for title LinkedIn
+INFO  WikipediaExtractor - 5 record(s) retrieved for title Parris_Cues
+INFO  WikipediaExtractor - 5 record(s) retrieved for title Barbara_Corcoran
 INFO  Task - Extracted 20 data records
-INFO  Fork-0 - Committing data of branch 0 of task task_HelloWorldFromWikipedia_1421455150410_0
-INFO  LocalTaskStateTracker2 - Task task_HelloWorldFromWikipedia_1421455150410_0 completed in 2218ms with state SUCCESSFUL
-INFO  AbstractJobLauncher - All tasks of job job_HelloWorldFromWikipedia_1421455150410 have completed
+INFO  Fork-0 - Committing data of branch 0 of task task_PullFromWikipedia_1422040355678_0
+INFO  LocalTaskStateTracker2 - Task task_PullFromWikipedia_1422040355678_0 completed in 2334ms with state SUCCESSFUL
+INFO  AbstractJobLauncher - All tasks of job job_PullFromWikipedia_1422040355678 have completed
 INFO  TaskExecutor - Stopping the task executor 
 INFO  LocalTaskStateTracker2 - Stopping the local task state tracker
-INFO  AbstractJobLauncher - Publishing job data of job job_HelloWorldFromWikipedia_1421455150410 with commit policy COMMIT_ON_FULL_SUCCESS
-INFO  AbstractJobLauncher - Persisting job/task states of job job_HelloWorldFromWikipedia_1421455150410
+INFO  AbstractJobLauncher - Publishing job data of job job_PullFromWikipedia_1422040355678 with commit policy COMMIT_ON_FULL_SUCCESS
+INFO  AbstractJobLauncher - Persisting job/task states of job job_PullFromWikipedia_1422040355678
 ```
 
 * After the job is done, stop Gobblin by running
@@ -144,4 +151,4 @@ To see the content of the job output, use the Avro tools to convert Avro to JSON
 
 # Extending Protocol-Specific Source and Extractor Implementations
 
-On a side note: while users are free to directly implement the Extractor interface (e.g., HelloWorldExtractor), Gobblin also provides several extractor implementations based on commonly used protocols, e.g., RestApiExtractor, JdbcExtractor, SftpExtractor, etc. Users are encouraged to extend these classes to take advantage of existing implementations.
+On a side note: while users are free to directly implement the Extractor interface (e.g., WikipediaExtractor), Gobblin also provides several extractor implementations based on commonly used protocols, e.g., RestApiExtractor, JdbcExtractor, SftpExtractor, etc. Users are encouraged to extend these classes to take advantage of existing implementations.
