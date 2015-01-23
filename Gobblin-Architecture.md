@@ -42,7 +42,9 @@ As described above, a Gobblin job creates and runs tasks, each of which is respo
   
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="600"></p>
 
-A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for work partitioning and creating the list of `WorkUnit`s, based on which tasks are created and executed. It is also responsible for creating an `Extractor` for each given `WorkUnit`. An `Extractor`.
+A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for work partitioning and creating the list of `WorkUnit`s, based on which tasks are created and executed. It is also responsible for creating an `Extractor` for each given `WorkUnit`. An `Extractor`, as the name suggests, is responsible for actually extracting schema and data records from the data source. Each Gobblin task uses its own `Extractor` instance to extract the portion of data it is assigned. An `Extractor` reads one data record at a time, although internally it may choose to pull and cache a batch of data records. Gobblin out-of-the-box provides some built-in `Source` and `Extractor` implementations that work with various types of of data sources, e.g., web services offering some Rest APIs, databases supporting JDBC, FTP/SFTP servers, etc.  
+
+
 
 The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
