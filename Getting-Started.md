@@ -1,5 +1,5 @@
 * Author: Ziyang
-* Reviewer: Chavdar
+* Reviewer: Lin
 
 This page will guide you to set up Gobblin, and run a quick and simple first job.
 
