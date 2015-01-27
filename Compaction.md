@@ -7,6 +7,8 @@ One way to perform compaction is using Hive. Let us look at a few examples.
 
 ### A Simple Example
 
+<lqiao> There is a strong assumption on serial order of snapshot and delta, and snapshot and delta never overlap in time. We need to call it out in our deployment page to make sure that's the case. For the first release it's ok to live with that constraint. </lqiao>
+
 Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been pulled and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
 We first create tables for snapshot and delta:
@@ -31,6 +33,7 @@ TBLPROPERTIES ('avro.schema.url'='<path-to-schema.avsc>');
 ```
 
 Next we retrieve the records in the snapshot that are not updated in the delta, using a left outer join:
+
 
 ```
 CREATE TEMPORARY TABLE not_updated AS
