@@ -140,3 +140,21 @@ FROM delta t WHERE t.ts IN
 (SELECT MAX(ts) FROM delta s
  WHERE s.key=t.key);
 ```
+### Overlap of Pulling Snapshot and Delta
+
+In some applications the job pulling the snapshot and the job pulling the delta may run in parallel rather than sequentially. This means that it is possible that some records in delta are _older_ than the corresponding records in snapshot, and such records in the snapshot should survive after merging snapshot and delta.
+
+In this case each record should have a timestamp, and whenever a key is present in both snapshot and delta,  the record with the latest timestamp wins. Suppose the schema of snapshot and delta is (key INT, value STRING, ts TIMESTAMP). We can first union snapshot and delta, then perform a deduplication similar as the previous query.
+
+```
+CREATE TABLE merged AS 
+SELECT * FROM snapshot
+UNION ALL
+SELECT * FROM delta;
+
+CREATE TABLE new_snapshot AS
+SELECT t.*
+FROM merged t WHERE t.ts IN
+(SELECT MAX(ts) FROM merged s
+ WHERE s.key=t.key);
+```
