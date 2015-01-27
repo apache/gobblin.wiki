@@ -74,6 +74,13 @@ Job State Management
 --------------------------------
 Typically a Gobblin job runs periodically on some schedule and each run of the job is extracting data incrementally, i.e., extracting new data or changes to existing data within a specific range since the last run of the job. To make incremental extraction possible, Gobblin must persist the state of the job upon the completion of each run and load the state of the previous run so the next run knows where to start extracting. Gobblin maintains a state store that is responsible for job state persistence. Each run of a Gobblin job reads the state store for the state of the previous run and writes the state of itself to the state store upon its completion. The state of a run of a Gobblin job consists of the job configuration and any properties set at runtime at the job or task level. 
 
+Metrics Collection and Reporting
+--------------------------------
+
+
+Monitoring
+--------------------------------
+
 
 Gobblin on a Single Node
 --------------------------------
