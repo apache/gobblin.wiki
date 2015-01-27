@@ -120,7 +120,7 @@ SELECT * FROM delta;
 
 ### Duplicate Keys in Delta
 
-Suppose the schema of snapshot and delta is (key INT, value STRING, timestamp STRING, ts TIMESTAMP), and the delta table may contain multiple records of the same key if that key has been updated multiple times. In this case we should only merge the update with the latest timestamp with snapshot. To do so we can deduplicate the records in delta and only keep the one with the latest timestamp:
+Suppose the schema of snapshot and delta is (key INT, value STRING, ts TIMESTAMP), and the delta table may contain multiple records of the same key if that key has been updated multiple times. In this case we should only merge the update with the latest timestamp with snapshot. To do so we can deduplicate the records in delta and only keep the one with the latest timestamp:
 ```
 SELECT t.*
 FROM delta t where t.ts IN
