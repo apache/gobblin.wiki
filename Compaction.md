@@ -7,7 +7,7 @@ One way to perform compaction is to Hive. Let us look at a few examples.
 
 ### A Simple Example
 
-Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta(key INT, value STRING)'. Both tables have been extracted, and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
+Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been extracted, and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
 We first create tables for snapshot and delta:
 
@@ -117,6 +117,19 @@ SELECT * FROM delta;
 ```
 
 ### Partitioned Table
+
+Suppose the schema of snapshot and delta is (key INT, value STRING) partitioned by (year INT, month INT). To improve performance, in the left outer join we should include year and month in the join condition:
+```
+CREATE TEMPORARY TABLE not_updated AS
+SELECT snapshot.key, snapshot.value FROM
+snapshot LEFT OUTER JOIN delta
+ON snapshot.key=delta.key
+AND snapshot.date=delta.date
+AND snapshot.month=delta.month
+WHERE delta.key IS NULL;
+```
+
+This tells Hive to join corresponding partitions in snapshot and delta, rather than join the full tables.
 
 ### Duplicate Keys in Delta
 
