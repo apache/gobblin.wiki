@@ -1,13 +1,13 @@
 * Author: Ziyang
 * Reviewer: Henry
 
-One of the canonical use cases of Gobblin is periodically extracting data from data stores, where we extract full snapshots of the data store with low frequency (due to their sizes), and extract deltas of the snapshots, which contains all records inserted or updated since the last extraction, with higher frequency. Each time we extract deltas, we merge them with the latest snapshot we have, which is called a _compaction_. 
+One of the canonical use cases of Gobblin is periodically pulling data from data stores, where we pull full snapshots of the data store with low frequency (due to their sizes), and pull deltas of the snapshots, which contains all records inserted or updated since the last pull, with higher frequency. Each time we pull deltas, we merge them with the latest snapshot we have, which is called a _compaction_. Since delta tables don't have information of deleted records, such information is only available the next time we pull the snapshot.
 
-One way to perform compaction is to Hive. Let us look at a few examples.
+One way to perform compaction is using Hive. Let us look at a few examples.
 
 ### A Simple Example
 
-Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been extracted, and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
+Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been pulled and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
 We first create tables for snapshot and delta:
 
@@ -18,7 +18,7 @@ LOCATION '<path-to-snapshot.avro>'
 TBLPROPERTIES ('avro.schema.url'='<path-to-schema.avsc>');
 ```
 
-The delta table can be created similarly. Note that If you are using a Hive version before 0.14, the create table statement has to be written as
+The delta table can be created similarly. Note that If your Hive version is before 0.14, the create table statement has to be written as
 
 ```
 CREATE EXTERNAL TABLE snapshot
@@ -40,7 +40,7 @@ ON snapshot.key=delta.key
 WHERE delta.key IS NULL;
 ```
 
-Note that `delta.key is null` should be in the WHERE clause rather than the join condition (i.e., `ON snapshot.key=delta.key AND delta.key IS NULL`), since the outer join has to be evaluated on condition `snapshot.key=delta.key` first, before certain keys in delta become NULL.
+Note that `delta.key IS NULL` should be in the WHERE clause rather than the join condition (i.e., `ON snapshot.key=delta.key AND delta.key IS NULL`), since the outer join has to be evaluated on condition `snapshot.key=delta.key` first, before certain keys in delta become NULL.
 
 If you are using a Hive version before 0.14, you may change TEMPORARY TABLE to TABLE or VIEW.
 
