@@ -7,7 +7,7 @@ One way to perform compaction is to Hive. Let us look at a few examples.
 
 ## A Simple Example
 
-Suppose we have one snapshot table 'snapshot (key int, value string)' and one delta table 'delta(key int, value string)'. Both tables have been extracted, and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
+Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta(key INT, value STRING)'. Both tables have been extracted, and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
 We first create tables for snapshot and delta:
 
@@ -62,3 +62,31 @@ SELECT * FROM not_affected
 UNION ALL
 SELECT * FROM delta;
 ```
+
+## Multiple Deltas
+
+One extraction of the delta tables may get multiple delta tables of a snapshot. Suppose we have a snapshot table and multiple delta tables delta_1,..., delta_k, in the order of timestamp (thus if j>i, an update on a key on delta_j should trump an update on the same key on delta_i). We can first merge the delta tables into a single delta table:
+
+```
+CREATE TABLE tmp_delta(key INT, value STRING);
+merged_delta = delta_1;
+for (i from 2 to k)
+    CREATE TABLE diff as
+        SELECT merged_delta.key, merged_delta.value FROM
+        merged_delta LEFT OUTER JOIN delta_i
+        ON merged_delta.key=delta_i.key
+        WHERE delta_i.key IS NULL;
+    INSERT OVERWRITE TABLE tmp_delta
+        SELECT * FROM merged_delta
+        UNION ALL
+        SELECT * FROM delta_i;
+    merged_delta = tmp_delta;
+```
+
+Then we can do the same thing as in the previous example.
+
+## Schema Changes
+
+## Partitioned Table
+
+## Duplicate Keys in Delta
