@@ -65,7 +65,7 @@ SELECT * FROM delta;
 
 ## Multiple Deltas
 
-One extraction of the delta tables may get multiple delta tables of a snapshot. Suppose we have a snapshot table and multiple delta tables delta_1,..., delta_k, in the order of timestamp (thus if j>i, an update on a key on delta_j should trump an update on the same key on delta_i). We can first merge the delta tables into a single delta table:
+One extraction of the delta tables may get multiple delta tables of a snapshot. Suppose we have a snapshot table and multiple delta tables delta_1,..., delta_k, in the order of timestamp (thus if j>i, an update on a key on delta_j should trump an update on the same key on delta_i). We can first merge the delta tables into a single delta table with the following pseudocode:
 
 ```
 CREATE TABLE tmp_delta(key INT, value STRING);
@@ -86,6 +86,8 @@ for (i from 2 to k)
 Then we can do the same thing as in the previous example.
 
 ## Schema Changes
+
+
 
 ## Partitioned Table
 
