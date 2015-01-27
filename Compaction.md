@@ -5,7 +5,7 @@ One of the canonical use cases of Gobblin is periodically extracting data from d
 
 One way to perform compaction is to Hive. Let us look at a few examples.
 
-## A Simple Example
+### A Simple Example
 
 Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta(key INT, value STRING)'. Both tables have been extracted, and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
@@ -63,7 +63,7 @@ UNION ALL
 SELECT * FROM delta;
 ```
 
-## Multiple Deltas
+### Multiple Deltas
 
 One extraction of the delta tables may get multiple delta tables of a snapshot. Suppose we have a snapshot table and multiple delta tables delta_1,..., delta_k, in the order of timestamp (thus if j>i, an update on a key on delta_j should trump an update on the same key on delta_i). We can first merge the delta tables into a single delta table with the following pseudocode:
 
@@ -85,10 +85,27 @@ for (i from 2 to k)
 
 Then we can do the same thing as in the previous example.
 
-## Schema Changes
+### Schema Changes
 
+Suppose we have a snapshot table and a delta table, with the same key attributes but different value attributes. Changing key attributes is out of the scope of this document, since it requires specific solutions depending on how the key attributes are changed.
 
+**New Attribute in Delta**
 
-## Partitioned Table
+Suppose the schema of snapshot is (key INT, value1 STRING) and the schema of delta is (key INT, value1 STRING, value2 STRING), and the default value of value2 is 'default'. After we obtain temporary table not_updated, we can add value2 to not_updated by
+```
+CREATE TABLE not_updated_with_new_attr
+(key INT, value1 STRING, value2 STRING);
 
-## Duplicate Keys in Delta
+INSERT OVERWRITE TABLE not_updated_with_new_attr
+SELECT *, 'default' from not_updated;
+```
+
+Then we can union not_updated_with_new_attr with delta. If the default value of value2 is NULL, then we can simply do
+```
+ALTER TABLE not_updated
+ADD COLUMNS (value2 STRING);
+```
+
+### Partitioned Table
+
+### Duplicate Keys in Delta
