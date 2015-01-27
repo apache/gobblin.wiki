@@ -54,3 +54,11 @@ WHERE snapshot.key NOT IN
 ```
 
 However, this only works if the primary key of snapshot and delta contains a single attribute.
+
+Finally we do a UNION ALL on not_updated and delta:
+```
+CREATE TABLE new_snapshot AS 
+SELECT * FROM not_affected
+UNION ALL
+SELECT * FROM delta;
+```
