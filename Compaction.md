@@ -65,7 +65,10 @@ SELECT * FROM not_affected
 UNION ALL
 SELECT * FROM delta;
 ```
-
+&lt;lqiao&gt;
+Does this generate avro files automatically or the data format needs to be specified?
+We need to make sure the compaction outcome is not just in hive but also in avro format (first release), so down stream can continue with Pig or M/R to process the data. 
+&lt;/lqiao&gt;
 ### Multiple Deltas
 
 One extraction of the delta tables may get multiple delta tables of a snapshot. Suppose we have a snapshot table and multiple delta tables delta_1,..., delta_k, in the order of timestamp (thus if j>i, an update on a key on delta_j should trump an update on the same key on delta_i). We can first merge the delta tables into a single delta table with the following pseudocode:
