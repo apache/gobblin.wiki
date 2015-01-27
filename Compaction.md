@@ -123,6 +123,7 @@ SELECT * FROM delta;
 Suppose the schema of snapshot and delta is (key INT, value STRING, ts TIMESTAMP), and the delta table may contain multiple records of the same key if that key has been updated multiple times. In this case we should only merge the update with the latest timestamp with snapshot. To do so we can deduplicate the records in delta and only keep the one with the latest timestamp:
 ```
 SELECT t.*
-FROM delta t where t.ts IN
-(SELECT MAX(ts) from delta s where s.key=t.key);
+FROM delta t WHERE t.ts IN
+(SELECT MAX(ts) FROM delta s
+ WHERE s.key=t.key);
 ```
