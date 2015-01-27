@@ -106,6 +106,23 @@ ALTER TABLE not_updated
 ADD COLUMNS (value2 STRING);
 ```
 
+**Removed Attribute in Delta**
+
+Suppose the schema of snapshot is (key INT, value1 STRING, value2 STRING) and the schema of delta is (key INT, value1 STRING). Then we can simply project value2 out in the UNION ALL statement:
+```
+CREATE TABLE new_snapshot AS 
+SELECT key, value1 FROM not_affected
+UNION ALL
+SELECT * FROM delta;
+```
+
 ### Partitioned Table
 
 ### Duplicate Keys in Delta
+
+Suppose the schema of snapshot and delta is (key INT, value STRING, timestamp STRING, ts TIMESTAMP), and the delta table may contain multiple records of the same key if that key has been updated multiple times. In this case we should only merge the update with the latest timestamp with snapshot. To do so we can deduplicate the records in delta and only keep the one with the latest timestamp:
+```
+SELECT t.*
+FROM delta t where t.ts IN
+(SELECT MAX(ts) from delta s where s.key=t.key);
+```
