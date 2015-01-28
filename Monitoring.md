@@ -169,8 +169,8 @@ The main content of an email alert or notification is a job status report in Jso
 
 ```
 {
-	"job name": "...",
-	"job id": "...",
+	"job name": "Gobblin_Demo_Job",
+	"job id": "job_Gobblin_Demo_Job_1417487480842",
 	"job state": "COMMITTED",
 	"start time": 1417487480874,
 	"end time": 1417490858913,
@@ -179,7 +179,7 @@ The main content of an email alert or notification is a job status report in Jso
 	"completed tasks": 1,
 	"task states": [
 		{
-			"task id": "...",
+			"task id": "task_Gobblin_Demo_Job_1417487480842_0",
 			"task state": "COMMITTED",
 			"start time": 1417490795903,
 			"end time": 1417490858908,
