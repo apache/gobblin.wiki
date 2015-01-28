@@ -11,7 +11,7 @@ During the course of a job execution, Gobblin collects both system-defined and u
 
 ### Metric Collecting
 
-#### Pre-defined Metrics
+#### System-defined Metrics
 Internally, Gobblin pre-defines a minimum set of metrics listed below in two metric groups: `JOB` and `TASK` for job-level metrics and task-level metrics, respectively.  
 
 * `${metric_group}.${id}.records`: this metric keeps track of the total number of data records extracted by the job or task depending on the `${metric_group}`. The `${id}` is either a job ID or a task ID depending on the `${metric_group}`. 
@@ -35,6 +35,8 @@ Out-of-the-box, Gobblin supports reporting collected metrics to metric log files
 
 Job Execution History Store
 --------------------
+Gobblin also supports writing job execution information to a job execution history store backed by MySQL. The DDLs of the relevant MySQL tables are shown below:
+
 ```
 CREATE TABLE IF NOT EXISTS gobblin_job_executions (
 	job_name VARCHAR(128) NOT NULL,
@@ -141,5 +143,6 @@ CREATE TABLE IF NOT EXISTS gobblin_task_properties (
 );
 ```
 
-Email Notification
+Email Notifications 
 --------------------
+In addition to writing job execution information to the job execution history store, Gobblin also supports sending email notifications about job status.
