@@ -9,9 +9,9 @@ Metrics Collecting and Reporting
 --------------------
 During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. 
 
-# Metric Collecting
+### Metric Collecting
 
-## Pre-defined Metrics
+#### Pre-defined Metrics
 Internally, Gobblin pre-defines a minimum set of metrics listed below in two metric groups: `JOB` and `TASK` for job-level metrics and task-level metrics, respectively.  
 
 * `${metric_group}.${id}.records`: this metric keeps track of the total number of data records extracted by the job or task depending on the `${metric_group}`. The `${id}` is either a job ID or a task ID depending on the `${metric_group}`. 
@@ -19,7 +19,7 @@ Internally, Gobblin pre-defines a minimum set of metrics listed below in two met
 * `${metric_group}.${id}.bytes`: this metric keeps track of the total number of bytes extracted by the job or task depending on the `${metric_group}`.
 * `${metric_group}.${id}.bytesPerSecond`: this metric keeps track of the rate of data extraction as bytes extracted per second by the job or task depending on the `${metric_group}`.
 
-## User-defined Metrics
+#### User-defined Metrics
 Gobblin also allows users to define custom metrics in the custom `Source`, `Extractor`, `Converter`, `QualityChecker`, `ForkOperator`, `DataWriter`, and `DataPublisher classes. using the `JobMetrics` class. For example, let's say a user wants to keep track of the total number of connection attempts made to the data source by a job. This can be done using a `Counter`, say, named `sourceConnections`. The following code snapshot shows how the user gets and uses the `Counter`.
 
 ```
@@ -30,7 +30,7 @@ Counter sourceConnectionCounter = JobMetrics.getCounter(JobMetrics.name(MetricGr
 sourceConnectionCounter.inc();
 ```
 
-# Metric Reporting
+### Metric Reporting
 
 Job Execution History Store
 --------------------
