@@ -7,12 +7,14 @@ Gobblin employs a variety of approaches to monitor the status of the system and 
 
 Metrics Collecting and Reporting
 --------------------
-During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. 
+During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. Internally, Gobblin pre-defines a minimum set of metrics listed below in two metric groups: `JOB` and `TASK` for job-level metrics and task-level metrics, respectively.  
 
-* `${metric_group}.${job_id}.records`: total number of data records extracted so far.
-* `${metric_group}.${job_id}.recordsPerSecond`: data records extracted per second.
-* `${metric_group}.${job_id}.bytes`: total number of bytes extracted so far.
-* `${metric_group}.${job_id}.bytesPerSecond`: bytes extracted per second so far.
+* `${metric_group}.${id}.records`: this metric keeps track of the total number of data records extracted by the job or task depending on the `${metric_group}`. The `${id}` is either a job ID or a task ID depending on the `${metric_group}`. 
+* `${metric_group}.${id}.recordsPerSecond`: this metric keeps track of the rate of data extraction as data records extracted per second by the job or task depending on the `${metric_group}`.
+* `${metric_group}.${id}.bytes`: this metric keeps track of the total number of bytes extracted by the job or task depending on the `${metric_group}`.
+* `${metric_group}.${id}.bytesPerSecond`: this metric keeps track of the rate of data extraction as bytes extracted per second by the job or task depending on the `${metric_group}`.
+
+Gobblin also allows users to define custom metrics in the custom `Source`, `Extractor`, `Converter`, `QualityChecker`, `ForkOperator`, `DataWriter`, and `DataPublisher classes. using the `JobMetrics` class.
 
 Job Execution History Store
 --------------------
