@@ -7,7 +7,7 @@ Gobblin employs a variety of approaches to monitor the status of the system and 
 
 Metrics Collecting and Reporting
 --------------------
-During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. 
+During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. The [Metrics](https://dropwizard.github.io/metrics/) library is used internally. 
 
 ### Metric Collecting
 
@@ -20,7 +20,7 @@ Internally, Gobblin pre-defines a minimum set of metrics listed below in two met
 * `${metric_group}.${id}.bytesPerSecond`: this metric keeps track of the rate of data extraction as bytes extracted per second by the job or task depending on the `${metric_group}`.
 
 #### User-defined Metrics
-Gobblin also allows users to define custom metrics in the custom `Source`, `Extractor`, `Converter`, `QualityChecker`, `ForkOperator`, `DataWriter`, and `DataPublisher classes. using the `JobMetrics` class. For example, let's say a user wants to keep track of the total number of connection attempts made to the data source by a job. This can be done using a `Counter`, say, named `sourceConnections`. The following code snapshot shows how the user gets and uses the `Counter`.
+Gobblin also allows users to define custom metrics in the custom `Source`, `Extractor`, `Converter`, `QualityChecker`, `ForkOperator`, `DataWriter`, and `DataPublisher` classes. using the `JobMetrics` class. For example, let's say a user wants to keep track of the total number of connection attempts made to the data source by a job. This can be done using a `Counter`, say, named `sourceConnections`. The following code snapshot shows how the user gets and uses the `Counter`.
 
 ```
 // Get a new Counter with the given name in the form of JOB.${jobId}.sourceConnections 
@@ -31,6 +31,7 @@ sourceConnectionCounter.inc();
 ```
 
 ### Metric Reporting
+Out-of-the-box, Gobblin supports reporting collected metrics to metric log files stored in a root directory defined by the property `metrics.log.dir`. Each Gobblin job has its own subdirectory under the root directory and each run of the job has its own metric log file named after the job ID as `${job_id}.metrics.log`. 
 
 Job Execution History Store
 --------------------
