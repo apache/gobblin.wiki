@@ -7,12 +7,20 @@ Gobblin employs a variety of approaches to monitor the status of the system and 
 
 Metrics Collecting and Reporting
 --------------------
-During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. The [Metrics](https://dropwizard.github.io/metrics/) library is used internally. 
+Gobblin relies heavily on metrics to monitor the status of the system and job executions. The [Metrics](https://dropwizard.github.io/metrics/) library is used internally. 
 
 ### Metric Collecting
 
-#### System-defined Metrics
-Internally, Gobblin pre-defines a minimum set of metrics listed below in two metric groups: `JOB` and `TASK` for job-level metrics and task-level metrics, respectively.  
+#### JVM Metrics
+The standalone deployment of Gobblin runs in a single JVM so it's important to monitor the health of the JVM, through a set of pre-defined JVM metrics in the following four categories.
+
+* `jvm.gc`
+* `jvm.memory`
+* `jvm.threads`
+* `jvm.fileDescriptorRatio`
+
+#### Pre-defined Job Execution Metrics
+Internally, Gobblin pre-defines a minimum set of metrics listed below in two metric groups: `JOB` and `TASK` for job-level metrics and task-level metrics, respectively. Those metrics are useful in keeping track of the progress and performance of job executions.
 
 * `${metric_group}.${id}.records`: this metric keeps track of the total number of data records extracted by the job or task depending on the `${metric_group}`. The `${id}` is either a job ID or a task ID depending on the `${metric_group}`. 
 * `${metric_group}.${id}.recordsPerSecond`: this metric keeps track of the rate of data extraction as data records extracted per second by the job or task depending on the `${metric_group}`.
@@ -29,7 +37,6 @@ Counter sourceConnectionCounter = JobMetrics.getCounter(JobMetrics.name(MetricGr
 // Increment the counter by one for the connection attempt made above 
 sourceConnectionCounter.inc();
 ```
-
 For more details on how to define and use custom metrics, please refer to the Developer Guide. 
 
 ### Metric Reporting
