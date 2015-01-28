@@ -9,8 +9,6 @@ One way to perform compaction is using Hive. Let us look at a few examples.
 
 *&lt;lqiao&gt; There is a strong assumption on serial order of snapshot and delta, and snapshot and delta never overlap in time. We need to call it out in our deployment page to make sure that's the case. For the first release it's ok to live with that constraint. &lt;/lqiao&gt;*
 
-*&lt;stakiar&gt; The beginning of this document talks about the use case where the delta's coming in don't have a timestamp, they only have a (key, value). The end talks about the case where the delta's have a (key, value, ts). I think we should reverse the order of these sections. The norm should be having deltas with (key, value, ts), the exception should be having deltas with (key, value). &lt;/stakiar&gt;*
-
 Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been pulled and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
 We first create tables for snapshot and delta:
