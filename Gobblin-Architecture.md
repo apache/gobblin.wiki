@@ -80,8 +80,13 @@ Handling of Failures
 --------------------------------
 As a fault tolerance data ingestion framework, Gobblin employs multiple level of defenses against job and task failures. For job failures, Gobblin keeps track of the number of times a job fails consecutively and optionally sends out an alert email if the number exceeds a defined threshold so the owner of the job can jump in and investigate the failures. For task failures, Gobblin retries failed tasks in a job run up to a configurable maximum number of times. In addition to that, Gobblin also provides an option to enable retries of `WorkUnit`s corresponding to failed tasks across job runs. The idea is that if a task fails after all retries fail, the `WorkUnit` based on which the task gets created will be automatically included in the next run of the job if this type of retries is enabled. This type of retries is very useful in handling intermittent failures such as those due to temporary data source outrage.
 
+Job Scheduling
+--------------------------------
+Like mentioned above, a Gobblin job typically runs periodically on some schedule. Gobblin can be integrated with job schedulers such as [Azkaban](http://azkaban.github.io/) or Crontab. Out-of-the-box, Gobblin also ships with a built-in job scheduler backed by a [Quartz](http://quartz-scheduler.org/) scheduler, which is used as the default job scheduler in the standalone deployment. An important feature of Gobblin is that it decouples the job scheduler and the jobs scheduled by the scheduler such that different jobs may run in different deployment settings. This is achieved using the  abstraction `JobLauncher` that has different implementations for different deployment settings. For example, a job scheduler may have 5 jobs scheduled: 2 of them run locally on the same host as the scheduler using the `LocalJobLauncher`, whereas the rest 3 run on a Hadoop cluster somewhere using the `MRJobLauncher`. Which `JobLauncher` to use can be simply configured using the property `launcher.type`.
+
 Gobblin on a Single Node
 --------------------------------
+
 
 Gobblin on Hadoop MapReduce
 --------------------------------
