@@ -3,10 +3,16 @@
 
 Overview
 --------------------
-Gobblin employs a variety of approaches to monitor job executions.
+Gobblin employs a variety of approaches to monitor the status of the system and job executions. All the approaches are optional and can be configured to be turned on and off.
 
 Metrics Collecting and Reporting
 --------------------
+During the course of a job execution, Gobblin collects both system-defined and user-defined job and task metrics and reports them periodically to metric log files. 
+
+* `${metric_group}.${job_id}.records`: total number of data records extracted so far.
+* `${metric_group}.${job_id}.recordsPerSecond`: data records extracted per second.
+* `${metric_group}.${job_id}.bytes`: total number of bytes extracted so far.
+* `${metric_group}.${job_id}.bytesPerSecond`: bytes extracted per second so far.
 
 Job Execution History Store
 --------------------
