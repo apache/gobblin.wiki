@@ -5,6 +5,8 @@ One of the canonical use cases of Gobblin is periodically pulling data from data
 
 One way to perform compaction is using Hive. Let us look at a few examples.
 
+*&lt;stakiar&gt; I suggest adding some more introduction to this area; briefly mention the different topics you are going to cover in this page and the goal of each section. &lt;/stakiar&gt;*
+
 ### A Simple Example
 
 *&lt;lqiao&gt; There is a strong assumption on serial order of snapshot and delta, and snapshot and delta never overlap in time. We need to call it out in our deployment page to make sure that's the case. For the first release it's ok to live with that constraint. &lt;/lqiao&gt;*
