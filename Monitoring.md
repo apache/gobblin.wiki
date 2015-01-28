@@ -30,13 +30,15 @@ Counter sourceConnectionCounter = JobMetrics.getCounter(JobMetrics.name(MetricGr
 sourceConnectionCounter.inc();
 ```
 
+For more details on how to define and use custom metrics, please refer to the Developer Guide. 
+
 ### Metric Reporting
 Out-of-the-box, Gobblin supports reporting collected metrics to metric log files stored in a root directory defined by the property `metrics.log.dir`. Each Gobblin job has its own subdirectory under the root directory and each run of the job has its own metric log file named after the job ID as `${job_id}.metrics.log`. 
 
 Job Execution History Store
 --------------------
-Gobblin also supports writing job execution information to a job execution history store backed by MySQL. The DDLs of the relevant MySQL tables are shown below:
-
+Gobblin also supports writing job execution information to a job execution history store backed by a database of choice. Gobblin uses MySQL by default and it ships with the SQL DDLs of the relevant MySQL tables shown below, although  it still allows users can choose which database to use as long as the schema of the tables is compatible. Users can use the properties `job.history.store.url` and `job.history.store.jdbc.driver` to specify the database URL and the JDBC driver to work with the database of choice. 
+  
 ```
 CREATE TABLE IF NOT EXISTS gobblin_job_executions (
 	job_name VARCHAR(128) NOT NULL,
