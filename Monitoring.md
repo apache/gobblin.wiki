@@ -12,12 +12,14 @@ Gobblin relies heavily on metrics to monitor the status of the system and job ex
 ### Metric Collecting
 
 #### JVM Metrics
-The standalone deployment of Gobblin runs in a single JVM so it's important to monitor the health of the JVM, through a set of pre-defined JVM metrics in the following four categories.
+The standalone deployment of Gobblin runs in a single JVM so it's important to monitor the health of the JVM, through a set of pre-defined JVM metrics in the following four categories. 
 
-* `jvm.gc`
-* `jvm.memory`
-* `jvm.threads`
-* `jvm.fileDescriptorRatio`
+* `jvm.gc`: this covers metrics related to garbage collection, e.g., counts and time spent on garbage collection.
+* `jvm.memory`: this covers metrics related to memory usage, e.g., detailed heap usage.  
+* `jvm.threads`: this covers metrics related to thread states, e.g., thread count and thread deadlocks.
+* `jvm.fileDescriptorRatio`: this measures the ratio of open file descriptors.
+
+All JVM metrics are reported via JMX and can be checked using tools such as [VisualVM](http://visualvm.java.net/) or JConsole. 
 
 #### Pre-defined Job Execution Metrics
 Internally, Gobblin pre-defines a minimum set of metrics listed below in two metric groups: `JOB` and `TASK` for job-level metrics and task-level metrics, respectively. Those metrics are useful in keeping track of the progress and performance of job executions.
@@ -32,7 +34,7 @@ Gobblin also allows users to define custom metrics in the custom `Source`, `Extr
 
 ```
 // Get a new Counter with the given name in the form of JOB.${jobId}.sourceConnections 
-Counter sourceConnectionCounter = JobMetrics.getCounter(JobMetrics.name(MetricGroup.JOB, jobId, "sourceConnections"));
+Counter sourceConnectionCounter = JobMetrics.getCounter(JobMetrics.name(JobMetrics.MetricGroup.JOB, jobId, "sourceConnections"));
 // Code to establish a connection to the data source
 // Increment the counter by one for the connection attempt made above 
 sourceConnectionCounter.inc();
