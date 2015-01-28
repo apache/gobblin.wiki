@@ -163,4 +163,30 @@ CREATE TABLE IF NOT EXISTS gobblin_task_properties (
 
 Email Notifications 
 --------------------
-In addition to writing job execution information to the job execution history store, Gobblin also supports sending email notifications about job status. Job status notifications fall into two categories: alerts in case of job failures and normal notifications in case of successful job completions. Users can choose to enable or disable both categories using the properties `email.alert.enabled` and `email.notification.enabled`.
+In addition to writing job execution information to the job execution history store, Gobblin also supports sending email notifications about job status. Job status notifications fall into two categories: alerts in case of job failures and normal notifications in case of successful job completions. Users can choose to enable or disable both categories using the properties `email.alert.enabled` and `email.notification.enabled`. 
+
+The main content of an email alert or notification is a job status report in Json format. Below is an example job status report:
+
+```
+{
+	"job name": "...",
+	"job id": "...",
+	"job state": "COMMITTED",
+	"start time": 1417487480874,
+	"end time": 1417490858913,
+	"duration": 3378039,
+	"tasks": 1,
+	"completed tasks": 1,
+	"task states": [
+		{
+			"task id": "...",
+			"task state": "COMMITTED",
+			"start time": 1417490795903,
+			"end time": 1417490858908,
+			"duration": 63005,
+			"high watermark": -1,
+			"exception": ""
+		}
+	]
+}
+``` 
