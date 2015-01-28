@@ -27,6 +27,8 @@ Internally, Gobblin pre-defines a minimum set of metrics listed below in two met
 * `${metric_group}.${id}.bytes`: this metric keeps track of the total number of bytes extracted by the job or task depending on the `${metric_group}`.
 * `${metric_group}.${id}.bytesPerSecond`: this metric keeps track of the rate of data extraction as bytes extracted per second by the job or task depending on the `${metric_group}`.
 
+The above metrics are also reported as Hadoop MapReduce counters for Gobblin jobs running on Hadoop.
+
 ### User-defined Metrics
 Gobblin also allows users to define custom metrics in the custom `Source`, `Extractor`, `Converter`, `QualityChecker`, `ForkOperator`, `DataWriter`, and `DataPublisher` classes. using the `JobMetrics` class. For example, let's say a user wants to keep track of the total number of connection attempts made to the data source by a job. This can be done using a `Counter`, say, named `sourceConnections`. The following code snapshot shows how the user gets and uses the `Counter`.
  
@@ -126,17 +128,17 @@ CREATE TABLE IF NOT EXISTS gobblin_task_metrics (
 );
 
 CREATE TABLE IF NOT EXISTS gobblin_job_properties (
-    property_id BIGINT(21) NOT NULL AUTO_INCREMENT,
-    job_id VARCHAR(128) NOT NULL,
-    property_key VARCHAR(128) NOT NULL,
-    property_value VARCHAR(128) NOT NULL,
+        property_id BIGINT(21) NOT NULL AUTO_INCREMENT,
+        job_id VARCHAR(128) NOT NULL,
+        property_key VARCHAR(128) NOT NULL,
+        property_value VARCHAR(128) NOT NULL,
 	created_ts TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	last_modified_ts TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (property_id),
 	FOREIGN KEY (job_id)
-    REFERENCES gobblin_job_executions(job_id)
-    ON DELETE CASCADE,
-    INDEX (property_key)
+        REFERENCES gobblin_job_executions(job_id)
+        ON DELETE CASCADE,
+        INDEX (property_key)
 );
 
 CREATE TABLE IF NOT EXISTS gobblin_task_properties (
