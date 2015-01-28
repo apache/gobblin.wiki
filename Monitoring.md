@@ -142,17 +142,17 @@ CREATE TABLE IF NOT EXISTS gobblin_job_properties (
 );
 
 CREATE TABLE IF NOT EXISTS gobblin_task_properties (
-    property_id BIGINT(21) NOT NULL AUTO_INCREMENT,
-    task_id VARCHAR(128) NOT NULL,
-    property_key VARCHAR(128) NOT NULL,
-    property_value VARCHAR(128) NOT NULL,
+        property_id BIGINT(21) NOT NULL AUTO_INCREMENT,
+        task_id VARCHAR(128) NOT NULL,
+        property_key VARCHAR(128) NOT NULL,
+        property_value VARCHAR(128) NOT NULL,
 	created_ts TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	last_modified_ts TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 	PRIMARY KEY (property_id),
 	FOREIGN KEY (task_id)
-    REFERENCES gobblin_task_executions(task_id)
-    ON DELETE CASCADE,
-    INDEX (property_key)
+        REFERENCES gobblin_task_executions(task_id)
+        ON DELETE CASCADE,
+        INDEX (property_key)
 );
 ```
 
