@@ -76,9 +76,9 @@ Typically a Gobblin job runs periodically on some schedule and each run of the j
 
 Out-of-the-box, Gobblin uses an implementation of the state store that serializes job and task states into Hadoop `SequenceFile`s, one per job run. Each job has a separate directory where its job and task state `SequenceFile`s are stored. The file system on which the `SequenceFile`-based state store resides is configurable.   
 
-Handling of Job and Task Failures
+Handling of Failures
 --------------------------------
- 
+As a fault tolerance data ingestion framework, Gobblin employs multiple level of defenses against job and task failures. For job failures, Gobblin keeps track of the number of times a job fails consecutively and optionally sends out an alert email if the number exceeds a defined threshold so the owner of the job can jump in and investigate the failures. For task failures, Gobblin retries failed tasks in a job run up to a configurable maximum number of times. In addition to that, Gobblin also provides an option to enable retries of `WorkUnit`s corresponding to failed tasks across job runs. The idea is that if a task fails after all retries fail, the `WorkUnit` based on which the task gets created will be automatically included in the next run of the job if this type of retries is enabled. This type of retries is very useful in handling intermittent failures such as those due to temporary data source outrage.
 
 Gobblin on a Single Node
 --------------------------------
