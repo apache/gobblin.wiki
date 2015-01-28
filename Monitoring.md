@@ -3,7 +3,7 @@
 
 Overview
 --------------------
-Gobblin employs a variety of approaches to monitor the status of the system and job executions. All the approaches are optional and can be configured to be turned on and off.
+Gobblin employs a variety of approaches to monitor the status of the system and job executions. All the approaches are optional and can be configured to be turned on and off in different combinations.
 
 Metrics Collecting and Reporting
 --------------------
@@ -46,7 +46,7 @@ Metrics reported to JMX can be checked using using tools such as [VisualVM](http
 
 Job Execution History Store
 --------------------
-Gobblin also supports writing job execution information to a job execution history store backed by a database of choice. Gobblin uses MySQL by default and it ships with the SQL DDLs of the relevant MySQL tables shown below, although  it still allows users can choose which database to use as long as the schema of the tables is compatible. Users can use the properties `job.history.store.url` and `job.history.store.jdbc.driver` to specify the database URL and the JDBC driver to work with the database of choice. 
+Gobblin also supports writing job execution information to a job execution history store backed by a database of choice. Gobblin uses MySQL by default and it ships with the SQL DDLs of the relevant MySQL tables shown below, although  it still allows users to choose which database to use as long as the schema of the tables is compatible. Users can use the properties `job.history.store.url` and `job.history.store.jdbc.driver` to specify the database URL and the JDBC driver to work with the database of choice. 
   
 ```
 CREATE TABLE IF NOT EXISTS gobblin_job_executions (
@@ -156,4 +156,4 @@ CREATE TABLE IF NOT EXISTS gobblin_task_properties (
 
 Email Notifications 
 --------------------
-In addition to writing job execution information to the job execution history store, Gobblin also supports sending email notifications about job status.
+In addition to writing job execution information to the job execution history store, Gobblin also supports sending email notifications about job status. Job status notifications fall into two categories: alerts in case of job failures and normal notifications in case of successful job completions. Users can choose to enable or disable both categories using the properties `email.alert.enabled` and `email.notification.enabled`.
