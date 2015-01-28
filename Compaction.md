@@ -100,6 +100,7 @@ for (i from 2 to k)
 Then we can do the same thing as in the previous example.
 
 ### Schema Changes
+*&lt;stakiar&gt; I know not all users may be using Avro, but does Avro provide an functionality to do schema evolution with Hive automatically? &lt;/stakiar&gt;*
 
 Suppose we have a snapshot table and a delta table, with the same key attributes but different value attributes. Changing key attributes is out of the scope of this document, since it requires specific solutions depending on how the key attributes are changed.
 
