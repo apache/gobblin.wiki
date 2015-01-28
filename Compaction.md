@@ -58,10 +58,15 @@ WHERE snapshot.key NOT IN
 
 However, this only works if the primary key of snapshot and delta contains a single attribute.
 
-Finally we do a UNION ALL on not_updated and delta:
+Finally we do a UNION ALL on not_updated and delta, and insert it to the new_snapshot table:
 ```
-CREATE TABLE new_snapshot AS 
-SELECT * FROM not_affected
+CREATE EXTERNAL TABLE new_snapshot
+STORED AS AVRO
+LOCATION '<path-to-new_snapshot.avro>'
+TBLPROPERTIES ('avro.schema.url'='<path-to-schema.avsc>');
+
+INSERT OVERWRITE TABLE new_snapshot AS 
+SELECT * FROM not_updated
 UNION ALL
 SELECT * FROM delta;
 ```
@@ -84,7 +89,7 @@ for (i from 2 to k)
         ON merged_delta.key=delta_i.key
         WHERE delta_i.key IS NULL;
     INSERT OVERWRITE TABLE tmp_delta
-        SELECT * FROM merged_delta
+        SELECT * FROM diff
         UNION ALL
         SELECT * FROM delta_i;
     merged_delta = tmp_delta;
@@ -117,8 +122,8 @@ ADD COLUMNS (value2 STRING);
 
 Suppose the schema of snapshot is (key INT, value1 STRING, value2 STRING) and the schema of delta is (key INT, value1 STRING). Then we can simply project value2 out in the UNION ALL statement:
 ```
-CREATE TABLE new_snapshot AS 
-SELECT key, value1 FROM not_affected
+INSERT OVERWRITE TABLE new_snapshot AS 
+SELECT key, value1 FROM not_updated
 UNION ALL
 SELECT * FROM delta;
 ```
@@ -159,7 +164,7 @@ SELECT * FROM snapshot
 UNION ALL
 SELECT * FROM delta;
 
-CREATE TABLE new_snapshot AS
+INSERT OVERWRITE TABLE new_snapshot AS
 SELECT t.*
 FROM merged t WHERE t.ts IN
 (SELECT MAX(ts) FROM merged s
