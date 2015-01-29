@@ -13,6 +13,8 @@ One way to perform compaction is using Hive. Let us look at a few examples.
 
 *&lt;stakiar&gt; Looks like the first part of the document talks about how to handle the case where the deltas only have (key, value). This would require snapshots and deltas to be taken sequentially. However, looks like the end of the document talks about how to do compaction with deltas (key, value, delta), which would allow deltas to be taken in parallel with snapshots. It would probably be a good idea to touch upon this point at the beginning of the document, that way it's clearer to the users what the tradeoffs are between having the delta schema as (key, value) vs. (key, value, delta). &lt;/stakiar&gt;*
 
+*&lt;hcai&gt; I think there might be two use cases: 1. apply delta on snapshot; 2. rollup hourly into daily. *&lt;/hcai&gt;
+
 Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been pulled and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
 We first create tables for snapshot and delta:
