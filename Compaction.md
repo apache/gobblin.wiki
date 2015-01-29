@@ -7,13 +7,13 @@ One way to perform compaction is using Hive. Let us look at a few examples.
 
 *&lt;stakiar&gt; I suggest adding some more introduction to this area; briefly mention the different topics you are going to cover in this page and the goal of each section. &lt;/stakiar&gt;*
 
+*&lt;hcai&gt; I think there might be two use cases: 1. apply delta on snapshot; 2. rollup hourly into daily. *&lt;/hcai&gt;*
+
 ### A Simple Example
 
 *&lt;lqiao&gt; There is a strong assumption on serial order of snapshot and delta, and snapshot and delta never overlap in time. We need to call it out in our deployment page to make sure that's the case. For the first release it's ok to live with that constraint. &lt;/lqiao&gt;*
 
 *&lt;stakiar&gt; Looks like the first part of the document talks about how to handle the case where the deltas only have (key, value). This would require snapshots and deltas to be taken sequentially. However, looks like the end of the document talks about how to do compaction with deltas (key, value, delta), which would allow deltas to be taken in parallel with snapshots. It would probably be a good idea to touch upon this point at the beginning of the document, that way it's clearer to the users what the tradeoffs are between having the delta schema as (key, value) vs. (key, value, delta). &lt;/stakiar&gt;*
-
-*&lt;hcai&gt; I think there might be two use cases: 1. apply delta on snapshot; 2. rollup hourly into daily. *&lt;/hcai&gt;
 
 Suppose we have one snapshot table 'snapshot (key INT, value STRING)' and one delta table 'delta (key INT, value STRING)'. Both tables have been pulled and stored in avro format (e.g., snapshot.avro, delta.avro, schema.avsc).
 
@@ -81,6 +81,8 @@ Does this generate avro files automatically or the data format needs to be speci
 We need to make sure the compaction outcome is not just in hive but also in avro format (first release), so down stream can continue with Pig or M/R to process the data. 
 &lt;/lqiao&gt;*
 
+*&lt;hcai&gt; this would mean the order of the data is no longer in the original order. *&lt;/hcai&gt;*
+
 ### Multiple Deltas
 
 One extraction of the delta tables may get multiple delta tables of a snapshot. Suppose we have a snapshot table and multiple delta tables delta_1,..., delta_k, in the order of timestamp (thus if j>i, an update on a key on delta_j should trump an update on the same key on delta_i). We can first merge the delta tables into a single delta table with the following pseudocode:
@@ -102,6 +104,8 @@ for (i from 2 to k)
 ```
 
 Then we can do the same thing as in the previous example.
+
+*&lt;hcai&gt; Would UNION ALL all deltas and use the timestamp technique mentioned below to remove dups a good option? *&lt;/hcai&gt;*
 
 ### Schema Changes
 *&lt;stakiar&gt; I know not all users may be using Avro, but does Avro provide an functionality to do schema evolution with Hive automatically? &lt;/stakiar&gt;*
@@ -150,6 +154,8 @@ WHERE delta.key IS NULL;
 
 This tells Hive to join corresponding partitions in snapshot and delta, rather than join the full tables.
 
+*&lt;hcai&gt; The year/month column doesn't match with the sql.  Does the date partition column needs to be specified before other columns in the ON condition? *&lt;/hcai&gt;*
+
 ### Duplicate Keys in Delta
 
 Suppose the schema of snapshot and delta is (key INT, value STRING, ts TIMESTAMP), and the delta table may contain multiple records of the same key if that key has been updated multiple times. In this case we should only merge the update with the latest timestamp with snapshot. To do so we can deduplicate the records in delta and only keep the one with the latest timestamp:
@@ -159,6 +165,7 @@ FROM delta t WHERE t.ts IN
 (SELECT MAX(ts) FROM delta s
  WHERE s.key=t.key);
 ```
+
 ### Overlap of Pulling Snapshot and Delta
 
 In some applications the job pulling the snapshot and the job pulling the delta may run in parallel rather than sequentially. This means that it is possible that some records in delta are _older_ than the corresponding records in snapshot, and such records in the snapshot should survive after merging snapshot and delta.
@@ -177,3 +184,5 @@ FROM merged t WHERE t.ts IN
 (SELECT MAX(ts) FROM merged s
  WHERE s.key=t.key);
 ```
+
+*&lt;hcai&gt; It seems to me that the performance of that query might not be good, should that just be a group by query? *&lt;/hcai&gt;*
