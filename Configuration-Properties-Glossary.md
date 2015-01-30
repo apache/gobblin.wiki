@@ -9,88 +9,223 @@ Default file system URI for all file storage; over-writable by more specific con
 file:///
 ###### Required
 No
-### jobconf.dir
-##### Description
+#### jobconf.dir
+###### Description
 Directory where all job configuration files are running Gobblin  in the standalone mode.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
-### jobconf.extensions
-##### Description
+#### jobconf.extensions
+###### Description
 Comma-separated list of supported job configuration file extensions. When running in standalone mode, Gobblin will only pick up job files ending in these suffixes.
-##### Default Value
+###### Default Value
 pull,job
-##### Required
+###### Required
 No
-### jobconf.monitor.interval
-##### Description
+#### jobconf.monitor.interval
+###### Description
 Job configuration file directory monitoring interval in milliseconds. When running in standalone mode, Gobblin will check jobconf.dir every "x" milliseconds to look for new config files.
-##### Default Value
+###### Default Value
 300000
-##### Required
+###### Required
 No
-### job.lock.dir
-##### Description
+#### job.lock.dir
+###### Description
 Directory where job locks are stored.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
-### state.store.dir
-##### Description
+#### state.store.dir
+###### Description
 Root directory where job and task state files are stored.
+###### Default Value
+None
+###### Required
+Yes
+#### state.store.fs.uri
+###### Description
+File system URI for file-system-based job/task state store.
+###### Default Value
+file:///
+###### Required
+No
+#### metrics.enabled
+###### Description
+Whether metrics collecting and reporting are enabled or not.
+###### Default Value
+true
+###### Required
+No
+#### metrics.report.interval
+###### Description
+Metrics reporting interval in milliseconds.
+###### Default Value
+60000
+###### Required
+No
+#### framework.jars 
+##### Description
+Comma-separated list of jars the Gobblin framework depends on.
+##### Default Value
+None
+##### Required
+No
+#### launcher.type 
+##### Description
+Job launcher type; one of LOCAL, MAPREDUCE, YARN.
+##### Default Value
+ LOCAL 
+##### Required
+No
+#### taskexecutor.threadpool.size 
+##### Description
+Size of the thread pool used by task executor for task execution.
+##### Default Value
+ 10 
+##### Required
+No
+#### tasktracker.threadpool.coresize 
+##### Description
+Core size of the thread pool used by task tracker for task state tracking and reporting.
+##### Default Value
+ 10 
+##### Required
+No
+#### tasktracker.threadpool.maxsize 
+##### Description
+Maximum size of the thread pool used by task tracker for task state tracking and reporting.
+##### Default Value
+ 10 
+##### Required
+No
+#### taskretry.threadpool.coresize 
+##### Description
+Core size of the thread pool used by the task executor for task retries.
+##### Default Value
+ 2 
+##### Required
+No
+#### taskretry.threadpool.maxsize 
+##### Description
+Maximum size of the thread pool used by the task executor for task retries.
+##### Default Value
+ 2 
+##### Required
+No
+#### task.maxretries 
+##### Description
+Maximum number of task retries.
+##### Default Value
+ 5 
+##### Required
+No
+#### task.retry.intervalinsec 
+##### Description
+Interval in seconds between task retries.
+##### Default Value
+ 300 
+##### Required
+No
+#### task.status.reportintervalinms 
+##### Description
+Task status reporting interval in milliseconds.
+##### Default Value
+ 30000 
+##### Required
+No
+#### writer.destination.type 
+##### Description
+Writer destination type; one of {HDFS, KAFKA}.
+##### Default Value
+ HDFS 
+##### Required
+No
+#### writer.output.format 
+##### Description
+Writer output format; one of {AVRO, PARQUET, CSV}.
+##### Default Value
+ AVRO 
+##### Required
+No
+#### writer.fs.uri 
+##### Description
+File system URI for writer output.
+##### Default Value
+ file:/// 
+##### Required
+No
+#### writer.staging.dir 
+##### Description
+Staging directory of writer output.
 ##### Default Value
 None
 ##### Required
 Yes
-### state.store.fs.uri
+#### writer.output.dir 
 ##### Description
-File system URI for file-system-based job/task state store.
+Output directory of writer output.
 ##### Default Value
-file:///
+None
+##### Required
+Yes
+#### email.alert.enabled 
+##### Description
+Whether alert emails are enabled or not.
+##### Default Value
+ false 
 ##### Required
 No
-### metrics.enabled
+#### email.notification.enabled 
 ##### Description
-Whether metrics collecting and reporting are enabled or not.
+Whether job completion notification emails are enabled or not.
 ##### Default Value
-true
+ false 
 ##### Required
 No
-### metrics.report.interval
+#### email.host 
 ##### Description
-Metrics reporting interval in milliseconds.
+Host name of the email server.
 ##### Default Value
-60000
+None
+##### Required
+Yes
+#### email.smtp.port 
+##### Description
+SMTP port number.
+##### Default Value
+None
+##### Required
+Yes
+#### email.user 
+##### Description
+User name of the sender email account.
+##### Default Value
+None
 ##### Required
 No
-
-Name | Description | Default | Required
----- | ----------- | ------- | --------
-framework.jars | Comma-separated list of jars the Gobblin framework depends on. |   | N
-launcher.type | Job launcher type; one of LOCAL, MAPREDUCE, YARN. | LOCAL | N
-taskexecutor.threadpool.size | Size of the thread pool used by task executor for task execution. | 10 | N
-tasktracker.threadpool.coresize | Core size of the thread pool used by task tracker for task state tracking and reporting. | 10 | N
-tasktracker.threadpool.maxsize | Maximum size of the thread pool used by task tracker for task state tracking and reporting. | 10 | N
-taskretry.threadpool.coresize | Core size of the thread pool used by the task executor for task retries. | 2 | N
-taskretry.threadpool.maxsize | Maximum size of the thread pool used by the task executor for task retries. | 2 | N
-task.maxretries | Maximum number of task retries. | 5 | N
-task.retry.intervalinsec | Interval in seconds between task retries. | 300 | N
-task.status.reportintervalinms | Task status reporting interval in milliseconds. | 30000 | N
-writer.destination.type | Writer destination type; one of {HDFS, KAFKA}. | HDFS | N
-writer.output.format | Writer output format; one of {AVRO, PARQUET, CSV}. | AVRO | N
-writer.fs.uri | File system URI for writer output. | file:/// | N
-writer.staging.dir | Staging directory of writer output. |   | Y
-writer.output.dir | Output directory of writer output. |   | Y
-email.alert.enabled | Whether alert emails are enabled or not. | false | N
-email.notification.enabled | Whether job completion notification emails are enabled or not. | false | N
-email.host | Host name of the email server. |   | Y
-email.smtp.port | SMTP port number. |   | Y
-email.user | User name of the sender email account. |   | N
-email.password | User password of the sender email account. |   | N
-email.from | Sender email address. |   | Y
-email.tos | Comma-separated list of recipient email addresses. |   | Y
+#### email.password 
+##### Description
+User password of the sender email account.
+##### Default Value
+None
+##### Required
+No
+#### email.from 
+##### Description
+Sender email address.
+##### Default Value
+None
+##### Required
+Yes
+#### email.tos 
+##### Description
+Comma-separated list of recipient email addresses.
+##### Default Value
+None
+##### Required
+Yes
 
 ## Job Configuration Properties
 ### Common Extractor Configuration Properties
