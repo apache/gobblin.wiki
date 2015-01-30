@@ -4,7 +4,7 @@
 * User Guide
   * [Deployment](Gobblin Deployment)
   * [Compaction](Compaction)
-  * [Configuration](Configuration)
+  * [Configuration Glossary](Configuration Properties Glossary)
   * [Monitoring](Monitoring)
   * [Troubleshooting (Q&A)](Troubleshooting)
 * Developer Guide
