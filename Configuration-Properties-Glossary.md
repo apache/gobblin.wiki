@@ -2,6 +2,13 @@
 * Reviewer: Ziyang
 
 ## System Configuration Properties
+### fs.uri
+#### Description
+Default file system URI for all file storage; over-writable by more specific configuration properties.
+#### Default Value
+file:///
+#### Required
+N
 Name | Description | Default | Required
 ---- | ----------- | ------- | --------
 fs.uri | Default file system URI for all file storage; over-writable by more specific configuration properties. | file:/// | N
