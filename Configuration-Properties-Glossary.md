@@ -32,21 +32,21 @@ Job configuration file directory monitoring interval in milliseconds. When runni
 No
 #### job.lock.dir
 ###### Description
-Directory where job locks are stored.
+Directory where job locks are stored. Job locks are used by the scheduler to check if a job an instance of the job is currently running. If there is already a running instance, then the execution will get skipped.
 ###### Default Value
 None
 ###### Required
 Yes
 #### state.store.dir
 ###### Description
-Root directory where job and task state files are stored.
+Root directory where job and task state files are stored. The state-store is used by Gobblin to track state between different executions of a job. All state-store files will be written to this directory.
 ###### Default Value
 None
 ###### Required
 Yes
 #### state.store.fs.uri
 ###### Description
-File system URI for file-system-based job/task state store.
+File system URI for file-system-based state stores.
 ###### Default Value
 file:///
 ###### Required
@@ -67,21 +67,21 @@ Metrics reporting interval in milliseconds.
 No
 #### framework.jars 
 ###### Description
-Comma-separated list of jars the Gobblin framework depends on.
+Comma-separated list of jars the Gobblin framework depends on. These jars will be added to the classpath of any dependent processes that spawns.
 ###### Default Value
 None
 ###### Required
 No
 #### launcher.type 
 ###### Description
-Job launcher type; one of LOCAL, MAPREDUCE, YARN.
+Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine, MAPREDUCE runs on a Hadoop cluster, and YARN runs on a YARN cluster.
 ###### Default Value
 LOCAL 
 ###### Required
 No
 #### taskexecutor.threadpool.size 
 ###### Description
-Size of the thread pool used by task executor for task execution.
+Size of the thread pool used by task executor for task execution. Each task executor will spawn this many threads to execute any Tasks that is has been allocated.
 ###### Default Value
 10 
 ###### Required
@@ -116,14 +116,14 @@ Maximum size of the thread pool used by the task executor for task retries.
 No
 #### task.maxretries 
 ###### Description
-Maximum number of task retries.
+Maximum number of task retries. A task will be re-tried this many times before it is considered a failure.
 ###### Default Value
 5 
 ###### Required
 No
 #### task.retry.intervalinsec 
 ###### Description
-Interval in seconds between task retries.
+Interval in seconds between task retries. The interval increases linearly with each retry.
 ###### Default Value
 300 
 ###### Required
@@ -137,14 +137,14 @@ Task status reporting interval in milliseconds.
 No
 #### writer.destination.type 
 ###### Description
-Writer destination type; one of {HDFS, KAFKA}.
+Writer destination type; currently only writing to HDFS is supported.
 ###### Default Value
 HDFS 
 ###### Required
 No
 #### writer.output.format 
 ###### Description
-Writer output format; one of {AVRO, PARQUET, CSV}.
+Writer output format; currently only Avro is supported.
 ###### Default Value
 AVRO 
 ###### Required
@@ -158,28 +158,28 @@ file:///
 No
 #### writer.staging.dir 
 ###### Description
-Staging directory of writer output.
+Staging directory of writer output. All staging data that the writer produces will be placed in this directory, but all the data will be eventually moved to the writer.output.dir.
 ###### Default Value
 None
 ###### Required
 Yes
 #### writer.output.dir 
 ###### Description
-Output directory of writer output.
+Output directory of writer output. All output data that the writer produces will be placed in this directory, but all the data will be eventually moved to the final directory by the publisher.
 ###### Default Value
 None
 ###### Required
 Yes
 #### email.alert.enabled 
 ###### Description
-Whether alert emails are enabled or not.
+Whether alert emails are enabled or not. Email alerts are only sent out when jobs fail consecutively job.max.failures number of times.
 ###### Default Value
 false 
 ###### Required
 No
 #### email.notification.enabled 
 ###### Description
-Whether job completion notification emails are enabled or not.
+Whether job completion notification emails are enabled or not. Notification emails are sent whenever the job completes, regardless of whether it failed or not.
 ###### Default Value
 false 
 ###### Required
@@ -190,14 +190,14 @@ Host name of the email server.
 ###### Default Value
 None
 ###### Required
-Yes
+Yes, if email notifications or alerts are enabled.
 #### email.smtp.port 
 ###### Description
 SMTP port number.
 ###### Default Value
 None
 ###### Required
-Yes
+Yes, if email notifications or alerts are enabled.
 #### email.user 
 ###### Description
 User name of the sender email account.
@@ -218,14 +218,14 @@ Sender email address.
 ###### Default Value
 None
 ###### Required
-Yes
+Yes, if email notifications or alerts are enabled.
 #### email.tos 
 ###### Description
 Comma-separated list of recipient email addresses.
 ###### Default Value
 None
 ###### Required
-Yes
+Yes, if email notifications or alerts are enabled.
 
 ## Job Configuration Properties
 ### Common Extractor Configuration Properties
