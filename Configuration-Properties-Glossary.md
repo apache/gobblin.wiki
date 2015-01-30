@@ -3,11 +3,11 @@
 
 ## System Configuration Properties
 ### fs.uri
-#### Description
+##### Description
 Default file system URI for all file storage; over-writable by more specific configuration properties.
-#### Default Value
+##### Default Value
 file:///
-#### Required
+##### Required
 N
 Name | Description | Default | Required
 ---- | ----------- | ------- | --------
