@@ -66,675 +66,675 @@ Metrics reporting interval in milliseconds.
 ###### Required
 No
 #### framework.jars 
-##### Description
+###### Description
 Comma-separated list of jars the Gobblin framework depends on.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### launcher.type 
-##### Description
+###### Description
 Job launcher type; one of LOCAL, MAPREDUCE, YARN.
-##### Default Value
+###### Default Value
 LOCAL 
-##### Required
+###### Required
 No
 #### taskexecutor.threadpool.size 
-##### Description
+###### Description
 Size of the thread pool used by task executor for task execution.
-##### Default Value
+###### Default Value
 10 
-##### Required
+###### Required
 No
 #### tasktracker.threadpool.coresize 
-##### Description
+###### Description
 Core size of the thread pool used by task tracker for task state tracking and reporting.
-##### Default Value
+###### Default Value
 10 
-##### Required
+###### Required
 No
 #### tasktracker.threadpool.maxsize 
-##### Description
+###### Description
 Maximum size of the thread pool used by task tracker for task state tracking and reporting.
-##### Default Value
+###### Default Value
 10 
-##### Required
+###### Required
 No
 #### taskretry.threadpool.coresize 
-##### Description
+###### Description
 Core size of the thread pool used by the task executor for task retries.
-##### Default Value
+###### Default Value
 2 
-##### Required
+###### Required
 No
 #### taskretry.threadpool.maxsize 
-##### Description
+###### Description
 Maximum size of the thread pool used by the task executor for task retries.
-##### Default Value
+###### Default Value
 2 
-##### Required
+###### Required
 No
 #### task.maxretries 
-##### Description
+###### Description
 Maximum number of task retries.
-##### Default Value
+###### Default Value
 5 
-##### Required
+###### Required
 No
 #### task.retry.intervalinsec 
-##### Description
+###### Description
 Interval in seconds between task retries.
-##### Default Value
+###### Default Value
 300 
-##### Required
+###### Required
 No
 #### task.status.reportintervalinms 
-##### Description
+###### Description
 Task status reporting interval in milliseconds.
-##### Default Value
+###### Default Value
 30000 
-##### Required
+###### Required
 No
 #### writer.destination.type 
-##### Description
+###### Description
 Writer destination type; one of {HDFS, KAFKA}.
-##### Default Value
+###### Default Value
 HDFS 
-##### Required
+###### Required
 No
 #### writer.output.format 
-##### Description
+###### Description
 Writer output format; one of {AVRO, PARQUET, CSV}.
-##### Default Value
+###### Default Value
 AVRO 
-##### Required
+###### Required
 No
 #### writer.fs.uri 
-##### Description
+###### Description
 File system URI for writer output.
-##### Default Value
+###### Default Value
 file:/// 
-##### Required
+###### Required
 No
 #### writer.staging.dir 
-##### Description
+###### Description
 Staging directory of writer output.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### writer.output.dir 
-##### Description
+###### Description
 Output directory of writer output.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### email.alert.enabled 
-##### Description
+###### Description
 Whether alert emails are enabled or not.
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### email.notification.enabled 
-##### Description
+###### Description
 Whether job completion notification emails are enabled or not.
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### email.host 
-##### Description
+###### Description
 Host name of the email server.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### email.smtp.port 
-##### Description
+###### Description
 SMTP port number.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### email.user 
-##### Description
+###### Description
 User name of the sender email account.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### email.password 
-##### Description
+###### Description
 User password of the sender email account.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### email.from 
-##### Description
+###### Description
 Sender email address.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### email.tos 
-##### Description
+###### Description
 Comma-separated list of recipient email addresses.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 
 ## Job Configuration Properties
 ### Common Extractor Configuration Properties
 #### source.entity 
-##### Description
+###### Description
 Name of the source entity (i.e. the source table name) that needs to be pulled from the source
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### source.timezone 
-##### Description
+###### Description
 Timezone of the data being pulled in by the extractor
-##### Default Value
+###### Default Value
 PST 
-##### Required
+###### Required
 Yes
 #### source.max.number.of.partitions 
-##### Description
+###### Description
 Maximum number of partitions to split this current run across
-##### Default Value
+###### Default Value
 20 
-##### Required
+###### Required
 No
 #### source.skip.first.record 
-##### Description
+###### Description
 True if you want to skip the first record of each data partition
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### extract.namespace 
-##### Description
+###### Description
 Namespace for the extract data
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### source.conn.use.proxy.url 
-##### Description
+###### Description
 The URL of the proxy to connect to when connecting to the source
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.use.proxy.port 
-##### Description
+###### Description
 The port of the proxy to connect to when connecting to the source
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.username 
-##### Description
+###### Description
 The username to authenticate with the source
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.password 
-##### Description
+###### Description
 The password to authenticate with the source
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.host 
-##### Description
+###### Description
 The host URL
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.rest.url 
-##### Description
+###### Description
 Url for rest api rest api authentication
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.version 
-##### Description
+###### Description
 Version number of communication protocol
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.timeout 
-##### Description
+###### Description
 The timeout set for connecting the source
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.private.key 
-##### Description
+###### Description
 File location of the private key used for key based authentication
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.conn.known.hosts 
-##### Description
+###### Description
 File location of the known hosts used for key based authentication
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### extract.table.name 
-##### Description
+###### Description
 Table name in Hadoop which is different table name in source.
-##### Default Value
+###### Default Value
 Source table name 
-##### Required
+###### Required
 No
 ### FileBasedExtractor Specific Configuration Properties
 #### source.filebased.data.directory 
-##### Description
+###### Description
 The data directory from which to pull data
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### source.filebased.files.to.pull 
-##### Description
+###### Description
 A list of files to pull - this should be set in the Source class and the extractor will pull the specified files
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes  
 ### QueryBasedExtractor Specific Configuration Properties
 The following table lists the query based extractor configuration properties.
 #### extract.table.type 
-##### Description
+###### Description
 snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables)
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### extract.is.full 
-##### Description
+###### Description
 True if this pull should treat the data as a full dump of table from the source, false otherwise
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### source.querybased.watermark.type 
-##### Description
+###### Description
 The format of the watermark that is used when extracting data from the source. Possible types are timestamp, date, hour, simple
-##### Default Value
+###### Default Value
 timestamp 
-##### Required
+###### Required
 Yes
 #### extract.delta.fields 
-##### Description
+###### Description
 List of columns those will be used as the delta field for the data
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### extract.primary.key.fields 
-##### Description
+###### Description
 List of columns those will be used as the primary key for the data
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.querybased.start.value 
-##### Description
+###### Description
 Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### source.querybased.partition.interval 
-##### Description
+###### Description
 Number of hours to pull in each partition
-##### Default Value
+###### Default Value
 1 
-##### Required
+###### Required
 No
 #### source.querybased.hour.column 
-##### Description
+###### Description
 Delta column with hour for hourly extracts (Ex: hour_sk)
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.querybased .skip.high.watermark.calc 
-##### Description
+###### Description
 If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### source.querybased.query 
-##### Description
+###### Description
 The based query that the extractor should execute
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.querybased.hourly.extract 
-##### Description
+###### Description
 True if hourly extract is required
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### source.querybased.extract.type 
-##### Description
+###### Description
 "snapshot" for the incremental dimension pulls. "append_daily", "append_hourly" and "append_batch" for the append data append_batch for the data with sequence numbers as watermarks
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.querybased.end.value 
-##### Description
+###### Description
 The high watermark which this entire job should pull up to. If this is not specified, pull entire data from the table
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.querybased .append.max.watermark.limit 
-##### Description
+###### Description
 max limit of the high watermark for the append data.  CURRENT_DATE - X CURRENT_HOUR - X where X>=1
-##### Default Value
+###### Default Value
 CURRENT_DATE for daily extract CURRENT_HOUR for hourly extract 
-##### Required
+###### Required
 No
 #### source.querybased.is.watermark.override 
-##### Description
+###### Description
 True if this pull should override previous watermark with start.value and end.value. False otherwise.
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### source.querybased .low.watermark.backup.secs 
-##### Description
+###### Description
 Number of seconds that needs to be backup from the previous high watermark. This is to cover late data.  Ex: Set to 3600 to cover 1 hour late data.
-##### Default Value
+###### Default Value
 0 
-##### Required
+###### Required
 No
 #### source.querybased.schema 
-##### Description
+###### Description
 Database name
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.querybased .is.specific.api.active 
-##### Description
+###### Description
 True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 
 ### Job/Task Specific Configuration Properties
 #### job.name 
-##### Description
+###### Description
 Job name.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### job.group 
-##### Description
+###### Description
 Job group.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### job.description 
-##### Description
+###### Description
 Job description.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### job.schedule 
-##### Description
+###### Description
 Cron-based job schedule.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### source.class 
-##### Description
+###### Description
 Fully qualified name of the Source class.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### source.wrapper.class 
-##### Description
+###### Description
 Fully qualified name of the SourceWrapper class.
-##### Default Value
+###### Default Value
 default 
-##### Required
+###### Required
 No
 #### converter.classes 
-##### Description
+###### Description
 Comma-separated list of fully qualified names of the Converter classes. The order is important as the converters will be applied in this order.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### fork.operator.class 
-##### Description
+###### Description
 Fully qualified name of the ForkOperator class.
-##### Default Value
+###### Default Value
 com.linkedin.uif.fork.IdentityForkOperator 
-##### Required
+###### Required
 No
 #### fork.branches 
-##### Description
+###### Description
 Number of fork branches.
-##### Default Value
+###### Default Value
 1 
-##### Required
+###### Required
 No
 #### fork.branch.name.${branch index} 
-##### Description
+###### Description
 Name of a fork branch with the given index, e.g., 0 and 1.
-##### Default Value
+###### Default Value
 fork_${branch index}, e.g., fork_0 and fork_1. 
-##### Required
+###### Required
 No
 #### workunit.retry.enabled 
-##### Description
+###### Description
 Whether retries of failed work units across job runs are enabled or not.
-##### Default Value
+###### Default Value
 true 
-##### Required
+###### Required
 No
 #### workunit.retry.policy 
-##### Description
+###### Description
 Work unit retry policy, can be one of {always, never, onfull, onpartial}.
-##### Default Value
+###### Default Value
 always 
-##### Required
+###### Required
 No
 #### job.max.failures 
-##### Description
+###### Description
 Maximum number of failures before an alert email is triggered.
-##### Default Value
+###### Default Value
 1 
-##### Required
+###### Required
 No
 #### job.runonce 
-##### Description
+###### Description
 Whether the job
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### job.disabled 
-##### Description
+###### Description
 Whether the job is disabled or not
-##### Default Value
+###### Default Value
 false 
-##### Required
+###### Required
 No
 #### job.jars 
-##### Description
+###### Description
 Comma-separated list of jar files the job depends on.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### job.local.files 
-##### Description
+###### Description
 Comma-separated list of local files the job depends on.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### job.hdfs.files 
-##### Description
+###### Description
 Comma-separated list of files on HDFS the job depends on.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### writer.builder.class 
-##### Description
+###### Description
 Fully qualified name of the writer builder class.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### com.linkedin.uif .writer.AvroDataWriterBuilder 
-##### Description
+###### Description
 N
-##### Default Value
+###### Default Value
 writer.file.path 
-##### Required
+###### Required
 No
 #### writer.file.name 
-##### Description
+###### Description
 The name of the file the writer writes to.
-##### Default Value
+###### Default Value
 part 
-##### Required
+###### Required
 Yes
 #### writer.buffer.size 
-##### Description
+###### Description
 Writer buffer size in bytes.
-##### Default Value
+###### Default Value
 4096 
-##### Required
+###### Required
 No
 #### writer.deflate.level 
-##### Description
+###### Description
 Writer deflate level.
-##### Default Value
+###### Default Value
 9 
-##### Required
+###### Required
 No
 #### writer.codec.type 
-##### Description
+###### Description
 Writer codec type.
-##### Default Value
+###### Default Value
 DEFLATE 
-##### Required
+###### Required
 No
 #### mr.job.root.dir 
-##### Description
+###### Description
 Working directory for a Gobblin Hadoop MR job.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### mr.job.max.mappers 
-##### Description
+###### Description
 Maximum number of mappers to use in a Gobblin Hadoop MR job.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### qualitychecker.task.policies 
-##### Description
+###### Description
 Comma-separted list of fully qualified names of the TaskLevelPolicy classes that will run at the end of each Task
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### qualitychecker.task.policy.types 
-##### Description
+###### Description
 OPTIONAL implies the corresponding class in qualitychecker.task.policies is optional and if it fails the Task will still succeed, FAIL implies that if the corresponding class fails then the Task will fail too.
-##### Default Value
+###### Default Value
 OPTIONAL 
-##### Required
+###### Required
 No
 #### qualitychecker.row.policies 
-##### Description
+###### Description
 Comma-separted list of fully qualified names of the RowLevelPolicy classes that will run on each record
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### qualitychecker.row.policy.types 
-##### Description
+###### Description
 OPTIONAL implies the corresponding class in qualitychecker.row.policies is optional and if it fails the Task will still succeed, FAIL implies that if the corresponding class fails then the Task will fail too, ERR_FILE implies that if the record does not pass the test then the record will be written to an error file
-##### Default Value
+###### Default Value
 OPTIONAL 
-##### Required
+###### Required
 No
 #### qualitychecker.row.err.file 
-##### Description
+###### Description
 Location of the file to write to if one the record fails a qualitychecker.row.policies;
-##### Default Value
+###### Default Value
 This file will only be written to if the policy type is ERR_FILE 
-##### Required
+###### Required
 No
 #### data.publisher.type 
-##### Description
+###### Description
 The fully qualified name of the DataPublisher class to run, is responsible for publishing task data once all Tasks have been completed
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 Yes
 #### converter.csv.json.delimiter 
-##### Description
+###### Description
 The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### converter.avro.timestamp.format 
-##### Description
+###### Description
 Source format of the timestamp columns for Avro-related converters.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### converter.avro.date.format 
-##### Description
+###### Description
 Source format of the date columns for Avro-related converters.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
 #### converter.avro.time.format 
-##### Description
+###### Description
 Source format of the time columns for Avro-related converters.
-##### Default Value
+###### Default Value
 None
-##### Required
+###### Required
 No
