@@ -2,12 +2,12 @@
 * Reviewer: Ziyang
 
 ## System Configuration Properties
-### fs.uri
-##### Description
+#### fs.uri
+###### Description
 Default file system URI for all file storage; over-writable by more specific configuration properties.
-##### Default Value
+###### Default Value
 file:///
-##### Required
+###### Required
 No
 ### jobconf.dir
 ##### Description
