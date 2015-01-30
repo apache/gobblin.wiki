@@ -5,11 +5,11 @@
 Name | Description | Default | Required
 ---- | ----------- | ------- | --------
 fs.uri | Default file system URI for all file storage; over-writable by more specific configuration properties. | file:/// | N
-jobconf.dir | Directory where all job configuration files are stored in the standalone deployment. |   | N
-jobconf.extensions | Comma-separated list of supported job configuration file extensions. | pull,job | N
-jobconf.monitor.interval | Job configuration file directory monitoring interval in milliseconds. | 300000 | N
-job.lock.dir | Directory where file-system-based job locks are stored. |   | Y
-state.store.dir | Root directory where job/task state files are stored. |   | Y
+jobconf.dir | Directory where all job configuration files are running Gobblin  in the standalone mode. |   | N
+jobconf.extensions | Comma-separated list of supported job configuration file extensions. When running in standalone mode, Gobblin will only pick up job files ending in these suffixes. | pull,job | N
+jobconf.monitor.interval | Job configuration file directory monitoring interval in milliseconds. When running in standalone mode, Gobblin will check jobconf.dir every "x" milliseconds to look for new config files. | 300000 | N
+job.lock.dir | Directory where job locks are stored. |   | Y
+state.store.dir | Root directory where job and task state files are stored. |   | Y
 state.store.fs.uri | File system URI for file-system-based job/task state store. | file:/// | N
 metrics.enabled | Whether metrics collecting and reporting are enabled or not. | true | N
 metrics.report.interval | Metrics reporting interval in milliseconds. | 60000 | N
