@@ -614,11 +614,11 @@ com.linkedin.uif.writer.AvroDataWriterBuilder
 No
 ### writer.file.path 
 ###### Description
-
+The Path where the writer will write it's data. Data in this directory will be copied to it's final output directory by the DataPublisher.
 ###### Default Value
-
+None
 ###### Required
-No
+Yes
 #### writer.file.name 
 ###### Description
 The name of the file the writer writes to.
@@ -628,42 +628,42 @@ part
 Yes
 #### writer.buffer.size 
 ###### Description
-Writer buffer size in bytes.
+Writer buffer size in bytes. This parameter is only applicable for the AvroHdfsDataWriter.
 ###### Default Value
 4096 
 ###### Required
 No
 #### writer.deflate.level 
 ###### Description
-Writer deflate level.
+Writer deflate level. Deflate is a type of compression for Avro data.
 ###### Default Value
 9 
 ###### Required
 No
 #### writer.codec.type 
 ###### Description
-Writer codec type.
+This is used to specify the type of compression used when writing data out. Possible values are NOCOMPRESSION, DEFLATE, SNAPPY.
 ###### Default Value
 DEFLATE 
 ###### Required
 No
 #### mr.job.root.dir 
 ###### Description
-Working directory for a Gobblin Hadoop MR job.
+Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. 
 ###### Default Value
 None
 ###### Required
 Yes
 #### mr.job.max.mappers 
 ###### Description
-Maximum number of mappers to use in a Gobblin Hadoop MR job.
+Maximum number of mappers to use in a Gobblin Hadoop MR job. This parameter is only applicable for Gobblin running in MR mode.
 ###### Default Value
 None
 ###### Required
 No
 #### qualitychecker.task.policies 
 ###### Description
-Comma-separted list of fully qualified names of the TaskLevelPolicy classes that will run at the end of each Task
+Comma-separted list of fully qualified names of the TaskLevelPolicy classes that will run at the end of each Task.
 ###### Default Value
 None
 ###### Required
@@ -677,28 +677,28 @@ OPTIONAL
 No
 #### qualitychecker.row.policies 
 ###### Description
-Comma-separted list of fully qualified names of the RowLevelPolicy classes that will run on each record
+Comma-separted list of fully qualified names of the RowLevelPolicy classes that will run on each record.
 ###### Default Value
 None
 ###### Required
 No
 #### qualitychecker.row.policy.types 
 ###### Description
-OPTIONAL implies the corresponding class in qualitychecker.row.policies is optional and if it fails the Task will still succeed, FAIL implies that if the corresponding class fails then the Task will fail too, ERR_FILE implies that if the record does not pass the test then the record will be written to an error file
+OPTIONAL implies the corresponding class in qualitychecker.row.policies is optional and if it fails the Task will still succeed, FAIL implies that if the corresponding class fails then the Task will fail too, ERR_FILE implies that if the record does not pass the test then the record will be written to an error file.
 ###### Default Value
 OPTIONAL 
 ###### Required
 No
 #### qualitychecker.row.err.file 
 ###### Description
-Location of the file to write to if one the record fails a qualitychecker.row.policies;
+The quality checker will write the current record to the location specified by this parameter, if the current record fails to pass the quality checkers specified by qualitychecker.row.policies; this file will only be written to if the quality checker policy type is ERR_FILE.
 ###### Default Value
-This file will only be written to if the policy type is ERR_FILE 
+None
 ###### Required
 No
 #### data.publisher.type 
 ###### Description
-The fully qualified name of the DataPublisher class to run, is responsible for publishing task data once all Tasks have been completed
+The fully qualified name of the DataPublisher class to run. The DataPublisher is responsible for publishing task data once all Tasks have been completed.
 ###### Default Value
 None
 ###### Required
@@ -709,7 +709,7 @@ The regex delimiter between CSV based files, only necessary when using the CsvTo
 ###### Default Value
 None
 ###### Required
-No
+Required for CsvToJsonConverter
 #### converter.avro.timestamp.format 
 ###### Description
 Source format of the timestamp columns for Avro-related converters.
