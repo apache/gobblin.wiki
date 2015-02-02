@@ -308,32 +308,32 @@ None
 No
 #### source.conn.version 
 ###### Description
-Version number of communication protocol
+Version number of communication protocol. This parameter is only used for the Salesforce source.
 ###### Default Value
 None
 ###### Required
 No
 #### source.conn.timeout 
 ###### Description
-The timeout set for connecting the source
+The timeout set for connecting to the source in milliseconds.
 ###### Default Value
-None
+500000
 ###### Required
 No
 #### source.conn.private.key 
 ###### Description
-File location of the private key used for key based authentication
+File location of the private key used for key based authentication. This parameter is only used for the SFTP source.
 ###### Default Value
 None
 ###### Required
-No
+Required for SftpExtractors. 
 #### source.conn.known.hosts 
 ###### Description
-File location of the known hosts used for key based authentication
+File location of the known hosts file used for key based authentication.
 ###### Default Value
 None
 ###### Required
-No
+Required for SftpExtractors.
 #### extract.table.name 
 ###### Description
 Table name in Hadoop which is different table name in source.
@@ -344,14 +344,14 @@ No
 ### FileBasedExtractor Specific Configuration Properties
 #### source.filebased.data.directory 
 ###### Description
-The data directory from which to pull data
+The data directory from which to pull data from.
 ###### Default Value
 None
 ###### Required
 Yes
 #### source.filebased.files.to.pull 
 ###### Description
-A list of files to pull - this should be set in the Source class and the extractor will pull the specified files
+A list of files to pull - this should be set in the Source class and the extractor will pull the specified files.
 ###### Default Value
 None
 ###### Required
@@ -374,35 +374,35 @@ false
 No
 #### source.querybased.watermark.type 
 ###### Description
-The format of the watermark that is used when extracting data from the source. Possible types are timestamp, date, hour, simple
+The format of the watermark that is used when extracting data from the source. Possible types are timestamp, date, hour, simple.
 ###### Default Value
 timestamp 
 ###### Required
 Yes
 #### extract.delta.fields 
 ###### Description
-List of columns those will be used as the delta field for the data
+List of columns that will be used as the delta field for the data.
 ###### Default Value
 None
 ###### Required
 Yes
 #### extract.primary.key.fields 
 ###### Description
-List of columns those will be used as the primary key for the data
+List of columns those will be used as the primary key for the data.
 ###### Default Value
 None
 ###### Required
 No
 #### source.querybased.start.value 
 ###### Description
-Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states
+Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states.
 ###### Default Value
 None
 ###### Required
 Yes
 #### source.querybased.partition.interval 
 ###### Description
-Number of hours to pull in each partition
+Number of hours to pull in each partition.
 ###### Default Value
 1 
 ###### Required
@@ -414,23 +414,23 @@ Delta column with hour for hourly extracts (Ex: hour_sk)
 None
 ###### Required
 No
-#### source.querybased .skip.high.watermark.calc 
+#### source.querybased.skip.high.watermark.calc 
 ###### Description
-If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source
+If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source.
 ###### Default Value
 false 
 ###### Required
 No
 #### source.querybased.query 
 ###### Description
-The based query that the extractor should execute
+The query that the extractor should execute to pull data.
 ###### Default Value
 None
 ###### Required
 No
 #### source.querybased.hourly.extract 
 ###### Description
-True if hourly extract is required
+True if hourly extract is required.
 ###### Default Value
 false 
 ###### Required
@@ -449,7 +449,7 @@ The high watermark which this entire job should pull up to. If this is not speci
 None
 ###### Required
 No
-#### source.querybased .append.max.watermark.limit 
+#### source.querybased.append.max.watermark.limit 
 ###### Description
 max limit of the high watermark for the append data.  CURRENT_DATE - X CURRENT_HOUR - X where X>=1
 ###### Default Value
@@ -488,46 +488,39 @@ No
 ### Job/Task Specific Configuration Properties
 #### job.name 
 ###### Description
-Job name.
+The name of the job to run. This name must be unique within a single Gobblin instance.
 ###### Default Value
 None
 ###### Required
 Yes
 #### job.group 
 ###### Description
-Job group.
+A way to group logically similar jobs together.
 ###### Default Value
 None
 ###### Required
 No
 #### job.description 
 ###### Description
-Job description.
+A description of what the jobs does.
 ###### Default Value
 None
 ###### Required
 No
 #### job.schedule 
 ###### Description
-Cron-based job schedule.
+Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
 ###### Default Value
 None
 ###### Required
 No
 #### source.class 
 ###### Description
-Fully qualified name of the Source class.
+Fully qualified name of the Source class. For example, com.linkedin.gobblin.example.wikipedia
 ###### Default Value
 None
 ###### Required
 Yes
-#### source.wrapper.class 
-###### Description
-Fully qualified name of the SourceWrapper class.
-###### Default Value
-default 
-###### Required
-No
 #### converter.classes 
 ###### Description
 Comma-separated list of fully qualified names of the Converter classes. The order is important as the converters will be applied in this order.
@@ -579,35 +572,35 @@ Maximum number of failures before an alert email is triggered.
 No
 #### job.runonce 
 ###### Description
-Whether the job
+Whether the job will be only once, or multiple times. This is to when Gobblin is running in local mode.
 ###### Default Value
 false 
 ###### Required
 No
 #### job.disabled 
 ###### Description
-Whether the job is disabled or not
+Whether the job is disabled or not. If set to true, then Gobblin will not run this job.
 ###### Default Value
-false 
+false
 ###### Required
 No
 #### job.jars 
 ###### Description
-Comma-separated list of jar files the job depends on.
+Comma-separated list of jar files the job depends on. These jars will be added to the classpath of the job, and to the classpath of any containers the job launches. This parameter is only applicable for Gobblin running in MR mode.
 ###### Default Value
 None
 ###### Required
 No
 #### job.local.files 
 ###### Description
-Comma-separated list of local files the job depends on.
+Comma-separated list of local files the job depends on. This parameter is only applicable for Gobblin running in MR mode.
 ###### Default Value
 None
 ###### Required
 No
 #### job.hdfs.files 
 ###### Description
-Comma-separated list of files on HDFS the job depends on.
+Comma-separated list of files on HDFS the job depends on. This parameter is only applicable for Gobblin running in MR mode.
 ###### Default Value
 None
 ###### Required
@@ -616,14 +609,14 @@ No
 ###### Description
 Fully qualified name of the writer builder class.
 ###### Default Value
-None
+com.linkedin.uif.writer.AvroDataWriterBuilder
 ###### Required
 No
-#### com.linkedin.uif .writer.AvroDataWriterBuilder 
+### writer.file.path 
 ###### Description
-N
+
 ###### Default Value
-writer.file.path 
+
 ###### Required
 No
 #### writer.file.name 
