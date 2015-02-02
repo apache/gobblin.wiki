@@ -231,77 +231,77 @@ Yes, if email notifications or alerts are enabled.
 ### Common Extractor Configuration Properties
 #### source.entity 
 ###### Description
-Name of the source entity (i.e. the source table name) that needs to be pulled from the source
+Name of the source entity that needs to be pulled from the source. The parameter represents a logical grouping of data that needs to be pulled from the source. Often this logical grouping comes in the form a database table, a source topic, etc. In many situations, such as when using the QueryBasedExtractor, it will be the name of the table that needs to pulled from the source.
 ###### Default Value
 None
 ###### Required
-Yes
+Required for QueryBasedExtractors and FileBasedExtractors
 #### source.timezone 
 ###### Description
-Timezone of the data being pulled in by the extractor
+Timezone of the data being pulled in by the extractor. Examples include "PST" or "UTC".
 ###### Default Value
-PST 
+None
 ###### Required
-Yes
+Required for QueryBasedExtractors
 #### source.max.number.of.partitions 
 ###### Description
-Maximum number of partitions to split this current run across
+Maximum number of partitions to split this current run across. Only used by the QueryBasedSource and FileBasedSource.
 ###### Default Value
 20 
 ###### Required
 No
 #### source.skip.first.record 
 ###### Description
-True if you want to skip the first record of each data partition
+True if you want to skip the first record of each data partition. Only used by the FileBasedExtractor.
 ###### Default Value
 false 
 ###### Required
 No
 #### extract.namespace 
 ###### Description
-Namespace for the extract data
+Namespace for the extract data. The namespace will be included in the default file name of the outputted data.
 ###### Default Value
 None
 ###### Required
 Yes
 #### source.conn.use.proxy.url 
 ###### Description
-The URL of the proxy to connect to when connecting to the source
+The URL of the proxy to connect to when connecting to the source. This parameter is only used for SFTP and REST sources.
 ###### Default Value
 None
 ###### Required
 No
 #### source.conn.use.proxy.port 
 ###### Description
-The port of the proxy to connect to when connecting to the source
+The port of the proxy to connect to when connecting to the source. This parameter is only used for SFTP and REST sources.
 ###### Default Value
 None
 ###### Required
 No
 #### source.conn.username 
 ###### Description
-The username to authenticate with the source
+The username to authenticate with the source. This is parameter is only used for SFTP and JDBC sources.
 ###### Default Value
 None
 ###### Required
 No
 #### source.conn.password 
 ###### Description
-The password to authenticate with the source
+The password to use when authenticating with the source. This is parameter is only used for JDBC sources.
 ###### Default Value
 None
 ###### Required
 No
 #### source.conn.host 
 ###### Description
-The host URL
+The host URL to connect to. This is parameter is only used for SFTP, MySQL, SQLServer sources.
 ###### Default Value
 None
 ###### Required
 No
 #### source.conn.rest.url 
 ###### Description
-Url for rest api rest api authentication
+URL to connect to for REST requests. This parameter is only used for the Salesforce source.
 ###### Default Value
 None
 ###### Required
