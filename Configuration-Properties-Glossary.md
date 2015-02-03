@@ -4,7 +4,7 @@
 The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
 
 ## Job Setup Properties
-Gobblin can run in both Local and MR mode. Each mode has it's own set of setup properties, along with some common job setup properties.
+Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ### Common Job Setup Properties
 These properties are common to both Local and MR mode.
 #### job.name 
@@ -51,7 +51,8 @@ Whether the job is disabled or not. If set to true, then Gobblin will not run th
 false
 ###### Required
 No
-## MRJobLauncher Properties
+### MRJobLauncher Properties
+Properties required by the MRJobLauncher class.
 #### framework.jars 
 ###### Description
 Comma-separated list of jars the Gobblin framework depends on. These jars will be added to the classpath of the job, and to the classpath of any containers the job launches.
@@ -94,7 +95,8 @@ Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limi
 None
 ###### Required
 No
-## LocalJobLauncher Properties
+### LocalJobLauncher Properties
+Properties required by the LocalJobLauncher class.
 #### job.schedule 
 ###### Description
 Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
@@ -161,39 +163,9 @@ Maximum number of failures before an alert email is triggered.
 ## Scheduler Properties
 #### launcher.type 
 ###### Description
-Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine, MAPREDUCE runs on a Hadoop cluster, and YARN runs on a YARN cluster.
+Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
 ###### Default Value
 LOCAL 
-###### Required
-No
-## State Store Properties
-#### state.store.dir
-###### Description
-Root directory where job and task state files are stored. The state-store is used by Gobblin to track state between different executions of a job. All state-store files will be written to this directory.
-###### Default Value
-None
-###### Required
-Yes
-#### state.store.fs.uri
-###### Description
-File system URI for file-system-based state stores.
-###### Default Value
-file:///
-###### Required
-No
-## Metrics Properties
-#### metrics.enabled
-###### Description
-Whether metrics collecting and reporting are enabled or not.
-###### Default Value
-true
-###### Required
-No
-#### metrics.report.interval
-###### Description
-Metrics reporting interval in milliseconds.
-###### Default Value
-60000
 ###### Required
 No
 ## Task Execution Properties
@@ -240,82 +212,34 @@ Task status reporting interval in milliseconds.
 30000 
 ###### Required
 No
-## Writer Properties
-#### writer.destination.type 
+## State Store Properties
+#### state.store.dir
 ###### Description
-Writer destination type; currently only writing to HDFS is supported.
-###### Default Value
-HDFS 
-###### Required
-No
-#### writer.output.format 
-###### Description
-Writer output format; currently only Avro is supported.
-###### Default Value
-AVRO 
-###### Required
-No
-#### writer.fs.uri 
-###### Description
-File system URI for writer output.
-###### Default Value
-file:/// 
-###### Required
-No
-#### writer.staging.dir 
-###### Description
-Staging directory of writer output. All staging data that the writer produces will be placed in this directory, but all the data will be eventually moved to the writer.output.dir.
+Root directory where job and task state files are stored. The state-store is used by Gobblin to track state between different executions of a job. All state-store files will be written to this directory.
 ###### Default Value
 None
 ###### Required
 Yes
-#### writer.output.dir 
+#### state.store.fs.uri
 ###### Description
-Output directory of writer output. All output data that the writer produces will be placed in this directory, but all the data will be eventually moved to the final directory by the publisher.
+File system URI for file-system-based state stores.
 ###### Default Value
-None
-###### Required
-Yes
-#### writer.builder.class 
-###### Description
-Fully qualified name of the writer builder class.
-###### Default Value
-com.linkedin.uif.writer.AvroDataWriterBuilder
+file:///
 ###### Required
 No
-### writer.file.path 
+## Metrics Properties
+#### metrics.enabled
 ###### Description
-The Path where the writer will write it's data. Data in this directory will be copied to it's final output directory by the DataPublisher.
+Whether metrics collecting and reporting are enabled or not.
 ###### Default Value
-None
-###### Required
-Yes
-#### writer.file.name 
-###### Description
-The name of the file the writer writes to.
-###### Default Value
-part 
-###### Required
-Yes
-#### writer.buffer.size 
-###### Description
-Writer buffer size in bytes. This parameter is only applicable for the AvroHdfsDataWriter.
-###### Default Value
-4096 
+true
 ###### Required
 No
-#### writer.deflate.level 
+#### metrics.report.interval
 ###### Description
-Writer deflate level. Deflate is a type of compression for Avro data.
+Metrics reporting interval in milliseconds.
 ###### Default Value
-9 
-###### Required
-No
-#### writer.codec.type 
-###### Description
-This is used to specify the type of compression used when writing data out. Possible values are NOCOMPRESSION, DEFLATE, SNAPPY.
-###### Default Value
-DEFLATE 
+60000
 ###### Required
 No
 ## Email Alert Properties
@@ -375,7 +299,6 @@ Comma-separated list of recipient email addresses.
 None
 ###### Required
 Yes, if email notifications or alerts are enabled.
-
 ## Source Properties
 ### Required Source Properties
 There properties are required for any source class, and thus every Gobblin job must have these properties set.
@@ -737,6 +660,84 @@ No
 The quality checker will write the current record to the location specified by this parameter, if the current record fails to pass the quality checkers specified by qualitychecker.row.policies; this file will only be written to if the quality checker policy type is ERR_FILE.
 ###### Default Value
 None
+###### Required
+No
+## Writer Properties
+#### writer.destination.type 
+###### Description
+Writer destination type; currently only writing to HDFS is supported.
+###### Default Value
+HDFS 
+###### Required
+No
+#### writer.output.format 
+###### Description
+Writer output format; currently only Avro is supported.
+###### Default Value
+AVRO 
+###### Required
+No
+#### writer.fs.uri 
+###### Description
+File system URI for writer output.
+###### Default Value
+file:/// 
+###### Required
+No
+#### writer.staging.dir 
+###### Description
+Staging directory of writer output. All staging data that the writer produces will be placed in this directory, but all the data will be eventually moved to the writer.output.dir.
+###### Default Value
+None
+###### Required
+Yes
+#### writer.output.dir 
+###### Description
+Output directory of writer output. All output data that the writer produces will be placed in this directory, but all the data will be eventually moved to the final directory by the publisher.
+###### Default Value
+None
+###### Required
+Yes
+#### writer.builder.class 
+###### Description
+Fully qualified name of the writer builder class.
+###### Default Value
+com.linkedin.uif.writer.AvroDataWriterBuilder
+###### Required
+No
+### writer.file.path 
+###### Description
+The Path where the writer will write it's data. Data in this directory will be copied to it's final output directory by the DataPublisher.
+###### Default Value
+None
+###### Required
+Yes
+#### writer.file.name 
+###### Description
+The name of the file the writer writes to.
+###### Default Value
+part 
+###### Required
+Yes
+#### writer.buffer.size 
+###### Description
+Writer buffer size in bytes. This parameter is only applicable for the AvroHdfsDataWriter.
+###### Default Value
+4096 
+###### Required
+No
+#### writer.deflate.level 
+###### Description
+Writer deflate level. Deflate is a type of compression for Avro data.
+###### Default Value
+9 
+###### Required
+No
+#### writer.codec.type 
+###### Description
+This is used to specify the type of compression used when writing data out. Possible values are NOCOMPRESSION, DEFLATE, SNAPPY.
+###### Default Value
+DEFLATE 
 ###### Required
 No
 ## Data Publisher Properties
