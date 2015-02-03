@@ -21,6 +21,7 @@ The digram below shows the architecture of Gobblin on Hadoop MapReduce. The basi
 
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Hadoop-MR.png alt="Gobblin Image" width="700"></p>
 
+A `MRJobLauncher` is used to launch and run a Gobblin job on Hadoop MapReduce.
 
 Hadoop MapReduce Deployment
 --------------------
