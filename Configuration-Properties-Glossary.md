@@ -4,11 +4,12 @@
 The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
 
 # Table of Contents
-[Job Setup Properties](#Job-Setup-Properties) \n
-[MRJobLauncher Properties](#MRJobLauncher-Properties) \n
-[Job Setup Properties](#Job-Setup-Properties) \n
-[Job Setup Properties](#Job-Setup-Properties) \n
-[Job Setup Properties](#Job-Setup-Properties) \n
+[Job Setup Properties](#Job-Setup-Properties)
+
+[MRJobLauncher Properties](#MRJobLauncher-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
 [Job Setup Properties](#Job-Setup-Properties)
 [Job Setup Properties](#Job-Setup-Properties)
 [Job Setup Properties](#Job-Setup-Properties)
