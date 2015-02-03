@@ -1,7 +1,10 @@
 * Author: Sahil
 * Reviewer: Ziyang
 
-## System Configuration Properties
+The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
+
+## Generic Properties
+These properties are used throughout multiple Gobblin components.
 #### fs.uri
 ###### Description
 Default file system URI for all file storage; over-writable by more specific configuration properties.
@@ -9,34 +12,36 @@ Default file system URI for all file storage; over-writable by more specific con
 file:///
 ###### Required
 No
+## Job Setup
 #### jobconf.dir
 ###### Description
-Directory where all job configuration files are running Gobblin  in the standalone mode.
+When running in local mode, Gobblin will check this directory for any configuration files. Each configuration file should correspond to a separate Gobblin job, and each one should in a suffix specified by the jobconf.extensions parameter.
 ###### Default Value
 None
 ###### Required
 No
 #### jobconf.extensions
 ###### Description
-Comma-separated list of supported job configuration file extensions. When running in standalone mode, Gobblin will only pick up job files ending in these suffixes.
+Comma-separated list of supported job configuration file extensions. When running in local mode, Gobblin will only pick up job files ending in these suffixes.
 ###### Default Value
 pull,job
 ###### Required
 No
 #### jobconf.monitor.interval
 ###### Description
-Job configuration file directory monitoring interval in milliseconds. When running in standalone mode, Gobblin will check jobconf.dir every "x" milliseconds to look for new config files.
+Controls how often Gobblin checks the jobconf.dir for new configuration files, or for configuration file updates. The parameter is measured in milliseconds.
 ###### Default Value
 300000
 ###### Required
 No
 #### job.lock.dir
 ###### Description
-Directory where job locks are stored. Job locks are used by the scheduler to check if a job an instance of the job is currently running. If there is already a running instance, then the execution will get skipped.
+Directory where job locks are stored. Job locks are used by the scheduler to ensure two executions of a job do not run at the same time. If a job is scheduled to run, Gobblin will first check this directory to see if there is a lock file for the job. If there is one, it will not run the job, if there isn't one then it will run the job.
 ###### Default Value
 None
 ###### Required
 Yes
+## State Store Properties
 #### state.store.dir
 ###### Description
 Root directory where job and task state files are stored. The state-store is used by Gobblin to track state between different executions of a job. All state-store files will be written to this directory.
@@ -51,6 +56,7 @@ File system URI for file-system-based state stores.
 file:///
 ###### Required
 No
+## Metrics Properties
 #### metrics.enabled
 ###### Description
 Whether metrics collecting and reporting are enabled or not.
@@ -72,6 +78,7 @@ Comma-separated list of jars the Gobblin framework depends on. These jars will b
 None
 ###### Required
 No
+## Scheduler Properties
 #### launcher.type 
 ###### Description
 Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine, MAPREDUCE runs on a Hadoop cluster, and YARN runs on a YARN cluster.
