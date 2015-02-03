@@ -5,8 +5,7 @@ The following list contains all configurable properties for Gobblin. The documen
 
 # Table of Contents
 [Job Setup Properties](#Job-Setup-Properties)
-<a name="Job-Setup-Properties"></a>
-## Job Setup Properties
+## Job Setup Properties ## <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ### Common Job Setup Properties
 These properties are common to both Local and MR mode.
