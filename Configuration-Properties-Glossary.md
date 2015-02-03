@@ -4,17 +4,25 @@
 The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
 
 # Table of Contents
-[Job Setup Properties](#Job-Setup-Properties)  
-[MRJobLauncher Properties](#MRJobLauncher-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
-[Job Setup Properties](#Job-Setup-Properties)  
+* [Job Setup Properties](#Job-Setup-Properties)  
+..* [MRJobLauncher Properties](#MRJobLauncher-Properties)  
+..* [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
+* [Task Execution Properties](#Task-Execution-Properties)  
+* [State Store Properties](#State-Store-Properties)  
+* [Metrics Properties](#Metrics-Properties)  
+* [Email Alert Properties](#Email-Alert-Properties)  
+* [Source Properties](#Source-Properties)  
+..* [Required Source Properties](#Required-Source-Properties)  
+..* [Common Source Properties](#Common-Source-Properties)  
+..* [FileBasedExtractor Properties](#FileBasedExtractor-Properties)  
+..* [QueryBasedExtractor Properties](#QueryBasedExtractor-Properties)  
+* [Converter Properties](#Converter-Properties)
+..* [CsvToJsonConverter Properties](#CsvToJsonConverter-Properties)    
+..* [JsonIntermediateToAvroConverter Properties](#JsonIntermediateToAvroConverter-Properties)  
+* [Quality Checker Properties](#Quality-Checker-Properties)  
+* [Writer Properties](#Writer-Properties)  
+* [Data Publisher Properties](#Data-Publisher-Properties)  
+* [Generic Properties](#Generic-Properties)  
 
 ## Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
