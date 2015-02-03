@@ -5,6 +5,16 @@ The following list contains all configurable properties for Gobblin. The documen
 
 # Table of Contents
 [Job Setup Properties](#Job-Setup-Properties)
+[MRJobLauncher Properties](#MRJobLauncher-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
+[Job Setup Properties](#Job-Setup-Properties)
 ## Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ### Common Job Setup Properties
@@ -53,7 +63,7 @@ Whether the job is disabled or not. If set to true, then Gobblin will not run th
 false
 ###### Required
 No
-### MRJobLauncher Properties
+### MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
 Properties required by the MRJobLauncher class.
 #### framework.jars 
 ###### Description
@@ -97,7 +107,7 @@ Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limi
 None
 ###### Required
 No
-### LocalJobLauncher Properties
+### LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
 Properties required by the LocalJobLauncher class.
 #### job.schedule 
 ###### Description
@@ -127,7 +137,7 @@ Controls how often Gobblin checks the jobconf.dir for new configuration files, o
 300000
 ###### Required
 No
-## Retry Properties
+## Retry Properties <a name="Retry-Properties"></a>
 Properties that control how tasks and jobs get retried on failure.
 #### workunit.retry.enabled 
 ###### Description
@@ -162,7 +172,7 @@ No
 Maximum number of failures before an alert email is triggered.
 ###### Default Value
 1 
-## Scheduler Properties
+## Scheduler Properties <a name="Scheduler-Properties"></a>
 #### launcher.type 
 ###### Description
 Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
@@ -170,7 +180,7 @@ Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single ma
 LOCAL 
 ###### Required
 No
-## Task Execution Properties
+## Task Execution Properties <a name="Task-Execution-Properties"></a>
 These properties control how tasks get executed for a job. Gobblin uses thread pools in order to executes the tasks for a specific job. In local mode there is a single thread pool per job that executes all the tasks for a job. In MR mode there is a thread pool for each map task (or container), and all Gobblin tasks assigned to that mapper are executed in that thread pool.
 #### taskexecutor.threadpool.size 
 ###### Description
@@ -214,7 +224,7 @@ Task status reporting interval in milliseconds.
 30000 
 ###### Required
 No
-## State Store Properties
+## State Store Properties <a name="State-Store-Properties"></a>
 #### state.store.dir
 ###### Description
 Root directory where job and task state files are stored. The state-store is used by Gobblin to track state between different executions of a job. All state-store files will be written to this directory.
@@ -229,7 +239,7 @@ File system URI for file-system-based state stores.
 file:///
 ###### Required
 No
-## Metrics Properties
+## Metrics Properties <a name="Metrics-Properties"></a>
 #### metrics.enabled
 ###### Description
 Whether metrics collecting and reporting are enabled or not.
