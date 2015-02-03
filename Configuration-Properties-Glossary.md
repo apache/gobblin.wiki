@@ -3,15 +3,6 @@
 
 The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
 
-## Generic Properties
-These properties are used throughout multiple Gobblin components.
-#### fs.uri
-###### Description
-Default file system URI for all file storage; over-writable by more specific configuration properties.
-###### Default Value
-file:///
-###### Required
-No
 ## Job Setup
 #### jobconf.dir
 ###### Description
@@ -71,13 +62,6 @@ Metrics reporting interval in milliseconds.
 60000
 ###### Required
 No
-#### framework.jars 
-###### Description
-Comma-separated list of jars the Gobblin framework depends on. These jars will be added to the classpath of any dependent processes that spawns.
-###### Default Value
-None
-###### Required
-No
 ## Scheduler Properties
 #### launcher.type 
 ###### Description
@@ -86,41 +70,7 @@ Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single ma
 LOCAL 
 ###### Required
 No
-#### taskexecutor.threadpool.size 
-###### Description
-Size of the thread pool used by task executor for task execution. Each task executor will spawn this many threads to execute any Tasks that is has been allocated.
-###### Default Value
-10 
-###### Required
-No
-#### tasktracker.threadpool.coresize 
-###### Description
-Core size of the thread pool used by task tracker for task state tracking and reporting.
-###### Default Value
-10 
-###### Required
-No
-#### tasktracker.threadpool.maxsize 
-###### Description
-Maximum size of the thread pool used by task tracker for task state tracking and reporting.
-###### Default Value
-10 
-###### Required
-No
-#### taskretry.threadpool.coresize 
-###### Description
-Core size of the thread pool used by the task executor for task retries.
-###### Default Value
-2 
-###### Required
-No
-#### taskretry.threadpool.maxsize 
-###### Description
-Maximum size of the thread pool used by the task executor for task retries.
-###### Default Value
-2 
-###### Required
-No
+## Task Execution Properties
 #### task.maxretries 
 ###### Description
 Maximum number of task retries. A task will be re-tried this many times before it is considered a failure.
@@ -142,6 +92,7 @@ Task status reporting interval in milliseconds.
 30000 
 ###### Required
 No
+## Writer Properties
 #### writer.destination.type 
 ###### Description
 Writer destination type; currently only writing to HDFS is supported.
@@ -177,6 +128,7 @@ Output directory of writer output. All output data that the writer produces will
 None
 ###### Required
 Yes
+## Email Alert Properties
 #### email.alert.enabled 
 ###### Description
 Whether alert emails are enabled or not. Email alerts are only sent out when jobs fail consecutively job.max.failures number of times.
@@ -612,6 +564,13 @@ Comma-separated list of files on HDFS the job depends on. This parameter is only
 None
 ###### Required
 No
+#### framework.jars 
+###### Description
+Comma-separated list of jars the Gobblin framework depends on. These jars will be added to the classpath of any dependent processes that spawns.
+###### Default Value
+None
+###### Required
+No
 #### writer.builder.class 
 ###### Description
 Fully qualified name of the writer builder class.
@@ -736,5 +695,49 @@ No
 Source format of the time columns for Avro-related converters.
 ###### Default Value
 None
+###### Required
+No
+## Generic Properties
+These properties are used throughout multiple Gobblin components.
+#### fs.uri
+###### Description
+Default file system URI for all file storage; over-writable by more specific configuration properties.
+###### Default Value
+file:///
+###### Required
+No
+#### taskexecutor.threadpool.size 
+###### Description
+Size of the thread pool used by task executor for task execution. Each task executor will spawn this many threads to execute any Tasks that is has been allocated.
+###### Default Value
+10 
+###### Required
+No
+#### tasktracker.threadpool.coresize 
+###### Description
+Core size of the thread pool used by task tracker for task state tracking and reporting.
+###### Default Value
+10 
+###### Required
+No
+#### tasktracker.threadpool.maxsize 
+###### Description
+Maximum size of the thread pool used by task tracker for task state tracking and reporting.
+###### Default Value
+10 
+###### Required
+No
+#### taskretry.threadpool.coresize 
+###### Description
+Core size of the thread pool used by the task executor for task retries.
+###### Default Value
+2 
+###### Required
+No
+#### taskretry.threadpool.maxsize 
+###### Description
+Maximum size of the thread pool used by the task executor for task retries.
+###### Default Value
+2 
 ###### Required
 No
