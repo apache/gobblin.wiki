@@ -5,16 +5,17 @@ The following list contains all configurable properties for Gobblin. The documen
 
 # Table of Contents
 [Job Setup Properties](#Job-Setup-Properties)  
-[MRJobLauncher Properties](#MRJobLauncher-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
-[Job Setup Properties](#Job-Setup-Properties)
+[MRJobLauncher Properties](#MRJobLauncher-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+[Job Setup Properties](#Job-Setup-Properties)  
+
 ## Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ### Common Job Setup Properties
@@ -254,7 +255,7 @@ Metrics reporting interval in milliseconds.
 60000
 ###### Required
 No
-## Email Alert Properties
+## Email Alert Properties <a name="Email-Alert-Properties"></a>
 #### email.alert.enabled 
 ###### Description
 Whether alert emails are enabled or not. Email alerts are only sent out when jobs fail consecutively job.max.failures number of times.
@@ -311,7 +312,7 @@ Comma-separated list of recipient email addresses.
 None
 ###### Required
 Yes, if email notifications or alerts are enabled.
-## Source Properties
+## Source Properties <a name="Source-Properties"></a>
 ### Required Source Properties
 There properties are required for any source class, and thus every Gobblin job must have these properties set.
 #### source.class 
@@ -321,7 +322,7 @@ Fully qualified name of the Source class. For example, com.linkedin.gobblin.exam
 None
 ###### Required
 Yes
-### Common Source Properties
+### Common Source Properties <a name="Common-Source-Properties"></a>
 These properties are common properties that are used among different Source implementations. Depending on what source class is being used, these parameters may or may not be necessary. These parameters are not tied to a specific source, and thus can be used in new source classes.
 #### source.entity 
 ###### Description
@@ -463,7 +464,7 @@ List of columns those will be used as the primary key for the data.
 None
 ###### Required
 No
-### FileBasedExtractor Specific Configuration Properties
+### FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
 #### source.filebased.data.directory 
 ###### Description
 The data directory from which to pull data from.
@@ -478,7 +479,7 @@ A list of files to pull - this should be set in the Source class and the extract
 None
 ###### Required
 Yes  
-### QueryBasedExtractor Specific Configuration Properties
+### QueryBasedExtractor Properties <a name="QueryBasedExtractor-Properties"></a>
 The following table lists the query based extractor configuration properties.
 #### source.querybased.watermark.type 
 ###### Description
@@ -578,7 +579,7 @@ True if this pull needs to use source specific apis instead of standard protocol
 false 
 ###### Required
 No
-## Converter Properties
+## Converter Properties <a name="Converter-Properties"></a>
 Properties for Gobblin converters.
 #### converter.classes 
 ###### Description
@@ -587,7 +588,7 @@ Comma-separated list of fully qualified names of the Converter classes. The orde
 None
 ###### Required
 No
-### CsvToJsonConverter Properties
+### CsvToJsonConverter Properties <a name="CsvToJsonProperties-Properties"></a>
 #### converter.csv.json.delimiter 
 ###### Description
 The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
@@ -602,7 +603,7 @@ Source format of the timestamp columns for Avro-related converters.
 None
 ###### Required
 No
-### JsonIntermediateToAvroConverter Properties
+### JsonIntermediateToAvroConverter Properties <a name="JsonIntermediateToAvroConverter-Properties"></a>
 #### converter.avro.date.format 
 ###### Description
 Source format of the date columns for Avro-related converters.
@@ -615,7 +616,7 @@ No
 Source format of the time columns for Avro-related converters.
 ###### Default Value
 None
-## Fork Properties
+## Fork Properties <a name="Fork-Properties"></a>
 Properties for Gobblin's fork operator.
 #### fork.operator.class 
 ###### Description
@@ -638,7 +639,7 @@ Name of a fork branch with the given index, e.g., 0 and 1.
 fork_${branch index}, e.g., fork_0 and fork_1. 
 ###### Required
 No
-## Quality Checker Properties
+## Quality Checker Properties <a name="Quality-Checker-Properties"></a>
 #### qualitychecker.task.policies 
 ###### Description
 Comma-separted list of fully qualified names of the TaskLevelPolicy classes that will run at the end of each Task.
@@ -674,7 +675,7 @@ The quality checker will write the current record to the location specified by t
 None
 ###### Required
 No
-## Writer Properties
+## Writer Properties <a name="Writer-Properties"></a>
 #### writer.destination.type 
 ###### Description
 Writer destination type; currently only writing to HDFS is supported.
@@ -752,7 +753,7 @@ This is used to specify the type of compression used when writing data out. Poss
 DEFLATE 
 ###### Required
 No
-## Data Publisher Properties
+## Data Publisher Properties <a name="Data-Publisher-Properties"></a>
 #### data.publisher.type 
 ###### Description
 The fully qualified name of the DataPublisher class to run. The DataPublisher is responsible for publishing task data once all Tasks have been completed.
@@ -761,7 +762,8 @@ None
 ###### Required
 Yes
 ###### Required
-No## Generic Properties
+No
+## Generic Properties <a name="Generic-Properties"></a>
 These properties are used throughout multiple Gobblin components.
 #### fs.uri
 ###### Description
