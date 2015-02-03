@@ -605,17 +605,17 @@ The regex delimiter between CSV based files, only necessary when using the CsvTo
 None
 ###### Required
 Yes
-#### converter.avro.timestamp.format 
-###### Description
-Source format of the timestamp columns for Avro-related converters.
-###### Default Value
-None
-###### Required
-No
 ## JsonIntermediateToAvroConverter Properties <a name="JsonIntermediateToAvroConverter-Properties"></a>
 #### converter.avro.date.format 
 ###### Description
 Source format of the date columns for Avro-related converters.
+###### Default Value
+None
+###### Required
+No
+#### converter.avro.timestamp.format 
+###### Description
+Source format of the timestamp columns for Avro-related converters.
 ###### Default Value
 None
 ###### Required
