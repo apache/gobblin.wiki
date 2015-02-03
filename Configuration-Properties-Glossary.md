@@ -339,7 +339,7 @@ Name of the source entity that needs to be pulled from the source. The parameter
 ###### Default Value
 None
 ###### Required
-Required for QueryBasedExtractors, FileBasedExtractors
+Required for QueryBasedExtractors, FileBasedExtractors.
 #### source.timezone 
 ###### Description
 Timezone of the data being pulled in by the extractor. Examples include "PST" or "UTC".
@@ -597,14 +597,14 @@ Comma-separated list of fully qualified names of the Converter classes. The orde
 None
 ###### Required
 No
-### CsvToJsonConverter Properties <a name="CsvToJsonProperties-Properties"></a>
+### CsvToJsonConverter Properties <a name="CsvToJsonConverter-Properties"></a>
 #### converter.csv.json.delimiter 
 ###### Description
 The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
 ###### Default Value
 None
 ###### Required
-Required for CsvToJsonConverter
+Yes
 #### converter.avro.timestamp.format 
 ###### Description
 Source format of the timestamp columns for Avro-related converters.
