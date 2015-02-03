@@ -321,7 +321,7 @@ None
 ###### Required
 Yes, if email notifications or alerts are enabled.
 ## Source Properties <a name="Source-Properties"></a>
-### Required Source Properties
+### Required Source Properties <a name="Required-Source-Properties"></a>
 There properties are required for any source class, and thus every Gobblin job must have these properties set.
 #### source.class 
 ###### Description
