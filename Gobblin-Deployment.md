@@ -9,10 +9,11 @@ Standalone Architecture
 
 Standalone Deployment
 --------------------
-<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Hadoop-MR.png alt="Gobblin Image" width="700"></p>
 
 Hadoop MapReduce Architecture
 --------------------
+<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Hadoop-MR.png alt="Gobblin Image" width="700"></p>
+
 
 Hadoop MapReduce Deployment
 --------------------
