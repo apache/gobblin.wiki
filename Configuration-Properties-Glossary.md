@@ -13,7 +13,6 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Metrics Properties](#Metrics-Properties)  
 * [Email Alert Properties](#Email-Alert-Properties)  
 * [Source Properties](#Source-Properties)  
-  * [Required Source Properties](#Required-Source-Properties)  
   * [Common Source Properties](#Common-Source-Properties)  
   * [FileBasedExtractor Properties](#FileBasedExtractor-Properties)  
   * [QueryBasedExtractor Properties](#QueryBasedExtractor-Properties)  
@@ -322,8 +321,8 @@ None
 ###### Required
 Yes, if email notifications or alerts are enabled.
 # Source Properties <a name="Source-Properties"></a>
-## Required Source Properties <a name="Required-Source-Properties"></a>
-There properties are required for any source class, and thus every Gobblin job must have these properties set.
+## Common Source Properties <a name="Common-Source-Properties"></a>
+These properties are common properties that are used among different Source implementations. Depending on what source class is being used, these parameters may or may not be necessary. These parameters are not tied to a specific source, and thus can be used in new source classes.
 #### source.class 
 ###### Description
 Fully qualified name of the Source class. For example, com.linkedin.gobblin.example.wikipedia
@@ -331,8 +330,6 @@ Fully qualified name of the Source class. For example, com.linkedin.gobblin.exam
 None
 ###### Required
 Yes
-## Common Source Properties <a name="Common-Source-Properties"></a>
-These properties are common properties that are used among different Source implementations. Depending on what source class is being used, these parameters may or may not be necessary. These parameters are not tied to a specific source, and thus can be used in new source classes.
 #### source.entity 
 ###### Description
 Name of the source entity that needs to be pulled from the source. The parameter represents a logical grouping of data that needs to be pulled from the source. Often this logical grouping comes in the form a database table, a source topic, etc. In many situations, such as when using the QueryBasedExtractor, it will be the name of the table that needs to pulled from the source.
