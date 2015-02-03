@@ -5,8 +5,8 @@ The following list contains all configurable properties for Gobblin. The documen
 
 # Table of Contents
 * [Job Setup Properties](#Job-Setup-Properties)  
-..* [MRJobLauncher Properties](#MRJobLauncher-Properties)  
-..* [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
+⋅⋅* [MRJobLauncher Properties](#MRJobLauncher-Properties)  
+⋅⋅* [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
 * [Task Execution Properties](#Task-Execution-Properties)  
 * [State Store Properties](#State-Store-Properties)  
 * [Metrics Properties](#Metrics-Properties)  
