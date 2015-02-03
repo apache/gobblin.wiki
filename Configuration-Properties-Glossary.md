@@ -4,6 +4,34 @@
 The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
 
 ## Job Setup
+#### job.name 
+###### Description
+The name of the job to run. This name must be unique within a single Gobblin instance.
+###### Default Value
+None
+###### Required
+Yes
+#### job.group 
+###### Description
+A way to group logically similar jobs together.
+###### Default Value
+None
+###### Required
+No
+#### job.description 
+###### Description
+A description of what the jobs does.
+###### Default Value
+None
+###### Required
+No
+#### job.schedule 
+###### Description
+Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
+###### Default Value
+None
+###### Required
+No
 #### jobconf.dir
 ###### Description
 When running in local mode, Gobblin will check this directory for any configuration files. Each configuration file should correspond to a separate Gobblin job, and each one should in a suffix specified by the jobconf.extensions parameter.
@@ -71,6 +99,42 @@ LOCAL
 ###### Required
 No
 ## Task Execution Properties
+These properties control how tasks get executed for a job. Gobblin uses thread pools in order to executes the tasks for a specific job. In local mode there is a single thread pool per job that executes all the tasks for a job. In MR mode there is a thread pool for each map task (or container), and all Gobblin tasks assigned to that mapper are executed in that thread pool.
+#### taskexecutor.threadpool.size 
+###### Description
+Size of the thread pool used by task executor for task execution. Each task executor will spawn this many threads to execute any Tasks that is has been allocated.
+###### Default Value
+10 
+###### Required
+No
+#### tasktracker.threadpool.coresize 
+###### Description
+Core size of the thread pool used by task tracker for task state tracking and reporting.
+###### Default Value
+10 
+###### Required
+No
+#### tasktracker.threadpool.maxsize 
+###### Description
+Maximum size of the thread pool used by task tracker for task state tracking and reporting.
+###### Default Value
+10 
+###### Required
+No
+#### taskretry.threadpool.coresize 
+###### Description
+Core size of the thread pool used by the task executor for task retries.
+###### Default Value
+2 
+###### Required
+No
+#### taskretry.threadpool.maxsize 
+###### Description
+Maximum size of the thread pool used by the task executor for task retries.
+###### Default Value
+2 
+###### Required
+No
 #### task.maxretries 
 ###### Description
 Maximum number of task retries. A task will be re-tried this many times before it is considered a failure.
@@ -80,7 +144,7 @@ Maximum number of task retries. A task will be re-tried this many times before i
 No
 #### task.retry.intervalinsec 
 ###### Description
-Interval in seconds between task retries. The interval increases linearly with each retry.
+Interval in seconds between task retries. The interval increases linearly with each retry. For example, if the first interval is 300 seconds, then the second one is 600 seconds, etc.
 ###### Default Value
 300 
 ###### Required
@@ -128,6 +192,48 @@ Output directory of writer output. All output data that the writer produces will
 None
 ###### Required
 Yes
+#### writer.builder.class 
+###### Description
+Fully qualified name of the writer builder class.
+###### Default Value
+com.linkedin.uif.writer.AvroDataWriterBuilder
+###### Required
+No
+### writer.file.path 
+###### Description
+The Path where the writer will write it's data. Data in this directory will be copied to it's final output directory by the DataPublisher.
+###### Default Value
+None
+###### Required
+Yes
+#### writer.file.name 
+###### Description
+The name of the file the writer writes to.
+###### Default Value
+part 
+###### Required
+Yes
+#### writer.buffer.size 
+###### Description
+Writer buffer size in bytes. This parameter is only applicable for the AvroHdfsDataWriter.
+###### Default Value
+4096 
+###### Required
+No
+#### writer.deflate.level 
+###### Description
+Writer deflate level. Deflate is a type of compression for Avro data.
+###### Default Value
+9 
+###### Required
+No
+#### writer.codec.type 
+###### Description
+This is used to specify the type of compression used when writing data out. Possible values are NOCOMPRESSION, DEFLATE, SNAPPY.
+###### Default Value
+DEFLATE 
+###### Required
+No
 ## Email Alert Properties
 #### email.alert.enabled 
 ###### Description
@@ -186,15 +292,25 @@ None
 ###### Required
 Yes, if email notifications or alerts are enabled.
 
-## Job Configuration Properties
-### Common Extractor Configuration Properties
+## Source Properties
+#### source.class 
+###### Description
+Fully qualified name of the Source class. For example, com.linkedin.gobblin.example.wikipedia
+###### Default Value
+None
+###### Required
+Yes
+## Required Source Properties
+There properties are required for any source class, and thus every Gobblin job must have these properties set.
+### Common Source Properties
+These properties are common properties that are used among different Source implementations. Depending on what source class is being used, these parameters may or may not be necessary. These parameters are not tied to a specific source, and thus can be used in new source classes.
 #### source.entity 
 ###### Description
 Name of the source entity that needs to be pulled from the source. The parameter represents a logical grouping of data that needs to be pulled from the source. Often this logical grouping comes in the form a database table, a source topic, etc. In many situations, such as when using the QueryBasedExtractor, it will be the name of the table that needs to pulled from the source.
 ###### Default Value
 None
 ###### Required
-Required for QueryBasedExtractors and FileBasedExtractors
+Required for QueryBasedExtractors, FileBasedExtractors
 #### source.timezone 
 ###### Description
 Timezone of the data being pulled in by the extractor. Examples include "PST" or "UTC".
@@ -300,6 +416,34 @@ Table name in Hadoop which is different table name in source.
 Source table name 
 ###### Required
 No
+#### extract.table.type 
+###### Description
+snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables)
+###### Default Value
+None
+###### Required
+Yes
+#### extract.is.full 
+###### Description
+True if this pull should treat the data as a full dump of table from the source, false otherwise
+###### Default Value
+false 
+###### Required
+No
+#### extract.delta.fields 
+###### Description
+List of columns that will be used as the delta field for the data.
+###### Default Value
+None
+###### Required
+Yes
+#### extract.primary.key.fields 
+###### Description
+List of columns those will be used as the primary key for the data.
+###### Default Value
+None
+###### Required
+No
 ### FileBasedExtractor Specific Configuration Properties
 #### source.filebased.data.directory 
 ###### Description
@@ -317,20 +461,6 @@ None
 Yes  
 ### QueryBasedExtractor Specific Configuration Properties
 The following table lists the query based extractor configuration properties.
-#### extract.table.type 
-###### Description
-snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables)
-###### Default Value
-None
-###### Required
-Yes
-#### extract.is.full 
-###### Description
-True if this pull should treat the data as a full dump of table from the source, false otherwise
-###### Default Value
-false 
-###### Required
-No
 #### source.querybased.watermark.type 
 ###### Description
 The format of the watermark that is used when extracting data from the source. Possible types are timestamp, date, hour, simple.
@@ -338,20 +468,6 @@ The format of the watermark that is used when extracting data from the source. P
 timestamp 
 ###### Required
 Yes
-#### extract.delta.fields 
-###### Description
-List of columns that will be used as the delta field for the data.
-###### Default Value
-None
-###### Required
-Yes
-#### extract.primary.key.fields 
-###### Description
-List of columns those will be used as the primary key for the data.
-###### Default Value
-None
-###### Required
-No
 #### source.querybased.start.value 
 ###### Description
 Value for the watermark to start pulling data from, also the default watermark if the previous watermark cannot be found in the old task states.
@@ -443,43 +559,8 @@ True if this pull needs to use source specific apis instead of standard protocol
 false 
 ###### Required
 No
-
-### Job/Task Specific Configuration Properties
-#### job.name 
-###### Description
-The name of the job to run. This name must be unique within a single Gobblin instance.
-###### Default Value
-None
-###### Required
-Yes
-#### job.group 
-###### Description
-A way to group logically similar jobs together.
-###### Default Value
-None
-###### Required
-No
-#### job.description 
-###### Description
-A description of what the jobs does.
-###### Default Value
-None
-###### Required
-No
-#### job.schedule 
-###### Description
-Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
-###### Default Value
-None
-###### Required
-No
-#### source.class 
-###### Description
-Fully qualified name of the Source class. For example, com.linkedin.gobblin.example.wikipedia
-###### Default Value
-None
-###### Required
-Yes
+## Converter Properties
+Properties for Gobblin converters.
 #### converter.classes 
 ###### Description
 Comma-separated list of fully qualified names of the Converter classes. The order is important as the converters will be applied in this order.
@@ -487,6 +568,34 @@ Comma-separated list of fully qualified names of the Converter classes. The orde
 None
 ###### Required
 No
+#### converter.csv.json.delimiter 
+###### Description
+The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
+###### Default Value
+None
+###### Required
+Required for CsvToJsonConverter
+#### converter.avro.timestamp.format 
+###### Description
+Source format of the timestamp columns for Avro-related converters.
+###### Default Value
+None
+###### Required
+No
+#### converter.avro.date.format 
+###### Description
+Source format of the date columns for Avro-related converters.
+###### Default Value
+None
+###### Required
+No
+#### converter.avro.time.format 
+###### Description
+Source format of the time columns for Avro-related converters.
+###### Default Value
+None
+## Fork Properties
+Properties for Gobblin's fork operator.
 #### fork.operator.class 
 ###### Description
 Fully qualified name of the ForkOperator class.
@@ -508,6 +617,7 @@ Name of a fork branch with the given index, e.g., 0 and 1.
 fork_${branch index}, e.g., fork_0 and fork_1. 
 ###### Required
 No
+
 #### workunit.retry.enabled 
 ###### Description
 Whether retries of failed work units across job runs are enabled or not.
@@ -571,48 +681,6 @@ Comma-separated list of jars the Gobblin framework depends on. These jars will b
 None
 ###### Required
 No
-#### writer.builder.class 
-###### Description
-Fully qualified name of the writer builder class.
-###### Default Value
-com.linkedin.uif.writer.AvroDataWriterBuilder
-###### Required
-No
-### writer.file.path 
-###### Description
-The Path where the writer will write it's data. Data in this directory will be copied to it's final output directory by the DataPublisher.
-###### Default Value
-None
-###### Required
-Yes
-#### writer.file.name 
-###### Description
-The name of the file the writer writes to.
-###### Default Value
-part 
-###### Required
-Yes
-#### writer.buffer.size 
-###### Description
-Writer buffer size in bytes. This parameter is only applicable for the AvroHdfsDataWriter.
-###### Default Value
-4096 
-###### Required
-No
-#### writer.deflate.level 
-###### Description
-Writer deflate level. Deflate is a type of compression for Avro data.
-###### Default Value
-9 
-###### Required
-No
-#### writer.codec.type 
-###### Description
-This is used to specify the type of compression used when writing data out. Possible values are NOCOMPRESSION, DEFLATE, SNAPPY.
-###### Default Value
-DEFLATE 
-###### Required
-No
 #### mr.job.root.dir 
 ###### Description
 Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. 
@@ -627,6 +695,7 @@ Maximum number of mappers to use in a Gobblin Hadoop MR job. This parameter is o
 None
 ###### Required
 No
+## Quality Checker Properties
 #### qualitychecker.task.policies 
 ###### Description
 Comma-separted list of fully qualified names of the TaskLevelPolicy classes that will run at the end of each Task.
@@ -662,6 +731,7 @@ The quality checker will write the current record to the location specified by t
 None
 ###### Required
 No
+## Data Publisher Properties
 #### data.publisher.type 
 ###### Description
 The fully qualified name of the DataPublisher class to run. The DataPublisher is responsible for publishing task data once all Tasks have been completed.
@@ -669,75 +739,13 @@ The fully qualified name of the DataPublisher class to run. The DataPublisher is
 None
 ###### Required
 Yes
-#### converter.csv.json.delimiter 
-###### Description
-The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
-###### Default Value
-None
 ###### Required
-Required for CsvToJsonConverter
-#### converter.avro.timestamp.format 
-###### Description
-Source format of the timestamp columns for Avro-related converters.
-###### Default Value
-None
-###### Required
-No
-#### converter.avro.date.format 
-###### Description
-Source format of the date columns for Avro-related converters.
-###### Default Value
-None
-###### Required
-No
-#### converter.avro.time.format 
-###### Description
-Source format of the time columns for Avro-related converters.
-###### Default Value
-None
-###### Required
-No
-## Generic Properties
+No## Generic Properties
 These properties are used throughout multiple Gobblin components.
 #### fs.uri
 ###### Description
 Default file system URI for all file storage; over-writable by more specific configuration properties.
 ###### Default Value
 file:///
-###### Required
-No
-#### taskexecutor.threadpool.size 
-###### Description
-Size of the thread pool used by task executor for task execution. Each task executor will spawn this many threads to execute any Tasks that is has been allocated.
-###### Default Value
-10 
-###### Required
-No
-#### tasktracker.threadpool.coresize 
-###### Description
-Core size of the thread pool used by task tracker for task state tracking and reporting.
-###### Default Value
-10 
-###### Required
-No
-#### tasktracker.threadpool.maxsize 
-###### Description
-Maximum size of the thread pool used by task tracker for task state tracking and reporting.
-###### Default Value
-10 
-###### Required
-No
-#### taskretry.threadpool.coresize 
-###### Description
-Core size of the thread pool used by the task executor for task retries.
-###### Default Value
-2 
-###### Required
-No
-#### taskretry.threadpool.maxsize 
-###### Description
-Maximum size of the thread pool used by the task executor for task retries.
-###### Default Value
-2 
 ###### Required
 No
