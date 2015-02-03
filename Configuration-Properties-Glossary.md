@@ -35,25 +35,6 @@ Directory where job locks are stored. Job locks are used by the scheduler to ens
 None
 ###### Required
 Yes
-#### workunit.retry.enabled 
-###### Description
-Whether retries of failed work units across job runs are enabled or not.
-###### Default Value
-true 
-###### Required
-No
-#### workunit.retry.policy 
-###### Description
-Work unit retry policy, can be one of {always, never, onfull, onpartial}.
-###### Default Value
-always 
-###### Required
-No
-#### job.max.failures 
-###### Description
-Maximum number of failures before an alert email is triggered.
-###### Default Value
-1 
 ###### Required
 No
 #### job.runonce 
@@ -142,6 +123,41 @@ Controls how often Gobblin checks the jobconf.dir for new configuration files, o
 300000
 ###### Required
 No
+## Retry Properties
+Properties that control how tasks and jobs get retried on failure.
+#### workunit.retry.enabled 
+###### Description
+Whether retries of failed work units across job runs are enabled or not.
+###### Default Value
+true 
+###### Required
+No
+#### workunit.retry.policy 
+###### Description
+Work unit retry policy, can be one of {always, never, onfull, onpartial}.
+###### Default Value
+always 
+###### Required
+No
+#### task.maxretries 
+###### Description
+Maximum number of task retries. A task will be re-tried this many times before it is considered a failure.
+###### Default Value
+5 
+###### Required
+No
+#### task.retry.intervalinsec 
+###### Description
+Interval in seconds between task retries. The interval increases linearly with each retry. For example, if the first interval is 300 seconds, then the second one is 600 seconds, etc.
+###### Default Value
+300 
+###### Required
+No
+#### job.max.failures 
+###### Description
+Maximum number of failures before an alert email is triggered.
+###### Default Value
+1 
 ## Scheduler Properties
 #### launcher.type 
 ###### Description
@@ -215,20 +231,6 @@ No
 Maximum size of the thread pool used by the task executor for task retries.
 ###### Default Value
 2 
-###### Required
-No
-#### task.maxretries 
-###### Description
-Maximum number of task retries. A task will be re-tried this many times before it is considered a failure.
-###### Default Value
-5 
-###### Required
-No
-#### task.retry.intervalinsec 
-###### Description
-Interval in seconds between task retries. The interval increases linearly with each retry. For example, if the first interval is 300 seconds, then the second one is 600 seconds, etc.
-###### Default Value
-300 
 ###### Required
 No
 #### task.status.reportintervalinms 
