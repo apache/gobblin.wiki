@@ -5,6 +5,7 @@ The following list contains all configurable properties for Gobblin. The documen
 
 # Table of Contents
 * [Job Setup Properties](#Job-Setup-Properties)  
+  * [Common Job Setup Properties](#Common-Setup-Properties)  
   * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
   * [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
 * [Task Execution Properties](#Task-Execution-Properties)  
@@ -24,9 +25,9 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Data Publisher Properties](#Data-Publisher-Properties)  
 * [Generic Properties](#Generic-Properties)  
 
-## Job Setup Properties <a name="Job-Setup-Properties"></a>
+# Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
-### Common Job Setup Properties
+## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
 These properties are common to both Local and MR mode.
 #### job.name 
 ###### Description
@@ -72,7 +73,7 @@ Whether the job is disabled or not. If set to true, then Gobblin will not run th
 false
 ###### Required
 No
-### MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
+## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
 Properties required by the MRJobLauncher class.
 #### framework.jars 
 ###### Description
@@ -116,7 +117,7 @@ Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limi
 None
 ###### Required
 No
-### LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
+## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
 Properties required by the LocalJobLauncher class.
 #### job.schedule 
 ###### Description
@@ -146,7 +147,7 @@ Controls how often Gobblin checks the jobconf.dir for new configuration files, o
 300000
 ###### Required
 No
-## Retry Properties <a name="Retry-Properties"></a>
+# Retry Properties <a name="Retry-Properties"></a>
 Properties that control how tasks and jobs get retried on failure.
 #### workunit.retry.enabled 
 ###### Description
@@ -181,7 +182,7 @@ No
 Maximum number of failures before an alert email is triggered.
 ###### Default Value
 1 
-## Scheduler Properties <a name="Scheduler-Properties"></a>
+# Scheduler Properties <a name="Scheduler-Properties"></a>
 #### launcher.type 
 ###### Description
 Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
@@ -189,7 +190,7 @@ Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single ma
 LOCAL 
 ###### Required
 No
-## Task Execution Properties <a name="Task-Execution-Properties"></a>
+# Task Execution Properties <a name="Task-Execution-Properties"></a>
 These properties control how tasks get executed for a job. Gobblin uses thread pools in order to executes the tasks for a specific job. In local mode there is a single thread pool per job that executes all the tasks for a job. In MR mode there is a thread pool for each map task (or container), and all Gobblin tasks assigned to that mapper are executed in that thread pool.
 #### taskexecutor.threadpool.size 
 ###### Description
@@ -233,7 +234,7 @@ Task status reporting interval in milliseconds.
 30000 
 ###### Required
 No
-## State Store Properties <a name="State-Store-Properties"></a>
+# State Store Properties <a name="State-Store-Properties"></a>
 #### state.store.dir
 ###### Description
 Root directory where job and task state files are stored. The state-store is used by Gobblin to track state between different executions of a job. All state-store files will be written to this directory.
@@ -248,7 +249,7 @@ File system URI for file-system-based state stores.
 file:///
 ###### Required
 No
-## Metrics Properties <a name="Metrics-Properties"></a>
+# Metrics Properties <a name="Metrics-Properties"></a>
 #### metrics.enabled
 ###### Description
 Whether metrics collecting and reporting are enabled or not.
@@ -263,7 +264,7 @@ Metrics reporting interval in milliseconds.
 60000
 ###### Required
 No
-## Email Alert Properties <a name="Email-Alert-Properties"></a>
+# Email Alert Properties <a name="Email-Alert-Properties"></a>
 #### email.alert.enabled 
 ###### Description
 Whether alert emails are enabled or not. Email alerts are only sent out when jobs fail consecutively job.max.failures number of times.
@@ -320,8 +321,8 @@ Comma-separated list of recipient email addresses.
 None
 ###### Required
 Yes, if email notifications or alerts are enabled.
-## Source Properties <a name="Source-Properties"></a>
-### Required Source Properties <a name="Required-Source-Properties"></a>
+# Source Properties <a name="Source-Properties"></a>
+## Required Source Properties <a name="Required-Source-Properties"></a>
 There properties are required for any source class, and thus every Gobblin job must have these properties set.
 #### source.class 
 ###### Description
@@ -330,7 +331,7 @@ Fully qualified name of the Source class. For example, com.linkedin.gobblin.exam
 None
 ###### Required
 Yes
-### Common Source Properties <a name="Common-Source-Properties"></a>
+## Common Source Properties <a name="Common-Source-Properties"></a>
 These properties are common properties that are used among different Source implementations. Depending on what source class is being used, these parameters may or may not be necessary. These parameters are not tied to a specific source, and thus can be used in new source classes.
 #### source.entity 
 ###### Description
@@ -472,7 +473,7 @@ List of columns those will be used as the primary key for the data.
 None
 ###### Required
 No
-### FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
+## FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
 #### source.filebased.data.directory 
 ###### Description
 The data directory from which to pull data from.
@@ -487,7 +488,7 @@ A list of files to pull - this should be set in the Source class and the extract
 None
 ###### Required
 Yes  
-### QueryBasedExtractor Properties <a name="QueryBasedExtractor-Properties"></a>
+## QueryBasedExtractor Properties <a name="QueryBasedExtractor-Properties"></a>
 The following table lists the query based extractor configuration properties.
 #### source.querybased.watermark.type 
 ###### Description
@@ -587,7 +588,7 @@ True if this pull needs to use source specific apis instead of standard protocol
 false 
 ###### Required
 No
-## Converter Properties <a name="Converter-Properties"></a>
+# Converter Properties <a name="Converter-Properties"></a>
 Properties for Gobblin converters.
 #### converter.classes 
 ###### Description
@@ -611,7 +612,7 @@ Source format of the timestamp columns for Avro-related converters.
 None
 ###### Required
 No
-### JsonIntermediateToAvroConverter Properties <a name="JsonIntermediateToAvroConverter-Properties"></a>
+## JsonIntermediateToAvroConverter Properties <a name="JsonIntermediateToAvroConverter-Properties"></a>
 #### converter.avro.date.format 
 ###### Description
 Source format of the date columns for Avro-related converters.
@@ -624,7 +625,7 @@ No
 Source format of the time columns for Avro-related converters.
 ###### Default Value
 None
-## Fork Properties <a name="Fork-Properties"></a>
+# Fork Properties <a name="Fork-Properties"></a>
 Properties for Gobblin's fork operator.
 #### fork.operator.class 
 ###### Description
@@ -647,7 +648,7 @@ Name of a fork branch with the given index, e.g., 0 and 1.
 fork_${branch index}, e.g., fork_0 and fork_1. 
 ###### Required
 No
-## Quality Checker Properties <a name="Quality-Checker-Properties"></a>
+# Quality Checker Properties <a name="Quality-Checker-Properties"></a>
 #### qualitychecker.task.policies 
 ###### Description
 Comma-separted list of fully qualified names of the TaskLevelPolicy classes that will run at the end of each Task.
@@ -683,7 +684,7 @@ The quality checker will write the current record to the location specified by t
 None
 ###### Required
 No
-## Writer Properties <a name="Writer-Properties"></a>
+# Writer Properties <a name="Writer-Properties"></a>
 #### writer.destination.type 
 ###### Description
 Writer destination type; currently only writing to HDFS is supported.
@@ -726,7 +727,7 @@ Fully qualified name of the writer builder class.
 com.linkedin.uif.writer.AvroDataWriterBuilder
 ###### Required
 No
-### writer.file.path 
+#### writer.file.path 
 ###### Description
 The Path where the writer will write it's data. Data in this directory will be copied to it's final output directory by the DataPublisher.
 ###### Default Value
@@ -761,7 +762,7 @@ This is used to specify the type of compression used when writing data out. Poss
 DEFLATE 
 ###### Required
 No
-## Data Publisher Properties <a name="Data-Publisher-Properties"></a>
+# Data Publisher Properties <a name="Data-Publisher-Properties"></a>
 #### data.publisher.type 
 ###### Description
 The fully qualified name of the DataPublisher class to run. The DataPublisher is responsible for publishing task data once all Tasks have been completed.
@@ -771,7 +772,7 @@ None
 Yes
 ###### Required
 No
-## Generic Properties <a name="Generic-Properties"></a>
+# Generic Properties <a name="Generic-Properties"></a>
 These properties are used throughout multiple Gobblin components.
 #### fs.uri
 ###### Description
