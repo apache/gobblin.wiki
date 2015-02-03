@@ -3,7 +3,10 @@
 
 The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
 
-## Job Setup
+## Job Setup Properties
+Gobblin can run in both Local and MR mode. Each mode has it's own set of setup properties, along with some common job setup properties.
+### Common Job Setup Properties
+These properties are common to both Local and MR mode.
 #### job.name 
 ###### Description
 The name of the job to run. This name must be unique within a single Gobblin instance.
@@ -25,6 +28,92 @@ A description of what the jobs does.
 None
 ###### Required
 No
+#### job.lock.dir
+###### Description
+Directory where job locks are stored. Job locks are used by the scheduler to ensure two executions of a job do not run at the same time. If a job is scheduled to run, Gobblin will first check this directory to see if there is a lock file for the job. If there is one, it will not run the job, if there isn't one then it will run the job.
+###### Default Value
+None
+###### Required
+Yes
+#### workunit.retry.enabled 
+###### Description
+Whether retries of failed work units across job runs are enabled or not.
+###### Default Value
+true 
+###### Required
+No
+#### workunit.retry.policy 
+###### Description
+Work unit retry policy, can be one of {always, never, onfull, onpartial}.
+###### Default Value
+always 
+###### Required
+No
+#### job.max.failures 
+###### Description
+Maximum number of failures before an alert email is triggered.
+###### Default Value
+1 
+###### Required
+No
+#### job.runonce 
+###### Description
+Whether the job will be only once, or multiple times. This is to when Gobblin is running in local mode.
+###### Default Value
+false 
+###### Required
+No
+#### job.disabled 
+###### Description
+Whether the job is disabled or not. If set to true, then Gobblin will not run this job.
+###### Default Value
+false
+###### Required
+No
+## MRJobLauncher Properties
+#### framework.jars 
+###### Description
+Comma-separated list of jars the Gobblin framework depends on. These jars will be added to the classpath of the job, and to the classpath of any containers the job launches.
+###### Default Value
+None
+###### Required
+No
+#### job.jars 
+###### Description
+Comma-separated list of jar files the job depends on. These jars will be added to the classpath of the job, and to the classpath of any containers the job launches.
+###### Default Value
+None
+###### Required
+No
+#### job.local.files 
+###### Description
+Comma-separated list of local files the job depends on. These files will be available to any map tasks that get launched via the DistributedCache.
+###### Default Value
+None
+###### Required
+No
+#### job.hdfs.files 
+###### Description
+Comma-separated list of files on HDFS the job depends on. These files will be available to any map tasks that get launched via the DistributedCache.
+###### Default Value
+None
+###### Required
+No
+#### mr.job.root.dir 
+###### Description
+Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. 
+###### Default Value
+None
+###### Required
+Yes
+#### mr.job.max.mappers 
+###### Description
+Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limit is set then a map task for each workunit will be launched. If the value of this properties is less than the number of workunits created, then each map task will run multiple tasks.
+###### Default Value
+None
+###### Required
+No
+## LocalJobLauncher Properties
 #### job.schedule 
 ###### Description
 Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
@@ -53,13 +142,14 @@ Controls how often Gobblin checks the jobconf.dir for new configuration files, o
 300000
 ###### Required
 No
-#### job.lock.dir
+## Scheduler Properties
+#### launcher.type 
 ###### Description
-Directory where job locks are stored. Job locks are used by the scheduler to ensure two executions of a job do not run at the same time. If a job is scheduled to run, Gobblin will first check this directory to see if there is a lock file for the job. If there is one, it will not run the job, if there isn't one then it will run the job.
+Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine, MAPREDUCE runs on a Hadoop cluster, and YARN runs on a YARN cluster.
 ###### Default Value
-None
+LOCAL 
 ###### Required
-Yes
+No
 ## State Store Properties
 #### state.store.dir
 ###### Description
@@ -88,14 +178,6 @@ No
 Metrics reporting interval in milliseconds.
 ###### Default Value
 60000
-###### Required
-No
-## Scheduler Properties
-#### launcher.type 
-###### Description
-Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine, MAPREDUCE runs on a Hadoop cluster, and YARN runs on a YARN cluster.
-###### Default Value
-LOCAL 
 ###### Required
 No
 ## Task Execution Properties
@@ -293,6 +375,8 @@ None
 Yes, if email notifications or alerts are enabled.
 
 ## Source Properties
+### Required Source Properties
+There properties are required for any source class, and thus every Gobblin job must have these properties set.
 #### source.class 
 ###### Description
 Fully qualified name of the Source class. For example, com.linkedin.gobblin.example.wikipedia
@@ -300,8 +384,6 @@ Fully qualified name of the Source class. For example, com.linkedin.gobblin.exam
 None
 ###### Required
 Yes
-## Required Source Properties
-There properties are required for any source class, and thus every Gobblin job must have these properties set.
 ### Common Source Properties
 These properties are common properties that are used among different Source implementations. Depending on what source class is being used, these parameters may or may not be necessary. These parameters are not tied to a specific source, and thus can be used in new source classes.
 #### source.entity 
@@ -568,6 +650,7 @@ Comma-separated list of fully qualified names of the Converter classes. The orde
 None
 ###### Required
 No
+### CsvToJsonConverter Properties
 #### converter.csv.json.delimiter 
 ###### Description
 The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
@@ -582,6 +665,7 @@ Source format of the timestamp columns for Avro-related converters.
 None
 ###### Required
 No
+### JsonIntermediateToAvroConverter Properties
 #### converter.avro.date.format 
 ###### Description
 Source format of the date columns for Avro-related converters.
@@ -615,84 +699,6 @@ No
 Name of a fork branch with the given index, e.g., 0 and 1.
 ###### Default Value
 fork_${branch index}, e.g., fork_0 and fork_1. 
-###### Required
-No
-
-#### workunit.retry.enabled 
-###### Description
-Whether retries of failed work units across job runs are enabled or not.
-###### Default Value
-true 
-###### Required
-No
-#### workunit.retry.policy 
-###### Description
-Work unit retry policy, can be one of {always, never, onfull, onpartial}.
-###### Default Value
-always 
-###### Required
-No
-#### job.max.failures 
-###### Description
-Maximum number of failures before an alert email is triggered.
-###### Default Value
-1 
-###### Required
-No
-#### job.runonce 
-###### Description
-Whether the job will be only once, or multiple times. This is to when Gobblin is running in local mode.
-###### Default Value
-false 
-###### Required
-No
-#### job.disabled 
-###### Description
-Whether the job is disabled or not. If set to true, then Gobblin will not run this job.
-###### Default Value
-false
-###### Required
-No
-#### job.jars 
-###### Description
-Comma-separated list of jar files the job depends on. These jars will be added to the classpath of the job, and to the classpath of any containers the job launches. This parameter is only applicable for Gobblin running in MR mode.
-###### Default Value
-None
-###### Required
-No
-#### job.local.files 
-###### Description
-Comma-separated list of local files the job depends on. This parameter is only applicable for Gobblin running in MR mode.
-###### Default Value
-None
-###### Required
-No
-#### job.hdfs.files 
-###### Description
-Comma-separated list of files on HDFS the job depends on. This parameter is only applicable for Gobblin running in MR mode.
-###### Default Value
-None
-###### Required
-No
-#### framework.jars 
-###### Description
-Comma-separated list of jars the Gobblin framework depends on. These jars will be added to the classpath of any dependent processes that spawns.
-###### Default Value
-None
-###### Required
-No
-#### mr.job.root.dir 
-###### Description
-Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. 
-###### Default Value
-None
-###### Required
-Yes
-#### mr.job.max.mappers 
-###### Description
-Maximum number of mappers to use in a Gobblin Hadoop MR job. This parameter is only applicable for Gobblin running in MR mode.
-###### Default Value
-None
 ###### Required
 No
 ## Quality Checker Properties
