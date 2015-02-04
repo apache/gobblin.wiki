@@ -18,7 +18,7 @@ Gobblin provides a Gradle wrapper, which means you do not need to install Gradle
 *&lt;lqiao&gt; It seems running gradlew will automatically install gradle. So gradle installation is not a prerequisite &lt;/lqiao&gt;*
 
 # Run Your First Job
-## Preliminary
+## Preliminary  *&lt;lqiao&gt; Introduction? &lt;/lqiao&gt;*
 
 Each Gobblin job minimally involves three interfaces: Source, Extractor and DataWriter. As the names suggest, Source defines the source to pull data from, Extractor implements the logic to extract data records, and DataWriter defines the way the extracted records are output. A job may optionally have one or more Converters, which transform the extracted records (i.e., T in ETL), as well as one or more QualityCheckers that check the quality of the extracted records and determine whether they conform to certain policies.
 
