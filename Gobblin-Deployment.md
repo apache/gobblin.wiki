@@ -15,7 +15,7 @@ In the standalone deployment, the `JobScheduler` runs as a daemon process that s
 2. Creating an instance of the `Source` class specified in the job configuration and getting the list of `WorkUnit`s to do.
 3. Creating a task for each `WorkUnit` in the list, registering the task with the `LocalTaskStateTracker`, and submitting the task to the `TaskExecutor` to run.
 4. Waiting for all the submitted tasks to finish.
-5. Upon completion of all the submitted tasks, ollecting tasks states and persisting them to the state store, and publishing the extracted data.  
+5. Upon completion of all the submitted tasks, collecting tasks states and persisting them to the state store, and publishing the extracted data.  
 
 Standalone Deployment
 --------------------
@@ -36,5 +36,13 @@ A `MRJobLauncher` is used to launch and run a Gobblin job on Hadoop MapReduce, f
 5. Starting the MapReduce job to run and waiting for it to finish.
 6. Upon completion of the MapReduce job, collecting tasks states and persisting them to the state store, and publishing the extracted data. 
 
+1. Starting the `TaskExecutor` and `MRTaskStateTracker`. 
+2. Reading the next input record that is the path to the file storing a serialized `WorkUnit`.
+3. Deserializing the `WorkUnit`, creating a task for the `WorkUnit`, registering the task with the `MRTaskStateTracker`, and submitting the task to the `TaskExecutor` to run. If the input is a `MultiWorkUnit`, a task is created for each `WorkUnit` wrapped in the `MultiWorkUnit`.
+4. Waiting for all the submitted tasks to finish.
+5. Upon completion of all the submitted tasks, writing out the state of each task into a file that will be read by the `MRJobLauncher` when collecting task states.
+6. Going back to step 2 and reading the next input record if available.
+
+  
 Hadoop MapReduce Deployment
 --------------------
