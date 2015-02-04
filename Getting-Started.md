@@ -147,6 +147,8 @@ INFO  AbstractJobLauncher - Persisting job/task states of job job_PullFromWikipe
 
 The job output is written in `GOBBLIN_WORKING_DIR/job-output` folder as an Avro file.
 
+*&lt;lqiao&gt; should be GOBBLIN_WORK_DIR&lt;/lqiao&gt;*
+
 To see the content of the job output, use the Avro tools to convert Avro to JSON. Download the latest version of Avro tools (e.g. avro-tools-1.7.7.jar) from the [Avro download page](http://avro.apache.org/releases.html), and run
 
 `java -jar avro-tools-1.7.7.jar tojson --pretty [job_output].avro > output.json`
