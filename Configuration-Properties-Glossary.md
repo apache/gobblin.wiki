@@ -70,14 +70,14 @@ No
 ###### Description
 Whether the job will be only once, or multiple times. This is to when Gobblin is running in local mode.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### job.disabled 
 ###### Description
 Whether the job is disabled or not. If set to true, then Gobblin will not run this job.
 ###### Default Value
-false
+False
 ###### Required
 No
 ## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
@@ -160,7 +160,7 @@ Properties that control how tasks and jobs get retried on failure.
 ###### Description
 Whether retries of failed work units across job runs are enabled or not.
 ###### Default Value
-true 
+True 
 ###### Required
 No
 #### workunit.retry.policy 
@@ -261,7 +261,7 @@ No
 ###### Description
 Whether metrics collecting and reporting are enabled or not.
 ###### Default Value
-true
+True
 ###### Required
 No
 #### metrics.report.interval
@@ -283,14 +283,14 @@ No
 ###### Description
 Whether alert emails are enabled or not. Email alerts are only sent out when jobs fail consecutively job.max.failures number of times.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### email.notification.enabled 
 ###### Description
 Whether job completion notification emails are enabled or not. Notification emails are sent whenever the job completes, regardless of whether it failed or not.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### email.host 
@@ -370,7 +370,7 @@ No
 ###### Description
 True if you want to skip the first record of each data partition. Only used by the FileBasedExtractor.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### extract.namespace 
@@ -468,7 +468,7 @@ Yes
 ###### Description
 True if this pull should treat the data as a full dump of table from the source, false otherwise
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### extract.delta.fields 
@@ -526,7 +526,7 @@ No
 ###### Description
 If it is true, skips high watermark calculation in the source and it will use partition higher range as high watermark instead of getting it from source.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### source.querybased.query 
@@ -540,7 +540,7 @@ No
 ###### Description
 True if hourly extract is required.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### source.querybased.extract.type 
@@ -568,7 +568,7 @@ No
 ###### Description
 True if this pull should override previous watermark with start.value and end.value. False otherwise.
 ###### Default Value
-false 
+False 
 ###### Required
 No
 #### source.querybased.low.watermark.backup.secs 
@@ -589,7 +589,14 @@ No
 ###### Description
 True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api
 ###### Default Value
-false 
+False 
+###### Required
+No
+#### source.querybased.skip.count.calc
+###### Description
+A boolean, if true then the QueryBasedExtractor will skip the source count calculation.
+###### Default Value
+False 
 ###### Required
 No
 ### JDBCBasedExtractor Properties <a name="JDBCBasedExtractor-Properties"></a>
@@ -634,9 +641,9 @@ Required for HadoopExtractor.
 ###### Description
 A boolean, if true then the original file names will be preserved when they are are written to the source.
 ###### Default Value
-None
+False
 ###### Required
-Required for HadoopExtractor.
+No
 # Converter Properties <a name="Converter-Properties"></a>
 Properties for Gobblin converters.
 #### converter.classes 
