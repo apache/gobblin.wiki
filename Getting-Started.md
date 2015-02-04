@@ -14,6 +14,7 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 `./gradlew clean build`
 
 Gobblin provides a Gradle wrapper, which means you do not need to install Gradle before building Gobblin.
+
 *&lt;lqiao&gt; It seems running gradlew will automatically install gradle. So gradle installation is not a prerequisite &lt;/lqiao&gt;*
 
 # Run Your First Job
