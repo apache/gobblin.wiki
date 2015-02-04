@@ -21,10 +21,12 @@ Standalone Deployment
 --------------------
 Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
 
+To start the Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh start
 ```
 
+To stop the running Gobblin standalone darmon, run the following command:
 ```
 bin/gobblin-standalone.sh stop
 ```
