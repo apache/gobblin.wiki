@@ -14,8 +14,8 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Email Alert Properties](#Email-Alert-Properties)  
 * [Source Properties](#Source-Properties)  
   * [Common Source Properties](#Common-Source-Properties)  
-  * [FileBasedExtractor Properties](#FileBasedExtractor-Properties)  
   * [QueryBasedExtractor Properties](#QueryBasedExtractor-Properties)  
+  * [FileBasedExtractor Properties](#FileBasedExtractor-Properties)  
 * [Converter Properties](#Converter-Properties)
   * [CsvToJsonConverter Properties](#CsvToJsonConverter-Properties)    
   * [JsonIntermediateToAvroConverter Properties](#JsonIntermediateToAvroConverter-Properties)  
@@ -270,8 +270,9 @@ Metrics reporting interval in milliseconds.
 60000
 ###### Required
 No
-#### job.execinfo.server.enabled
+#### metrics.log.dir
 ###### Description
+If this parameter is not present, metrics will not be written to a file. If it is present then metrics will be written to the folder specified by this key.
 ###### Default Value
 None
 ###### Required
@@ -490,21 +491,6 @@ This limits the number of records read by Gobblin. In Gobblin's extractor the re
 Unbounded
 ###### Required
 No
-## FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
-#### source.filebased.data.directory 
-###### Description
-The data directory from which to pull data from.
-###### Default Value
-None
-###### Required
-Yes
-#### source.filebased.files.to.pull 
-###### Description
-A list of files to pull - this should be set in the Source class and the extractor will pull the specified files.
-###### Default Value
-None
-###### Required
-Yes  
 ## QueryBasedExtractor Properties <a name="QueryBasedExtractor-Properties"></a>
 The following table lists the query based extractor configuration properties.
 #### source.querybased.watermark.type 
@@ -584,7 +570,7 @@ True if this pull should override previous watermark with start.value and end.va
 false 
 ###### Required
 No
-#### source.querybased .low.watermark.backup.secs 
+#### source.querybased.low.watermark.backup.secs 
 ###### Description
 Number of seconds that needs to be backup from the previous high watermark. This is to cover late data.  Ex: Set to 3600 to cover 1 hour late data.
 ###### Default Value
@@ -598,13 +584,49 @@ Database name
 None
 ###### Required
 No
-#### source.querybased .is.specific.api.active 
+#### source.querybased.is.specific.api.active 
 ###### Description
 True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api
 ###### Default Value
 false 
 ###### Required
 No
+## FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
+#### source.filebased.data.directory 
+###### Description
+The data directory from which to pull data from.
+###### Default Value
+None
+###### Required
+Yes
+#### source.filebased.files.to.pull 
+###### Description
+A list of files to pull - this should be set in the Source class and the extractor will pull the specified files.
+###### Default Value
+None
+###### Required
+Yes  
+#### filebased.report.status.on.count
+###### Description
+The FileBasedExtractor will report it's status every time it processes the number of records specified by this parameter. The way it reports status is by logging out how many records it has seen.
+###### Default Value
+10000
+###### Required
+No  
+#### source.filebased.fs.uri
+###### Description
+The URI of the filesystem to connect to.
+###### Default Value
+None
+###### Required
+Required for HadoopExtractor.
+#### source.filebased.preserve.file.name
+###### Description
+A boolean, if true then the original file names will be preserved when they are are written to the source.
+###### Default Value
+None
+###### Required
+Required for HadoopExtractor.
 # Converter Properties <a name="Converter-Properties"></a>
 Properties for Gobblin converters.
 #### converter.classes 
@@ -684,6 +706,14 @@ None
 ###### Required
 Yes
 ## AvroFieldRetrieverConverter Properties <a name="AvroFieldRetrieverConverter-Properties"></a>
+This converter takes a specific field from an Avro record and returns its value.
+#### converter.avro.extractor.field.path
+###### Description
+The field in the Avro record to retrieve. If it is a nested field, then each level must be separated by a period.
+###### Default Value
+None
+###### Required
+Yes
 # Fork Properties <a name="Fork-Properties"></a>
 Properties for Gobblin's fork operator.
 #### fork.operator.class 
@@ -829,6 +859,25 @@ The fully qualified name of the DataPublisher class to run. The DataPublisher is
 None
 ###### Required
 Yes
+#### data.publisher.final.dir 
+###### Description
+The final output directory where the data should be published.
+###### Default Value
+None
+###### Required
+Yes
+#### data.publisher.replace.final.dir
+###### Description
+A boolean, if true and the the final output directory already exists, then the data will not be committed. If false and the final output directory already exists then it will be overwritten.
+###### Default Value
+None
+###### Required
+Yes
+#### data.publisher.final.name
+###### Description
+The final name of the file that is produced by Gobblin. By default, Gobblin already assigns a unique name to each file it produces. If that default name needs to be overridden then this parameter can be used. Typically, this parameter should be set on a per workunit basis so that file names don't collide.
+###### Default Value
+
 ###### Required
 No
 # Generic Properties <a name="Generic-Properties"></a>
