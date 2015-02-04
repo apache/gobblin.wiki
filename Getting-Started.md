@@ -74,7 +74,7 @@ Additionally, each job should have a job configuration file. Job configuration f
 
 For the purpose of this example, we will create a job configuration file named `wikipedia.pull` with the following properties:
 
-**wikipedia.pull**
+**wikipedia.pull**  *&lt;lqiao&gt; It seems the width of text box is too small. We should put wikipedia.pull under gobblin-os/example. Change uif to gobblin after Yinan make package name change in the repo. &lt;/lqiao&gt;*
 ```
 job.name=PullFromWikipedia
 job.group=Wikipedia
