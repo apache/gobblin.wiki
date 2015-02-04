@@ -14,7 +14,8 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Email Alert Properties](#Email-Alert-Properties)  
 * [Source Properties](#Source-Properties)  
   * [Common Source Properties](#Common-Source-Properties)  
-  * [QueryBasedExtractor Properties](#QueryBasedExtractor-Properties)  
+  * [QueryBasedExtractor Properties](#QueryBasedExtractor-Properties) 
+    * [JDBCBasedExtractor Properties](#JDBCBasedExtractor-Properties)  
   * [FileBasedExtractor Properties](#FileBasedExtractor-Properties)  
 * [Converter Properties](#Converter-Properties)
   * [CsvToJsonConverter Properties](#CsvToJsonConverter-Properties)    
@@ -589,6 +590,15 @@ No
 True if this pull needs to use source specific apis instead of standard protocols.  Ex: Use salesforce bulk api instead of rest api
 ###### Default Value
 false 
+###### Required
+No
+### JDBCBasedExtractor Properties <a name="JDBCBasedExtractor-Properties"></a>
+The following table lists the query based extractor configuration properties.
+#### source.column.name.case
+###### Description
+A enum specifying whether or not to convert the column names to a specific case before performing a query. Possible values are TOUPPER or TOLOWER.
+###### Default Value
+NOCHANGE 
 ###### Required
 No
 ## FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
