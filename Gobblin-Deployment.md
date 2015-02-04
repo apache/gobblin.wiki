@@ -19,7 +19,15 @@ In the standalone deployment, the `JobScheduler` runs as a daemon process that s
 
 Standalone Deployment
 --------------------
+Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
 
+```
+bin/gobblin-standalone.sh start
+```
+
+```
+bin/gobblin-standalone.sh stop
+```
 
 Hadoop MapReduce Architecture
 --------------------
