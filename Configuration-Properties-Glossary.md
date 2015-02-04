@@ -55,7 +55,12 @@ Directory where job locks are stored. Job locks are used by the scheduler to ens
 ###### Default Value
 None
 ###### Required
-Yes
+No
+#### job.lock.enabled
+###### Description
+If set to true job locks are enabled, if set to false they are disabled
+###### Default Value
+True
 ###### Required
 No
 #### job.runonce 
@@ -476,6 +481,13 @@ List of columns those will be used as the primary key for the data.
 None
 ###### Required
 No
+#### extract.pull.limit 
+###### Description
+This limits the number of records read by Gobblin. In Gobblin's extractor the readRecord() method is expected to return records until there are no more to pull, in which case it runs null. This parameter limits the number of times readRecord() is executed. This parameter is useful for pulling a limited sample of the source data for testing purposes.
+###### Default Value
+Unbounded
+###### Required
+No
 ## FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
 #### source.filebased.data.directory 
 ###### Description
@@ -628,6 +640,22 @@ No
 Source format of the time columns for Avro-related converters.
 ###### Default Value
 None
+###### Required
+No
+#### converter.avro.binary.charset 
+###### Description
+Source format of the time columns for Avro-related converters.
+###### Default Value
+UTF-8
+###### Required
+No
+#### converter.avro.max.conversion.failures
+###### Description
+This converter is will fail for this many number of records before throwing an exception.
+###### Default Value
+0
+###### Required
+No
 # Fork Properties <a name="Fork-Properties"></a>
 Properties for Gobblin's fork operator.
 #### fork.operator.class 
