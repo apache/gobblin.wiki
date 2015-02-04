@@ -19,6 +19,8 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Converter Properties](#Converter-Properties)
   * [CsvToJsonConverter Properties](#CsvToJsonConverter-Properties)    
   * [JsonIntermediateToAvroConverter Properties](#JsonIntermediateToAvroConverter-Properties)  
+  * [AvroFilterConverter Properties](#AvroFilterConverter-Properties)  
+  * [AvroFieldRetrieverConverter Properties](#AvroFieldRetrieverConverter-Properties)  
 * [Quality Checker Properties](#Quality-Checker-Properties)  
 * [Writer Properties](#Writer-Properties)  
 * [Data Publisher Properties](#Data-Publisher-Properties)  
@@ -612,7 +614,8 @@ Comma-separated list of fully qualified names of the Converter classes. The orde
 None
 ###### Required
 No
-### CsvToJsonConverter Properties <a name="CsvToJsonConverter-Properties"></a>
+## CsvToJsonConverter Properties <a name="CsvToJsonConverter-Properties"></a>
+This converter takes in text data separated by a delimiter (converter.csv.to.json.delimiter), and splits the data into a JSON format recognized by JsonIntermediateToAvroConverter.
 #### converter.csv.json.delimiter 
 ###### Description
 The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
@@ -621,6 +624,7 @@ None
 ###### Required
 Yes
 ## JsonIntermediateToAvroConverter Properties <a name="JsonIntermediateToAvroConverter-Properties"></a>
+This converter takes in JSON data in a specific schema, and converts it to Avro data.
 #### converter.avro.date.format 
 ###### Description
 Source format of the date columns for Avro-related converters.
@@ -649,6 +653,13 @@ Source format of the time columns for Avro-related converters.
 UTF-8
 ###### Required
 No
+#### converter.is.epoch.time.in.seconds
+###### Description
+A boolean specifying whether or not a epoch time field in the JSON object is in seconds or not.
+###### Default Value
+None
+###### Required
+Yes
 #### converter.avro.max.conversion.failures
 ###### Description
 This converter is will fail for this many number of records before throwing an exception.
@@ -656,6 +667,23 @@ This converter is will fail for this many number of records before throwing an e
 0
 ###### Required
 No
+## AvroFilterConverter Properties <a name="AvroFilterConverter-Properties"></a>
+This converter takes in an Avro record, and filters out records by performing an equality operation on the value of the field specified by converter.filter.field and the value specified in converter.filter.value. It returns the record unmodified if the equality operation evaluates to true, false otherwise.
+#### converter.filter.field
+###### Description
+The name of the field in the Avro record, for which the converter will filter records on.
+###### Default Value
+None
+###### Required
+Yes
+#### converter.filter.value
+###### Description
+The value that will be used in the equality operation to filter out records.
+###### Default Value
+None
+###### Required
+Yes
+## AvroFieldRetrieverConverter Properties <a name="AvroFieldRetrieverConverter-Properties"></a>
 # Fork Properties <a name="Fork-Properties"></a>
 Properties for Gobblin's fork operator.
 #### fork.operator.class 
