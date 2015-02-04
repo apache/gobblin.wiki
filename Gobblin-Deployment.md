@@ -36,6 +36,10 @@ A `MRJobLauncher` is used to launch and run a Gobblin job on Hadoop MapReduce, f
 5. Starting the MapReduce job to run and waiting for it to finish.
 6. Upon completion of the MapReduce job, collecting tasks states and persisting them to the state store, and publishing the extracted data. 
 
+A mapper in a Gobblin MapReduce job runs one or more tasks, depending on the number of `WorkUnit`s to do and the (optional) maximum number of mappers specified in the job configuration. If there is no maximum number of mappers specified in the job configuration, each `WorkUnit` corresponds to one task that is executed by one mapper. Otherwise, if a maximum number of mappers is specified and there are more `WorkUnit`s than the maximum number of mappers allowed, each mapper may handle more than one `WorkUnit`. There is a special type of `WorkUnit`s named `MultiWorkUnit` that group multiple `WorkUnit`s to be executed together in one batch in a single mapper. 
+
+A mapper follows the step below to run a task:
+
 1. Starting the `TaskExecutor` and `MRTaskStateTracker`. 
 2. Reading the next input record that is the path to the file storing a serialized `WorkUnit`.
 3. Deserializing the `WorkUnit`, creating a task for the `WorkUnit`, registering the task with the `MRTaskStateTracker`, and submitting the task to the `TaskExecutor` to run. If the input is a `MultiWorkUnit`, a task is created for each `WorkUnit` wrapped in the `MultiWorkUnit`.
