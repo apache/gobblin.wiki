@@ -106,7 +106,7 @@ Note that since this job configuration file doesn't specify a job schedule, the 
 
 * Create a folder to store the job configuration file. Put `wikipedia.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
 
-* Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORKING_DIR` to point to that folder.
+* Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORKING_DIR` to point to that folder.  *&lt;lqiao&gt; should be GOBBLIN_WORK_DIR&lt;/lqiao&gt;*
 
 * To run the job, go to the Gobblin folder and run 
 
