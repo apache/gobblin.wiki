@@ -9,11 +9,12 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 
 `git clone git@gitli.corp.linkedin.com:ds-platform/gobblin-os.git`
 
-* Build Gobblin: Gobblin is built using Gradle. Enter the Gobblin folder and run
+* Build Gobblin: Gobblin is built using Gradle. cd to your gobblin-os folder and run
 
 `./gradlew clean build`
 
 Gobblin provides a Gradle wrapper, which means you do not need to install Gradle before building Gobblin.
+*&lt;lqiao&gt; It seems running gradlew will automatically install gradle. So gradle installation is not a prerequisite &lt;/lqiao&gt;*
 
 # Run Your First Job
 ## Preliminary
