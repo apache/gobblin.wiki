@@ -1,7 +1,7 @@
 * Author: Yinan
 * Reviewer: Sahil
 
-One important feature of Gobblin is it can be deployed and run in different settings on different platforms. Currently Gobblin supports the standalone mode and Hadoop MapReduce mode. This page describes the architecture and deployment settings of these two modes. 
+One important feature of Gobblin is it can be deployed and run in different settings on different platforms. Currently Gobblin supports the standalone mode and Hadoop MapReduce mode. This page summarizes the different deployment modes of Gobblin. It is also helpful to understand the architecture of Gobblin in a specific deployment mode, so this page also describes the architecture of each deployment mode. 
 
 Standalone Architecture
 --------------------
