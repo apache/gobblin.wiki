@@ -108,6 +108,8 @@ Note that since this job configuration file doesn't specify a job schedule, the 
 
 * Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORKING_DIR` to point to that folder.  *&lt;lqiao&gt; should be GOBBLIN_WORK_DIR&lt;/lqiao&gt;*
 
+*&lt;lqiao&gt; unpack gobblin distribution: tar -xzvf gobblin-dist.tar.gz; cd gobblin-dist &lt;/lqiao&gt;*
+
 * To run the job, go to the Gobblin folder and run 
 
 `bin/gobblin-test.sh start`
