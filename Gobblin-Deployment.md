@@ -9,7 +9,13 @@ The following diagram illustrates the Gobblin standalone architecture. In the st
 
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Single-Node.png alt="Gobblin Image" width="700"></p>
 
-In the standalone deployment, the `JobScheduler` runs as a daemon process that schedules and runs jobs using the so-called `LocalJobLauncher`s. Each `LocalJobLauncher` starts and manages a few components for executing tasks of a Gobblin job. Specifically, a `TaskExecutor` is responsible for executing tasks in a thread pool, whose size is configurable on a per-job basis. A `LocalTaskStateTracker` is responsible for keep tracking of the state running tasks, and particularly updating the task metrics. The `LocalJobLauncher` uses the `Source` class specified in the job configuration to get the list of `WorkUnit`s, creates tasks based on the `WorkUnit`s, and submits the tasks to run. Upon completion of every tasks, the `LocalJobLauncher` collects the task states and persists them to the state store, and publishes the extracted data.    
+In the standalone deployment, the `JobScheduler` runs as a daemon process that schedules and runs jobs using the so-called `LocalJobLauncher`s. Each `LocalJobLauncher` starts and manages a few components for executing tasks of a Gobblin job. Specifically, a `TaskExecutor` is responsible for executing tasks in a thread pool, whose size is configurable on a per-job basis. A `LocalTaskStateTracker` is responsible for keep tracking of the state running tasks, and particularly updating the task metrics. The `LocalJobLauncher` follows the steps below to launch and run a Gobblin job:    
+
+1. Starting the `TaskExecutor` and `LocalTaskStateTracker`.
+2. Creating an instance of the `Source` class specified in the job configuration and getting the list of `WorkUnit`s to do.
+3. Creating a task for each `WorkUnit` in the list, registering the task with the `LocalTaskStateTracker`, and submitting the task to the `TaskExecutor` to run.
+4. Waiting for all the submitted tasks to finish.
+5. Upon completion of all the submitted tasks, ollecting tasks states and persisting them to the state store, and publishing the extracted data.  
 
 Standalone Deployment
 --------------------
@@ -21,7 +27,7 @@ The digram below shows the architecture of Gobblin on Hadoop MapReduce. The basi
 
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Hadoop-MR.png alt="Gobblin Image" width="700"></p>
 
-A `MRJobLauncher` is used to launch and run a Gobblin job on Hadoop MapReduce. The `MRJobLauncher` is responsible for a variety of things:
+A `MRJobLauncher` is used to launch and run a Gobblin job on Hadoop MapReduce, following the steps below:
 
 1. Creating an instance of the `Source` class specified in the job configuration and getting the list of `WorkUnit`s to do.
 2. Serializing each `WorkUnit` into a file on HDFS that will be read later by a mapper.
