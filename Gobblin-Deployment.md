@@ -33,7 +33,7 @@ GOBBLIN_WORK_DIR\
     metrics\      # Metrics store (in the form of metric log files), one subdirectory per job.
 ```
 
-Before starting the Gobblin standalone daemon, make sure the environment variable JAVA_HOME is properly set.  Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
+Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set.  Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
 
 To start the Gobblin standalone daemon, run the following command:
 ```
@@ -59,7 +59,7 @@ To stop the running Gobblin standalone darmon, run the following command:
 bin/gobblin-standalone.sh stop
 ```
 
-The script also supports checking the status of the running daemon process using the `status` command.
+The script also supports checking the status of the running daemon process using the `bin/gobblin-standalone.sh status` command.
 
 Hadoop MapReduce Architecture
 --------------------
@@ -89,3 +89,19 @@ A mapper in a Gobblin MapReduce job follows the step below to run tasks assigned
 
 Hadoop MapReduce Deployment
 --------------------
+Gobblin out-of-the-box supports running individual Gobblin jobs on Hadoop MapReduce, using the script `bin/gobblin-mapreduce.sh`. It is assumed that you already have Hadoop (both MapReduce and HDFS) setup and running somewhere. Before launching any Gobblin jobs on Hadoop MapReduce, check the Gobblin system configuration file located at `conf/gobblin-mapreduce.properties` for property `fs.uri`, which defines the file system URI used. The default value is `file:///`, which points to the local file system. Change it to the right value depending on your Hadoop/HDFS setup. For example, if you have HDFS setup somwhere on port 9000, then set the property as follows:
+
+```
+fs.uri=hdfs://<namenode host name>:9000/
+```
+
+All job data and persisted job/task states will be written to the specified file system. Before launching any jobs, make sure the environment variable `HADOOP_BIN_DIR` is set to point to the `bin` directory under the Hadoop installation directory, and the environment variable `GOBBLIN_WORK_DIR` is set to point to the working directory of Gobblin. Note that the Gobblin working directory will be created on the file system specified above. To launch a Gobblin job on Hadoop MapReduce, run the following command. The logs are located under the `gobblind-dist/logs` directory.
+
+```
+bin/gobblin-mapreduce.sh <job tracker URL> <file system URL> <job configuration file>
+```
+
+For example, if you have Hadoop and HDFS setup somewhere on port 9001 and 9000, respectively, then the command should look like:
+
+```
+```
