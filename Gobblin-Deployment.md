@@ -19,7 +19,9 @@ In the standalone deployment, the `JobScheduler` runs as a daemon process that s
 
 Standalone Deployment
 --------------------
-Before Gobblin can be deployed, it needs to be built and packaged. Refer to the [Getting Started Guide](https://github.com/linkedin/gobblin/wiki/Getting%20Started) on how to build Gobblin. In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files. 
+Before Gobblin can be deployed, it needs to be built and packaged. Refer to the [Getting Started Guide](https://github.com/linkedin/gobblin/wiki/Getting%20Started) on how to build Gobblin. 
+
+In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files. 
 
 Gobblin needs a working directory at runtime, which is defined using an environment variable `GOBBLIN_WORK_DIR`. Once started, Gobblin will create some subdirectories under the root working directory, as follows: 
 ```
@@ -37,7 +39,15 @@ To start the Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh start
 ```
-After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. 
+After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. By default, the Gobblin standalone daemon uses the following JVM settings. Change the settings if necessary for your deployment.
+
+```
+-Xmx2g -Xms1g
+-XX:+UseConcMarkSweepGC -XX:+UseParNewGC
+-XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution
+-XX:+UseCompressedOops
+-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=<gobblin log dir>
+```
 
 To restart the Gobblin standalone daemon, run the following command:
 ```
