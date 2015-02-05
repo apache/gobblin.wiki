@@ -15,8 +15,9 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Source Properties](#Source-Properties)  
   * [Common Source Properties](#Common-Source-Properties)  
   * [QueryBasedExtractor Properties](#QueryBasedExtractor-Properties) 
-    * [JDBCBasedExtractor Properties](#JDBCBasedExtractor-Properties)  
+    * [JdbcExtractor Properties](#JdbcExtractor-Properties)  
   * [FileBasedExtractor Properties](#FileBasedExtractor-Properties)  
+    * [SftpExtractor Properties](#SftpExtractor-Properties)  
 * [Converter Properties](#Converter-Properties)
   * [CsvToJsonConverter Properties](#CsvToJsonConverter-Properties)    
   * [JsonIntermediateToAvroConverter Properties](#JsonIntermediateToAvroConverter-Properties)  
@@ -414,7 +415,7 @@ The host URL to connect to.
 ###### Default Value
 None
 ###### Required
-Required for SFTPExtractor, MySQLExtractor, and SQLServerExtractor.
+Required for SftpExtractor, MySQLExtractor, and SQLServerExtractor.
 #### source.conn.rest.url 
 ###### Description
 URL to connect to for REST requests. This parameter is only used for the Salesforce source.
@@ -436,20 +437,6 @@ The timeout set for connecting to the source in milliseconds.
 500000
 ###### Required
 No
-#### source.conn.private.key 
-###### Description
-File location of the private key used for key based authentication. This parameter is only used for the SFTP source.
-###### Default Value
-None
-###### Required
-Required for SftpExtractors. 
-#### source.conn.known.hosts 
-###### Description
-File location of the known hosts file used for key based authentication.
-###### Default Value
-None
-###### Required
-Required for SftpExtractors.
 #### source.conn.port
 ###### Description
 The value of the port to connect to.
@@ -606,7 +593,7 @@ A boolean, if true then the QueryBasedExtractor will skip the source count calcu
 False 
 ###### Required
 No
-### JDBCBasedExtractor Properties <a name="JDBCBasedExtractor-Properties"></a>
+### JdbcExtractor Properties <a name="JdbcExtractor-Properties"></a>
 The following table lists the jdbc based extractor configuration properties.
 #### source.conn.driver
 ###### Description
@@ -659,6 +646,21 @@ A boolean, if true then the original file names will be preserved when they are 
 False
 ###### Required
 No
+### SftpExtractor Properties <a name="SftpExtractor-Properties"></a>
+#### source.conn.private.key 
+###### Description
+File location of the private key used for key based authentication. This parameter is only used for the SFTP source.
+###### Default Value
+None
+###### Required
+Required for SftpExtractors. 
+#### source.conn.known.hosts 
+###### Description
+File location of the known hosts file used for key based authentication.
+###### Default Value
+None
+###### Required
+Required for SftpExtractors.
 # Converter Properties <a name="Converter-Properties"></a>
 Properties for Gobblin converters.
 #### converter.classes 
