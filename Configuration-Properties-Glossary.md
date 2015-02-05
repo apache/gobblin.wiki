@@ -1,9 +1,11 @@
 * Author: Sahil
 * Reviewer: Ziyang
 
-The following list contains all configurable properties for Gobblin. The document is broken down by Gobblin component, where a Gobblin component is responsible for a specific set of functions. Each section lists the configurable properties for the specific component.
+Configuration properties are set in files that end in ".job". Each .job file represents some unit of work that needs to be done in Gobblin. For example, there typically will be a separate .job file for each table that needs to be pulled from a database.
+The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connecting to MySQL datbases and SFTP Servers.
 
 # Table of Contents
+* [Required Properties](#Required-Properties)  
 * [Job Setup Properties](#Job-Setup-Properties)  
   * [Common Job Setup Properties](#Common-Setup-Properties)  
   * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
@@ -28,6 +30,7 @@ The following list contains all configurable properties for Gobblin. The documen
 * [Data Publisher Properties](#Data-Publisher-Properties)  
 * [Generic Properties](#Generic-Properties)  
 
+# Required Properties <a name="Required-Properties"></a>
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
