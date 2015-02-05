@@ -104,4 +104,11 @@ bin/gobblin-mapreduce.sh <job tracker URL> <file system URL> <job configuration 
 For example, if you have Hadoop and HDFS setup somewhere on port 9001 and 9000, respectively, then the command should look like:
 
 ```
+bin/gobblin-mapreduce.sh <job tracker host name>:9001 hdfs://<namenode host name>:9000/ <job configuration file>
+```
+
+This setup will have the minimum set of jars Gobblin needs to run the job added to the Hadoop `DistributedCache` for use in the mappers. If a job has additional jars needed for task executions (in the mappers), those jars can also be included by using the following job configuration property in the job configuration file:
+
+```
+job.jars=<comma-separated list of jars the job depends on>
 ```
