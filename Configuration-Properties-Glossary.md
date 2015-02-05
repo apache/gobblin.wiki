@@ -653,14 +653,14 @@ File location of the private key used for key based authentication. This paramet
 ###### Default Value
 None
 ###### Required
-Required for SftpExtractors. 
+Yes
 #### source.conn.known.hosts 
 ###### Description
 File location of the known hosts file used for key based authentication.
 ###### Default Value
 None
 ###### Required
-Required for SftpExtractors.
+Yes
 # Converter Properties <a name="Converter-Properties"></a>
 Properties for Gobblin converters.
 #### converter.classes 
