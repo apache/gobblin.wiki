@@ -21,27 +21,34 @@ Standalone Deployment
 --------------------
 In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files. 
 
-Gobblin needs a working directory to operate, which is defined using an environment variable `GOBBLIN_WORK_DIR`.
+Gobblin needs a working directory at runtime, which is defined using an environment variable `GOBBLIN_WORK_DIR`. Once started, Gobblin will create some subdirectories under the root working directory, as follows: 
 ```
 GOBBLIN_WORK_DIR\
     task-staging\ # Staging area where data pulled by individual tasks lands
     task-output\  # Output area where data pulled by individual tasks lands
     job-output\   # Final output area of data pulled by jobs
-    state-store\ # Persisted job/task state store
-    metrics\     # Metrics store (in the form of metric log files), one subdirectory per job.
+    state-store\  # Persisted job/task state store
+    metrics\      # Metrics store (in the form of metric log files), one subdirectory per job.
 ```
 
-Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
+Before starting the Gobblin standalone daemon, make sure the environment variable JAVA_HOME is properly set.  Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
 
 To start the Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh start
 ```
 
+To restart the Gobblin standalone daemon, run the following command:
+```
+bin/gobblin-standalone.sh restart
+```
+
 To stop the running Gobblin standalone darmon, run the following command:
 ```
 bin/gobblin-standalone.sh stop
 ```
+
+The script also supports checking the status of the running daemon process using the `status` command.
 
 Hadoop MapReduce Architecture
 --------------------
