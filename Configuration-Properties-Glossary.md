@@ -410,11 +410,11 @@ None
 No
 #### source.conn.host 
 ###### Description
-The host URL to connect to. This is parameter is only used for SFTP, MySQL, SQLServer sources.
+The host URL to connect to.
 ###### Default Value
 None
 ###### Required
-No
+Required for SFTPExtractor, MySQLExtractor, and SQLServerExtractor.
 #### source.conn.rest.url 
 ###### Description
 URL to connect to for REST requests. This parameter is only used for the Salesforce source.
@@ -450,6 +450,13 @@ File location of the known hosts file used for key based authentication.
 None
 ###### Required
 Required for SftpExtractors.
+#### source.conn.port
+###### Description
+The value of the port to connect to.
+###### Default Value
+None
+###### Required
+Required for SftpExtractor, MySQLExtractor, SqlServerExtractor.
 #### extract.table.name 
 ###### Description
 Table name in Hadoop which is different table name in source.
@@ -600,7 +607,14 @@ False
 ###### Required
 No
 ### JDBCBasedExtractor Properties <a name="JDBCBasedExtractor-Properties"></a>
-The following table lists the query based extractor configuration properties.
+The following table lists the jdbc based extractor configuration properties.
+#### source.conn.driver
+###### Description
+The fully qualified path of the JDBC driver used to connect to the external source.
+###### Default Value
+None
+###### Required
+Yes
 #### source.column.name.case
 ###### Description
 A enum specifying whether or not to convert the column names to a specific case before performing a query. Possible values are TOUPPER or TOLOWER.
@@ -609,6 +623,7 @@ NOCHANGE
 ###### Required
 No
 ## FileBasedExtractor Properties <a name="FileBasedExtractor-Properties"></a>
+The following table lists the file based extractor configuration properties.
 #### source.filebased.data.directory 
 ###### Description
 The data directory from which to pull data from.
