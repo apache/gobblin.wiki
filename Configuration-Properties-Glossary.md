@@ -33,14 +33,14 @@ The first section of this document contains all the required properties needed t
 
 # Required Properties <a name="Required-Properties"></a>
 The following properties are required to run any Gobblin job:
-* job.name  
-* source.class  
-* extract.table.type  
-* writer.staging.dir  
-* writer.output.dir  
-* data.publisher.final.dir  
-* state.store.dir  
-
+* job.name - name of the job  
+* source.class - fully qualified path to the Source class responsible for connecting to the data source  
+* extract.table.type - the type of data that will be pulled (either snapshot_only, snapshot_append, or append_only)  
+* writer.staging.dir - the directory each task will write staging data to  
+* writer.output.dir - the directory each task will commit data to  
+* data.publisher.final.dir - the final directory where all the data will be published
+* state.store.dir - the directory where state-store files will be written  
+If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
