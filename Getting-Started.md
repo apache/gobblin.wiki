@@ -21,6 +21,8 @@ Gobblin provides a Gradle wrapper, which means you do not need to install Gradle
 
 Here we illustrate how to run a simple job. This job will pull the five latest revisions of each of the four Wikipedia pages: NASA, Linkedin, Parris_Cues and Barbara_Corcoran. A total of 20 records, each corresponding to one revision, should be pulled if the job is successfully run. The records will be stored as Avro files.
 
+Gobblin can run either in standalone mode or on MapReduce. In this example we will run Gobblin in standalone mode.
+
 ## Preliminary  *&lt;lqiao&gt; Introduction? &lt;/lqiao&gt;*
 
 Each Gobblin job minimally involves three interfaces: Source, Extractor and DataWriter. As the names suggest, Source defines the source to pull data from, Extractor implements the logic to extract data records, and DataWriter defines the way the extracted records are output. A job may optionally have one or more Converters, which transform the extracted records (i.e., T in ETL), as well as one or more QualityCheckers that check the quality of the extracted records and determine whether they conform to certain policies.
@@ -95,6 +97,8 @@ Note that since this job configuration file we used ([wikipedia.pull](https://gi
 
 # Other Example Jobs
 
-Besides the Wikipedia example, we have another example job
+Besides the Wikipedia example, we have another example job [SimpleJson](https://github.com/linkedin/gobblin/tree/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/java/com/linkedin/uif/example/simplejson), which extracts records from JSON files and store them in Avro files.
+
+To create your own jobs, simply implement the relevant interfaces such as Source, Extractor, Converter, QualityChecker and DataWriter.
 
 On a side note: while users are free to directly implement the Extractor interface (e.g., WikipediaExtractor), Gobblin also provides several extractor implementations based on commonly used protocols, e.g., RestApiExtractor, JdbcExtractor, SftpExtractor, etc. Users are encouraged to extend these classes to take advantage of existing implementations.
