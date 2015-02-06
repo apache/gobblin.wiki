@@ -3,7 +3,7 @@
 
 Configuration properties are set in files that end in ".job". Each .job file represents some unit of work that needs to be done in Gobblin. For example, there typically will be a separate .job file for each table that needs to be pulled from a database.  
   
-The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connecting to MySQL datbases and SFTP Servers.
+The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL datbases and SFTP Servers.
 
 # Table of Contents
 * [Required Properties](#Required-Properties)  
@@ -32,6 +32,7 @@ The first section of this document contains all the required properties needed t
 * [Generic Properties](#Generic-Properties)  
 
 # Required Properties <a name="Required-Properties"></a>
+The required properties job.name, source.class, extract.table.type,  writer.staging.dir, staging.output.dir, ata.publisher.final.dir, jobconf.dir (unless running on Azkaban), and state.store.dir.  
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
@@ -384,7 +385,7 @@ Namespace for the extract data. The namespace will be included in the default fi
 ###### Default Value
 None
 ###### Required
-Yes
+No
 #### source.conn.use.proxy.url 
 ###### Description
 The URL of the proxy to connect to when connecting to the source. This parameter is only used for SFTP and REST sources.
@@ -475,7 +476,7 @@ List of columns that will be used as the delta field for the data.
 ###### Default Value
 None
 ###### Required
-Yes
+No
 #### extract.primary.key.fields 
 ###### Description
 List of columns those will be used as the primary key for the data.
