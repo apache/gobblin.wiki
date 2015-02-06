@@ -1,13 +1,13 @@
 * Author: Sahil
 * Reviewer: Ziyang
 
-Configuration properties are set in text files that end in ".job" or ".pull". Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate job file for each table that needs to be pulled from a database.  
+Configuration properties are key value pairs that are set in text file and they control what data Gobblin pulls and what data it writes out. Each text file ends in some user-specified suffix (by default text files ending in ".pull" or ".job" are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate job file for each table that needs to be pulled from a database.  
 
 <!---ziliu
-1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed.
+1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed. [I agree, I need to talk to Yinan about how global configs are set, I think it's different for each launch type - e.g. mr mode, stand alone mode, cli mode)
 2. There are several Gobblin-specific terms, e.g., workunit, watermark, etc. Either explain them here, or give links to other pages that define them.
-3. Better to mention that the extensions of job configuration files ("job" or "pull") can be customized in the global configuration file.
-4. Add links to "sample config files to connect to MySQL databases and SFTP servers".
+3. Better to mention that the extensions of job configuration files ("job" or "pull") can be customized in the global configuration file. [DONE]
+4. Add links to "sample config files to connect to MySQL databases and SFTP servers". [they don't exist in the GitHub repo yet, but when they do I will add the links]
 -->
   
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
@@ -42,14 +42,13 @@ The first section of this document contains all the required properties needed t
 The following properties are required to run any Gobblin job:
 * job.name - Name of the job  
 * source.class - Fully qualified path to the Source class responsible for connecting to the data source  
-* extract.table.type - The type of data that will be pulled (either snapshot_only, snapshot_append, or append_only)  
 * writer.staging.dir - The directory each task will write staging data to  
 * writer.output.dir - The directory each task will commit data to  
 * data.publisher.final.dir - The final directory where all the data will be published
 * state.store.dir - The directory where state-store files will be written  
 
 <!---ziliu
-Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified?
+Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified? [your right, it is actually set internally in the constructor for Extract()]
 -->
 
 
@@ -58,14 +57,14 @@ For more information on each property, check out the comprehensive list below.
 If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before it can be written out to the filesystem.  
 
 <!---ziliu
-Since any data pulled must be converted to Avro records, why is converter.class not a required property?
+Since any data pulled must be converted to Avro records, why is converter.class not a required property? [Technically the data you pull could be Avro data, also you could do the conversion in the Extractor class itself, so converters are not strictly necessary, if converter.classes is not set then the job will still go through]
 -->
 
 
-The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. Examples of Source classes are WikipediaSource and SimpleJsonSource, which can be found in the GitHub repository. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
+The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. Examples of Source classes are [WikipediaSource](https://github.com/linkedin/gobblin/blob/master/example/src/main/java/com/linkedin/uif/example/wikipedia/WikipediaSource.java) and [SimpleJsonSource](https://github.com/linkedin/gobblin/blob/master/example/src/main/java/com/linkedin/uif/example/simplejson/SimpleJsonSource.java), which can be found in the GitHub repository. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
 
 <!---ziliu
-Add links to WikipediaSource and SimpleJsonSource (just so that it's consistent with the style of the Getting Started page).
+Add links to WikipediaSource and SimpleJsonSource (just so that it's consistent with the style of the Getting Started page). [Done]
 -->
 
 
@@ -568,13 +567,6 @@ Table name in Hadoop which is different table name in source.
 Source table name 
 ###### Required
 No
-#### extract.table.type 
-###### Description
-snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables)
-###### Default Value
-None
-###### Required
-Yes
 #### extract.is.full 
 ###### Description
 True if this pull should treat the data as a full dump of table from the source, false otherwise
@@ -798,6 +790,13 @@ A boolean, if true then the original file names will be preserved when they are 
 False
 ###### Required
 No
+#### source.schema
+###### Description
+The schema of the data that will be pulled by the source.
+###### Default Value
+None
+###### Required
+Yes
 ### SftpExtractor Properties <a name="SftpExtractor-Properties"></a>
 #### source.conn.private.key 
 ###### Description
