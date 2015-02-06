@@ -41,8 +41,12 @@ The following properties are required to run any Gobblin job:
 * data.publisher.final.dir - The final directory where all the data will be published
 * state.store.dir - The directory where state-store files will be written  
 
-For more information on each property, check on the comprehensive list of properties below. If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that should be written to. Since the default version of Gobblin writes data in Avro format, that means the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converter to Avro records before they can be written out (check out the documentation of Gobblin's Converters on how to easily do this).  
-The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over the data. For more information on Sources and Extractors, check out the Architecture page.  
+For more information on each property, check on the comprehensive list below.  
+
+If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before they can be written out.  
+
+The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
+
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
