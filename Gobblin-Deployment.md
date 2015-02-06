@@ -39,7 +39,9 @@ To start the Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh start
 ```
-After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. By default, the Gobblin standalone daemon uses the following JVM settings. Change the settings if necessary for your deployment.
+After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. Gobblin uses[SLF4J](http://www.slf4j.org/) and the [slf4j-log4j12](http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12) binding for logging. The [log4j](http://logging.apache.org/log4j/1.2/) configuration can be found at `gobblin-dist/conf/log4j-standalone.xml`.
+
+By default, the Gobblin standalone daemon uses the following JVM settings. Change the settings if necessary for your deployment.
 
 ```
 -Xmx2g -Xms1g
