@@ -1,9 +1,9 @@
 * Author: Sahil
 * Reviewer: Ziyang
 
-Configuration properties are set in files that end in ".job". Each .job file represents some unit of work that needs to be done in Gobblin. For example, there typically will be a separate .job file for each table that needs to be pulled from a database.  
+Configuration properties are set in text files that end in ".job" or ".pull". Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate job file for each table that needs to be pulled from a database.  
   
-The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
+The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
 
 # Table of Contents
 * [Required Properties](#Required-Properties)  
@@ -41,11 +41,11 @@ The following properties are required to run any Gobblin job:
 * data.publisher.final.dir - The final directory where all the data will be published
 * state.store.dir - The directory where state-store files will be written  
 
-For more information on each property, check on the comprehensive list below.  
+For more information on each property, check out the comprehensive list below.  
 
-If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before they can be written out.  
+If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before it can be written out to the filesystem.  
 
-The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
+The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. Examples of Source classes are WikipediaSource and SimpleJsonSource, which can be found in the GitHub repository. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
 
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
@@ -298,6 +298,69 @@ If this parameter is not present, metrics will not be written to a file. If it i
 None
 ###### Required
 No
+#### rest.server.host
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### metrics.reporting.file.enabled
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### metrics.reporting.jmx.enabled
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### job.execinfo.server.enabled
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### job.history.store.enabled
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### job.history.store.url
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### job.history.store.jdbc.driver
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### job.history.store.user
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### job.history.store.password
+###### Description
+
+###### Default Value
+
+###### Required
+
 # Email Alert Properties <a name="Email-Alert-Properties"></a>
 #### email.alert.enabled 
 ###### Description
@@ -505,6 +568,13 @@ This limits the number of records read by Gobblin. In Gobblin's extractor the re
 Unbounded
 ###### Required
 No
+#### extract.full.run.time 
+###### Description
+
+###### Default Value
+
+###### Required
+
 ## QueryBasedExtractor Properties <a name="QueryBasedExtractor-Properties"></a>
 The following table lists the query based extractor configuration properties.
 #### source.querybased.watermark.type 
@@ -612,6 +682,34 @@ A boolean, if true then the QueryBasedExtractor will skip the source count calcu
 False 
 ###### Required
 No
+#### source.querybased.fetch.size
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### source.querybased.is.metadata.column.check.enabled
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### source.querybased.is.compression.enabled
+###### Description
+
+###### Default Value
+
+###### Required
+
+#### source.querybased.jdbc.resultset.fetch.size
+###### Description
+
+###### Default Value
+
+###### Required
+
 ### JdbcExtractor Properties <a name="JdbcExtractor-Properties"></a>
 The following table lists the jdbc based extractor configuration properties.
 #### source.conn.driver
