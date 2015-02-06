@@ -13,11 +13,14 @@ Configuration properties are key value pairs that are set in text file and they 
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
 
 # Table of Contents
-* [Required Properties](#Required-Properties)  
-* [Job Setup Properties](#Job-Setup-Properties)  
-  * [Common Job Setup Properties](#Common-Setup-Properties)  
+* [Required Properties](#Required-Properties)   
+* [Job Launcher Properties](#Job-Launcher-Properties)  
+  * [Common Job Scheduler Properties](#Common-Scheduler-Properties)  
   * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
   * [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
+  * [CliMRJobLauncher Properties](#CliMRJobLauncher-Properties)  
+  * [AzkabanJobLauncher Properties](#AzkabanJobLauncher-Properties)  
+* [Job Scheduler Properties](#Job-Scheduler-Properties)  
 * [Task Execution Properties](#Task-Execution-Properties)  
 * [State Store Properties](#State-Store-Properties)  
 * [Metrics Properties](#Metrics-Properties)  
@@ -68,10 +71,10 @@ Add links to WikipediaSource and SimpleJsonSource (just so that it's consistent 
 -->
 
 
-# Job Setup Properties <a name="Job-Setup-Properties"></a>
-Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
-## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
-These properties are common to both Local and MR mode.
+# Job Launcher Properties <a name="Job-Launcher-Properties"></a>
+Gobblin can run in both launched by either using a Job Scheduler or using the Command Line. For more information on launching Gobblin jobs, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+## Common Job Launcher Properties <a name="Common-Launcher-Properties"></a>
+These properties are common to both the Job Launcher and the Command Line.
 #### job.name 
 ###### Description
 The name of the job to run. This name must be unique within a single Gobblin instance.
@@ -109,7 +112,7 @@ True
 No
 #### job.runonce 
 ###### Description
-Whether the job will be only once, or multiple times. This is to when Gobblin is running in local mode.
+A boolean specifying whether the job will be only once, or multiple times. If set to true the job will only be run once even if a job.schedule is specified. If set to false and a job.schedule is specified then it will run according to the schedule. If set false and a job.schedule is not specified, it will run only once.
 ###### Default Value
 False 
 ###### Required
@@ -117,7 +120,7 @@ No
 
 <!---ziliu
 1. "multiple times" is how many times?
-2. What if this conflicts with job.schedule? e.g., job.runonce=false but job.schedule says it should run once.
+2. What if this conflicts with job.schedule? e.g., job.runonce=false but job.schedule says it should run once. [DONE]
 -->
 
 
@@ -160,14 +163,14 @@ None
 No
 #### mr.job.root.dir 
 ###### Description
-Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. 
+Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. This has to be a path on HDFS.
 ###### Default Value
 None
 ###### Required
 Yes
 
 <!---ziliu
-Is this dir local or HDFS?
+Is this dir local or HDFS? [DONE]
 -->
 
 
@@ -180,6 +183,9 @@ None
 No
 ## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
 Properties required by the LocalJobLauncher class.
+## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
+There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+# Job Scheduler Properties <a name="Job-Scheduler-Properties"></a>
 #### job.schedule 
 ###### Description
 Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
