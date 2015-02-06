@@ -31,6 +31,8 @@ Some of the classes relevant to this example include [WikipediaSource](https://g
 
 To run the job we need a configuration file for Gobblin (this example uses [gobblin-test.properties](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/conf/gobblin-test.properties)), as well as a configuration file for the job (this example uses [wikipedia.pull](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/resources/wikipedia.pull)). The Gobblin configuration file is passed as an argument to launch Gobblin. Job configuration files should be placed in the directory specified by `jobconf.dir` in the Gobblin configuration file. By default, Gobblin considers each .pull and .job file in this directory a job configuration file (this is customizable using `jobconf.extensions`), and will launch a job for each such file.
 
+A list of commonly used configuration properties can be found here: [Configuration Properties Glossary](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary).
+
 ## Steps
 
 * Create a folder to store the job configuration file. Put `wikipedia.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
@@ -99,6 +101,6 @@ Note that since this job configuration file we used ([wikipedia.pull](https://gi
 
 Besides the Wikipedia example, we have another example job [SimpleJson](https://github.com/linkedin/gobblin/tree/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/java/com/linkedin/uif/example/simplejson), which extracts records from JSON files and store them in Avro files.
 
-To create your own jobs, simply implement the relevant interfaces such as Source, Extractor, Converter, QualityChecker and DataWriter.
+To create your own jobs, simply implement the relevant interfaces such as Source, Extractor, Converter, QualityChecker and DataWriter. In the job configuration file, set properties such as `source.class` and `converter.class` to point to these classes.
 
 On a side note: while users are free to directly implement the Extractor interface (e.g., WikipediaExtractor), Gobblin also provides several extractor implementations based on commonly used protocols, e.g., RestApiExtractor, JdbcExtractor, SftpExtractor, etc. Users are encouraged to extend these classes to take advantage of existing implementations.
