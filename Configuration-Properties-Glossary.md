@@ -13,14 +13,16 @@ Configuration properties are key value pairs that are set in text file and they 
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
 
 # Table of Contents
-* [Required Properties](#Required-Properties)   
+* [Creating a Basic Properties File](#Creating-a-Basic-Properties-File)   
 * [Job Launcher Properties](#Job-Launcher-Properties)  
-  * [Common Job Scheduler Properties](#Common-Scheduler-Properties)  
-  * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
-  * [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
+  * [Common Job Launcher Properties](#Common-Launcher-Properties)  
+  * [SchedulerDaemon Properties](#SchedulerDaemon-Properties)  
   * [CliMRJobLauncher Properties](#CliMRJobLauncher-Properties)  
   * [AzkabanJobLauncher Properties](#AzkabanJobLauncher-Properties)  
-* [Job Scheduler Properties](#Job-Scheduler-Properties)  
+* [Job Type Properties](#Job-Type-Properties)  
+  * [Common Job Type Properties](#Common-Type-Properties)  
+  * [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
+  * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
 * [Task Execution Properties](#Task-Execution-Properties)  
 * [State Store Properties](#State-Store-Properties)  
 * [Metrics Properties](#Metrics-Properties)  
@@ -41,8 +43,8 @@ The first section of this document contains all the required properties needed t
 * [Data Publisher Properties](#Data-Publisher-Properties)  
 * [Generic Properties](#Generic-Properties)  
 
-# Required Properties <a name="Required-Properties"></a>
-The following properties are required to run any Gobblin job:
+# Creating a Basic Properties File <a name="Creating-a-Basic-Properties-File"></a>
+In order to create a basic configuration property there is a small set of required properties that need to be set. The following properties are required to run any Gobblin job:
 * job.name - Name of the job  
 * source.class - Fully qualified path to the Source class responsible for connecting to the data source  
 * writer.staging.dir - The directory each task will write staging data to  
