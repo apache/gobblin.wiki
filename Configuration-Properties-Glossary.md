@@ -3,7 +3,7 @@
 
 Configuration properties are set in files that end in ".job". Each .job file represents some unit of work that needs to be done in Gobblin. For example, there typically will be a separate .job file for each table that needs to be pulled from a database.  
   
-The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP Servers.
+The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
 
 # Table of Contents
 * [Required Properties](#Required-Properties)  
