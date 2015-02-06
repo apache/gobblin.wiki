@@ -2,6 +2,13 @@
 * Reviewer: Ziyang
 
 Configuration properties are set in text files that end in ".job" or ".pull". Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate job file for each table that needs to be pulled from a database.  
+
+<!---ziliu
+1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed.
+2. There are several Gobblin-specific terms, e.g., workunit, watermark, etc. Either explain them here, or give links to other pages that define them.
+3. Better to mention that the extensions of job configuration files ("job" or "pull") can be customized in the global configuration file.
+4. Add links to "sample config files to connect to MySQL databases and SFTP servers".
+-->
   
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
 
@@ -41,11 +48,26 @@ The following properties are required to run any Gobblin job:
 * data.publisher.final.dir - The final directory where all the data will be published
 * state.store.dir - The directory where state-store files will be written  
 
+<!---ziliu
+Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified?
+-->
+
+
 For more information on each property, check out the comprehensive list below.  
 
 If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before it can be written out to the filesystem.  
 
+<!---ziliu
+Since any data pulled must be converted to Avro records, why is converter.class not a required property?
+-->
+
+
 The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. Examples of Source classes are WikipediaSource and SimpleJsonSource, which can be found in the GitHub repository. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
+
+<!---ziliu
+Add links to WikipediaSource and SimpleJsonSource (just so that it's consistent with the style of the Getting Started page).
+-->
+
 
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
@@ -93,6 +115,13 @@ Whether the job will be only once, or multiple times. This is to when Gobblin is
 False 
 ###### Required
 No
+
+<!---ziliu
+1. "multiple times" is how many times?
+2. What if this conflicts with job.schedule? e.g., job.runonce=false but job.schedule says it should run once.
+-->
+
+
 #### job.disabled 
 ###### Description
 Whether the job is disabled or not. If set to true, then Gobblin will not run this job.
@@ -137,6 +166,12 @@ Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write interm
 None
 ###### Required
 Yes
+
+<!---ziliu
+Is this dir local or HDFS?
+-->
+
+
 #### mr.job.max.mappers 
 ###### Description
 Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limit is set then a map task for each workunit will be launched. If the value of this properties is less than the number of workunits created, then each map task will run multiple tasks.
@@ -556,7 +591,7 @@ None
 No
 #### extract.primary.key.fields 
 ###### Description
-List of columns those will be used as the primary key for the data.
+List of columns that will be used as the primary key for the data.
 ###### Default Value
 None
 ###### Required
