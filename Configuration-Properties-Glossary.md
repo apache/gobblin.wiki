@@ -32,7 +32,14 @@ The first section of this document contains all the required properties needed t
 * [Generic Properties](#Generic-Properties)  
 
 # Required Properties <a name="Required-Properties"></a>
-The required properties job.name, source.class, extract.table.type,  writer.staging.dir, staging.output.dir, ata.publisher.final.dir, jobconf.dir (unless running on Azkaban), and state.store.dir.  
+The following properties are required to run any Gobblin job:
+* job.name  
+* source.class  
+* extract.table.type  
+* writer.staging.dir  
+* writer.output.dir  
+* data.publisher.final.dir  
+* state.store.dir  
 # Job Setup Properties <a name="Job-Setup-Properties"></a>
 Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
 ## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
