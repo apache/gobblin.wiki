@@ -61,7 +61,7 @@ Property extract.table.type is not used in the Wikipedia example. Does it have d
 
 For more information on each property, check out the comprehensive list below.  
 
-If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the `writer.fs.uri` property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before it can be written out to the filesystem.  
+If only these properties are set, then by default, Gobblin will run in Local mode, as opposed to running on Hadoop M/R. This means Gobblin will write Avro data to the local filesystem. In order to write to HDFS, set the `writer.fs.uri` property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro before it can be written out to the filesystem.  
 
 <!---ziliu
 Since any data pulled must be converted to Avro records, why is converter.class not a required property? [Technically the data you pull could be Avro data, also you could do the conversion in the Extractor class itself, so converters are not strictly necessary, if converter.classes is not set then the job will still go through]
