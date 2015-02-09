@@ -72,9 +72,8 @@ The source.class property is one of the most important properties in Gobblin. It
 Add links to WikipediaSource and SimpleJsonSource (just so that it's consistent with the style of the Getting Started page). [Done]
 -->
 
-
 # Job Launcher Properties <a name="Job-Launcher-Properties"></a>
-Gobblin can run in both launched by either using a Job Scheduler or using the Command Line. For more information on launching Gobblin jobs, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+Gobblin jobs can be launched and scheduled in a variety of ways. They can be scheduled via a Quartz scheduler or through [Azkaban](https://github.com/azkaban/azkaban). Jobs can also be run without a scheduler via the Command Line. For more information on launching Gobblin jobs, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 ## Common Job Launcher Properties <a name="Common-Launcher-Properties"></a>
 These properties are common to both the Job Launcher and the Command Line.
 #### job.name 
@@ -133,6 +132,41 @@ Whether the job is disabled or not. If set to true, then Gobblin will not run th
 False
 ###### Required
 No
+## SchedulerDaemon Properties <a name="SchedulerDaemon-Properties"></a>
+This class is used to schedule Gobblin jobs on Quartz. For more information on how to set the configuration parameters for jobs launched through the SchedulerDaemon, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+#### job.schedule 
+###### Description
+Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
+###### Default Value
+None
+###### Required
+No
+#### jobconf.dir
+###### Description
+When running in local mode, Gobblin will check this directory for any configuration files. Each configuration file should correspond to a separate Gobblin job, and each one should in a suffix specified by the jobconf.extensions parameter.
+###### Default Value
+None
+###### Required
+No
+#### jobconf.extensions
+###### Description
+Comma-separated list of supported job configuration file extensions. When running in local mode, Gobblin will only pick up job files ending in these suffixes.
+###### Default Value
+pull,job
+###### Required
+No
+#### jobconf.monitor.interval
+###### Description
+Controls how often Gobblin checks the jobconf.dir for new configuration files, or for configuration file updates. The parameter is measured in milliseconds.
+###### Default Value
+300000
+###### Required
+No
+## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
+There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+# Job Type Properties <a name="Job-Type-Properties"></a>
+## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
+Properties required by the LocalJobLauncher class.
 ## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
 Properties required by the MRJobLauncher class.
 #### framework.jars 
@@ -181,39 +215,6 @@ Is this dir local or HDFS? [DONE]
 Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limit is set then a map task for each workunit will be launched. If the value of this properties is less than the number of workunits created, then each map task will run multiple tasks.
 ###### Default Value
 None
-###### Required
-No
-## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
-Properties required by the LocalJobLauncher class.
-## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
-There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
-# Job Scheduler Properties <a name="Job-Scheduler-Properties"></a>
-#### job.schedule 
-###### Description
-Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
-###### Default Value
-None
-###### Required
-No
-#### jobconf.dir
-###### Description
-When running in local mode, Gobblin will check this directory for any configuration files. Each configuration file should correspond to a separate Gobblin job, and each one should in a suffix specified by the jobconf.extensions parameter.
-###### Default Value
-None
-###### Required
-No
-#### jobconf.extensions
-###### Description
-Comma-separated list of supported job configuration file extensions. When running in local mode, Gobblin will only pick up job files ending in these suffixes.
-###### Default Value
-pull,job
-###### Required
-No
-#### jobconf.monitor.interval
-###### Description
-Controls how often Gobblin checks the jobconf.dir for new configuration files, or for configuration file updates. The parameter is measured in milliseconds.
-###### Default Value
-300000
 ###### Required
 No
 # Retry Properties <a name="Retry-Properties"></a>
