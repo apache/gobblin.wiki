@@ -174,8 +174,7 @@ LOCAL
 ###### Required
 No
 ## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
-Properties required by the LocalJobLauncher class.
-## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
+There are no configuration parameters specific to LocalJobLauncher. The LocalJobLauncher will launch a Hadoop job on a single machine. If launcher.type is set to LOCAL then this class will be used to launch the job.
 Properties required by the MRJobLauncher class.
 #### framework.jars 
 ###### Description
