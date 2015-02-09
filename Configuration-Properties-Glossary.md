@@ -1,16 +1,18 @@
 * Author: Sahil
 * Reviewer: Ziyang
 
-Configuration properties are key, value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in ".pull" or ".job" are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
+Configuration properties are key, value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in `.pull` or `.job` are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
 
 <!---ziliu
-1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed. [I agree, I need to talk to Yinan about how global configs are set, I think it's different for each launch type - e.g. mr mode, stand alone mode, cli mode)
+1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed. [Done - explained in each JobLauncher type since the properties file specified in a different way depending on how you launch the job.]
 2. There are several Gobblin-specific terms, e.g., workunit, watermark, etc. Either explain them here, or give links to other pages that define them.
 3. Better to mention that the extensions of job configuration files ("job" or "pull") can be customized in the global configuration file. [DONE]
 4. Add links to "sample config files to connect to MySQL databases and SFTP servers". [they don't exist in the GitHub repo yet, but when they do I will add the links]
 -->
   
-The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.
+The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.  
+
+Gobblin also allows you to specify a global .properties file that applies list common properties that are shared across all jobs. The [Job Launcher Properties](#Job-Launcher-Properties) section has more information on how to specify global properties.  
 
 # Table of Contents
 * [Creating a Basic Properties File](#Creating-a-Basic-Properties-File)   
@@ -163,9 +165,9 @@ Controls how often Gobblin checks the jobconf.dir for new configuration files, o
 ###### Required
 No
 ## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
-There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. Common properties are set using the `--sysconfig` option when launching jobs via the command line. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.  
 ## AzkabanJobLauncher Properties <a name="AzkabanJobLauncher-Properties"></a>
-There are no configuration parameters specific to AzkabanJobLauncher. This class is used to schedule Gobblin jobs on Azkaban. For more information on how to set the configuration parameters for jobs scheduled through the Azkaban, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+There are no configuration parameters specific to AzkabanJobLauncher. This class is used to schedule Gobblin jobs on Azkaban. Common properties can be set through Azkaban by creating a `.properties` file, check out the [Azkaban Documentation](http://azkaban.github.io/) for more information. For more information on how to set the configuration parameters for jobs scheduled through the Azkaban, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 # Job Type Properties <a name="Job-Type-Properties"></a>
 ## Common Job Type Properties <a name="Common-Job-Type-Properties"></a>
 #### launcher.type 
