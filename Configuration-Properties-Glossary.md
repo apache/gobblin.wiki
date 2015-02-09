@@ -1,7 +1,7 @@
 * Author: Sahil
 * Reviewer: Ziyang
 
-Configuration properties are key value pairs that are set in text file and they control what data Gobblin pulls and what data it writes out. Each text file ends in some user-specified suffix (by default text files ending in ".pull" or ".job" are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate job file for each table that needs to be pulled from a database.  
+Configuration properties are key, value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in ".pull" or ".job" are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
 
 <!---ziliu
 1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed. [I agree, I need to talk to Yinan about how global configs are set, I think it's different for each launch type - e.g. mr mode, stand alone mode, cli mode)
@@ -53,7 +53,7 @@ In order to create a basic configuration property there is a small set of requir
 * state.store.dir - The directory where state-store files will be written  
 
 <!---ziliu
-Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified? [your right, it is actually set internally in the constructor for Extract()]
+Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified? [your right, it is actually set internally in the constructor for Extract(), i removed it from the list of required properties]
 -->
 
 
