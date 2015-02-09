@@ -164,6 +164,8 @@ Controls how often Gobblin checks the jobconf.dir for new configuration files, o
 No
 ## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
 There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+## AzkabanJobLauncher Properties <a name="AzkabanJobLauncher-Properties"></a>
+There are no configuration parameters specific to AzkabanJobLauncher. This class is used to schedule Gobblin jobs on Azkaban. For more information on how to set the configuration parameters for jobs scheduled through the Azkaban, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 # Job Type Properties <a name="Job-Type-Properties"></a>
 ## Common Job Type Properties <a name="Common-Job-Type-Properties"></a>
 #### launcher.type 
