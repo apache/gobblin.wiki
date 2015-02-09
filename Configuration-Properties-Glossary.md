@@ -12,7 +12,7 @@ Configuration properties are key, value pairs that are set in text files. They i
   
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.  
 
-Gobblin also allows you to specify a global .properties file that applies list common properties that are shared across all jobs. The [Job Launcher Properties](#Job-Launcher-Properties) section has more information on how to specify global properties.  
+Gobblin also allows you to specify a global configuration file that contains common properties that are shared across all jobs. The [Job Launcher Properties](#Job-Launcher-Properties) section has more information on how to specify a global properties file.  
 
 # Table of Contents
 * [Creating a Basic Properties File](#Creating-a-Basic-Properties-File)   
@@ -47,12 +47,12 @@ Gobblin also allows you to specify a global .properties file that applies list c
 
 # Creating a Basic Properties File <a name="Creating-a-Basic-Properties-File"></a>
 In order to create a basic configuration property there is a small set of required properties that need to be set. The following properties are required to run any Gobblin job:
-* job.name - Name of the job  
-* source.class - Fully qualified path to the Source class responsible for connecting to the data source  
-* writer.staging.dir - The directory each task will write staging data to  
-* writer.output.dir - The directory each task will commit data to  
-* data.publisher.final.dir - The final directory where all the data will be published
-* state.store.dir - The directory where state-store files will be written  
+* `job.name` - Name of the job  
+* `source.class` - Fully qualified path to the Source class responsible for connecting to the data source  
+* `writer.staging.dir` - The directory each task will write staging data to  
+* `writer.output.dir` - The directory each task will commit data to  
+* `data.publisher.final.dir` - The final directory where all the data will be published
+* `state.store.dir` - The directory where state-store files will be written  
 
 <!---ziliu
 Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified? [your right, it is actually set internally in the constructor for Extract(), i removed it from the list of required properties]
@@ -61,7 +61,7 @@ Property extract.table.type is not used in the Wikipedia example. Does it have d
 
 For more information on each property, check out the comprehensive list below.  
 
-If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the writer.fs.uri property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before it can be written out to the filesystem.  
+If only these properties are set, then by default, Gobblin will write data in Avro format to the local filesystem. In order to write to HDFS, set the `writer.fs.uri` property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro records before it can be written out to the filesystem.  
 
 <!---ziliu
 Since any data pulled must be converted to Avro records, why is converter.class not a required property? [Technically the data you pull could be Avro data, also you could do the conversion in the Extractor class itself, so converters are not strictly necessary, if converter.classes is not set then the job will still go through]
@@ -135,7 +135,7 @@ False
 ###### Required
 No
 ## SchedulerDaemon Properties <a name="SchedulerDaemon-Properties"></a>
-This class is used to schedule Gobblin jobs on Quartz. For more information on how to set the configuration parameters for jobs launched through the SchedulerDaemon, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+This class is used to schedule Gobblin jobs on Quartz. The job can be launched via the command line, and takes in the location of a global configuration file as a parameter. This configuration file should have the property `jobconf.dir` in order to specify the location of all the `.job` or `.pull` files. For more information on how to set the configuration parameters for jobs launched through the SchedulerDaemon, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 #### job.schedule 
 ###### Description
 Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
