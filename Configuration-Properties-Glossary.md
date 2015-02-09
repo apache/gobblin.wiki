@@ -165,6 +165,14 @@ No
 ## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
 There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 # Job Type Properties <a name="Job-Type-Properties"></a>
+## Common Job Type Properties <a name="Common-Job-Type-Properties"></a>
+#### launcher.type 
+###### Description
+Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
+###### Default Value
+LOCAL 
+###### Required
+No
 ## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
 Properties required by the LocalJobLauncher class.
 ## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
@@ -252,14 +260,6 @@ No
 Maximum number of failures before an alert email is triggered.
 ###### Default Value
 1 
-# Scheduler Properties <a name="Scheduler-Properties"></a>
-#### launcher.type 
-###### Description
-Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
-###### Default Value
-LOCAL 
-###### Required
-No
 # Task Execution Properties <a name="Task-Execution-Properties"></a>
 These properties control how tasks get executed for a job. Gobblin uses thread pools in order to executes the tasks for a specific job. In local mode there is a single thread pool per job that executes all the tasks for a job. In MR mode there is a thread pool for each map task (or container), and all Gobblin tasks assigned to that mapper are executed in that thread pool.
 #### taskexecutor.threadpool.size 
