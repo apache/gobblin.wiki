@@ -95,12 +95,12 @@ A mapper in a Gobblin MapReduce job follows the step below to run tasks assigned
 Hadoop MapReduce Deployment
 --------------------
 Gobblin out-of-the-box supports running individual Gobblin jobs on Hadoop MapReduce, using the script `bin/gobblin-mapreduce.sh`. It is assumed that you already have Hadoop (both MapReduce and HDFS) setup and running somewhere. Before launching any Gobblin jobs on Hadoop MapReduce, check the Gobblin system configuration file located at `conf/gobblin-mapreduce.properties` for property `fs.uri`, which defines the file system URI used. The default value is `file:///`, which points to the local file system. Change it to the right value depending on your Hadoop/HDFS setup. For example, if you have HDFS setup somwhere on port 9000, then set the property as follows:
-
+<!--stakiar how about running through azkaban? Is there any support for scheduling hadoop jobs to run using the JobScheduler? -->
 ```
 fs.uri=hdfs://<namenode host name>:9000/
 ```
 
-All job data and persisted job/task states will be written to the specified file system. Before launching any jobs, make sure the environment variable `HADOOP_BIN_DIR` is set to point to the `bin` directory under the Hadoop installation directory, and the environment variable `GOBBLIN_WORK_DIR` is set to point to the working directory of Gobblin. Note that the Gobblin working directory will be created on the file system specified above. To launch a Gobblin job on Hadoop MapReduce, run the following command. The logs are located under the `gobblind-dist/logs` directory.
+All job data and persisted job/task states will be written to the specified file system. Before launching any jobs, make sure the environment variable `HADOOP_BIN_DIR` is set to point to the `bin` directory under the Hadoop installation directory, and the environment variable `GOBBLIN_WORK_DIR` is set to point to the working directory of Gobblin. Note that the Gobblin working directory will be created on the file system specified above. To launch a Gobblin job on Hadoop MapReduce, run the following command. The logs are located under the `gobblin-dist/logs` directory.
 
 ```
 bin/gobblin-mapreduce.sh <job tracker URL> <file system URL> <job configuration file>
