@@ -1,7 +1,7 @@
 * Author: Yinan
 * Reviewer: Sahil
 
-One important feature of Gobblin is it can be deployed and run in different settings on different platforms. Currently Gobblin supports the standalone mode and Hadoop MapReduce mode. This page summarizes the different deployment modes of Gobblin. It is also helpful to understand the architecture of Gobblin in a specific deployment mode, so this page also describes the architecture of each deployment mode. 
+One important feature of Gobblin is it can be deployed and run in different settings on different platforms. Currently Gobblin supports the standalone mode and Hadoop MapReduce mode. This page summarizes the different deployment modes of Gobblin. It is also helpful to understand the architecture of Gobblin in a specific deployment mode, so this page also describes the architecture of each deployment mode. <!---stakiar can you add a brief description of standalone vs. Hadoop in this section so the reader know up front one runs on a single machine, and the other runs on Hadoop -->
 
 Standalone Architecture
 --------------------
@@ -10,6 +10,8 @@ The following diagram illustrates the Gobblin standalone architecture. In the st
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Single-Node.png alt="Gobblin Image" width="700"></p>
 
 In the standalone deployment, the `JobScheduler` runs as a daemon process that schedules and runs jobs using the so-called `LocalJobLauncher`s. Each `LocalJobLauncher` starts and manages a few components for executing tasks of a Gobblin job. Specifically, a `TaskExecutor` is responsible for executing tasks in a thread pool, whose size is configurable on a per-job basis. A `LocalTaskStateTracker` is responsible for keep tracking of the state of running tasks, and particularly updating the task metrics. The `LocalJobLauncher` follows the steps below to launch and run a Gobblin job:    
+
+<!---stakiar should mention that the jobScheduler daemon looks at a series of configuration files, and starts a new LocalJobLauncher for each job file. Also, isn't it technically possible to use the JobLauncher to run Hadoop Jobs, or is it tied to running LocalJobs? -->
 
 1. Starting the `TaskExecutor` and `LocalTaskStateTracker`.
 2. Creating an instance of the `Source` class specified in the job configuration and getting the list of `WorkUnit`s to do.
@@ -20,9 +22,9 @@ In the standalone deployment, the `JobScheduler` runs as a daemon process that s
 Standalone Deployment
 --------------------
 Before Gobblin can be deployed, it needs to be built and packaged. Refer to the [Getting Started Guide](https://github.com/linkedin/gobblin/wiki/Getting%20Started) on how to build Gobblin. 
-
+<!--stakiar should we mention that the JobScheduler uses Quartz, and explain how to set a schedule for each .job file?-->
 In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files. 
-
+<!--stakiar can you explain the difference between system properties and .job file properties, what needs to go where, I noticed that some properties must go in the .properties file otherwise the job will fail, but this is only for the JobLaucnher and not the AzkabanJobLauncher-->
 Gobblin needs a working directory at runtime, which is defined using an environment variable `GOBBLIN_WORK_DIR`. Once started, Gobblin will create some subdirectories under the root working directory, as follows: 
 ```
 GOBBLIN_WORK_DIR\
@@ -33,16 +35,17 @@ GOBBLIN_WORK_DIR\
     metrics\      # Metrics store (in the form of metric log files), one subdirectory per job.
 ```
 
-Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set.  Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`.
+Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set.  Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. <!--stakiar Can you re-list the required env variables that need to be set before running this script, basically list out all the dependencies again, that way it is clear to the user what they need to do to run this script -->
+<!--stakiar -->
 
 To start the Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh start
 ```
-After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. Gobblin uses[SLF4J](http://www.slf4j.org/) and the [slf4j-log4j12](http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12) binding for logging. The [log4j](http://logging.apache.org/log4j/1.2/) configuration can be found at `gobblin-dist/conf/log4j-standalone.xml`.
+After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. Gobblin uses [SLF4J](http://www.slf4j.org/) and the [slf4j-log4j12](http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12) binding for logging. The [log4j](http://logging.apache.org/log4j/1.2/) configuration can be found at `gobblin-dist/conf/log4j-standalone.xml`.
 
 By default, the Gobblin standalone daemon uses the following JVM settings. Change the settings if necessary for your deployment.
-
+<!--stakiar where do I change these settings -->
 ```
 -Xmx2g -Xms1g
 -XX:+UseConcMarkSweepGC -XX:+UseParNewGC
@@ -56,7 +59,7 @@ To restart the Gobblin standalone daemon, run the following command:
 bin/gobblin-standalone.sh restart
 ```
 
-To stop the running Gobblin standalone darmon, run the following command:
+To stop the running Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh stop
 ```
