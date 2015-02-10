@@ -33,7 +33,7 @@ A list of commonly used configuration properties can be found here: [Configurati
 * Create a folder to store the job configuration file. Put `wikipedia.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
 
 * Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORK_DIR` to point to that folder.  
-
+<!---stakiar can we list all the folders under gobblin-dist and explain what each folder means -->
 * Unpack Gobblin distribution:
 ```
 tar -zxvf gobblin-dist.tar.gz
