@@ -7,6 +7,7 @@
   * [Configuration Glossary](Configuration Properties Glossary)
   * [Monitoring](Monitoring)
   * [Troubleshooting (Q&A)](Troubleshooting)
+  * [FAQs] (FAQs)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
