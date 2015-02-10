@@ -1,1 +1,2 @@
-FAQ Page
+### When running on Hadoop, each map quickly reaches 100% completion, but then stalls for a long time. Why does this happen?
+Gobblin currently uses Hadoop map tasks as a container for running Gobblin tasks. Each map task runs 1 or more Gobblin workunits, and the progress of each workunit is not hooked into the progress of each map task. Even though the Hadoop job reports 100% completion, Gobblin is still doing work. See the [Gobblin Deployment](Gobblin Deployment) for more information.
