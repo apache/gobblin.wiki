@@ -723,32 +723,32 @@ False
 No
 #### source.querybased.fetch.size
 ###### Description
-
+This parameter is currently only used in JDBCExtractor. The JDBCExtractor will process this many number of records from the JDBC ResultSet at a time. It will then take these records and return them to the rest of the Gobblin flow so that they can get processed by the rest of the Gobblin components. 
 ###### Default Value
-
+1000
 ###### Required
-
+No
 #### source.querybased.is.metadata.column.check.enabled
 ###### Description
-
+When a query is specified in the configuration file, it is possible a user accidentally adds in a column name that does not exist on the source side. By default, this parameter is set to false, which means that if a column is specified in the query and it does not exist in the source data set, Gobblin will just skip over that column. If it is set to true, Gobblin will actually take the config specified column and check to see if it exists in the source data set. If it doesn't exist then the job will fail.
 ###### Default Value
-
+False
 ###### Required
-
+No
 #### source.querybased.is.compression.enabled
 ###### Description
-
+A boolean specifying whether or not compression should be enabled when pulling data from the source. This parameter is only used for MySQL sources. If set to true, the MySQL will send compressed data back to the source.
 ###### Default Value
-
+False
 ###### Required
-
+No
 #### source.querybased.jdbc.resultset.fetch.size
 ###### Description
-
+The number of rows to pull through JDBC at a time. This is useful when the JDBC ResultSet is too big to fit into memory, so only "x" number of records will be fetched at a time.
 ###### Default Value
-
+1000
 ###### Required
-
+No
 ### JdbcExtractor Properties <a name="JdbcExtractor-Properties"></a>
 The following table lists the jdbc based extractor configuration properties.
 #### source.conn.driver
