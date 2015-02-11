@@ -1,9 +1,9 @@
-**hcai: Is that possible to generate a table of contents for all the topics?**
+*hcai: Is that possible to generate a table of contents for all the topics?*
 ##### What is Gobblin?
 Gobblin is a universal ingestion framework. It's goal is to pull data from any source into an arbitrary data store. One major use case for Gobblin is pulling data into Hadoop. Gobblin can pull data from file systems, SQL stores, and data that is exposed by a REST API. See the Gobblin [Home](https://github.com/linkedin/gobblin/wiki) page for more information.
 ##### What programming languages does Gobblin support?
 Gobblin currently only supports Java.
-** hcai: and version of java.  Also the version of hadoop. **
+*hcai: and version of java.  Also the version of hadoop.*
 ##### How do I run and schedule a Gobblin job?
 Check out the [Deployment](Gobblin Deployment) page for information on how to run and schedule Gobblin jobs. Check out the [Configuration](Configuration Properties Glossary) page for information on how to set proper configuration properties for a job.
 ##### When running on Hadoop, each map task quickly reaches 100% completion, but then stalls for a long time. Why does this happen?
