@@ -2,13 +2,6 @@
 * Reviewer: Ziyang
 
 Configuration properties are key, value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in `.pull` or `.job` are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
-
-<!---ziliu
-1. There is a global configuration file for Gobblin, and a job configuration file for each job. It is better to separate global properties and job properties. Currently they seem to be mixed. [Done - explained in each JobLauncher type since the properties file specified in a different way depending on how you launch the job.]
-2. There are several Gobblin-specific terms, e.g., workunit, watermark, etc. Either explain them here, or give links to other pages that define them.
-3. Better to mention that the extensions of job configuration files ("job" or "pull") can be customized in the global configuration file. [DONE]
-4. Add links to "sample config files to connect to MySQL databases and SFTP servers". [they don't exist in the GitHub repo yet, but when they do I will add the links]
--->
   
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The description of each configuration parameter will often refer to core Gobblin concepts and terms. If any of these terms are confusing, check out the [Gobblin Archiecture](https://github.com/linkedin/gobblin/wiki/Gobblin-Architecture) page for a more detailed explanation of how Gobblin works. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and SFTP servers.  
 
@@ -54,19 +47,9 @@ In order to create a basic configuration property there is a small set of requir
 * `data.publisher.final.dir` - The final directory where all the data will be published
 * `state.store.dir` - The directory where state-store files will be written  
 
-<!---ziliu
-Property extract.table.type is not used in the Wikipedia example. Does it have default values if not specified? [your right, it is actually set internally in the constructor for Extract(), i removed it from the list of required properties]
--->
-
-
 For more information on each property, check out the comprehensive list below.  
 
 If only these properties are set, then by default, Gobblin will run in Local mode, as opposed to running on Hadoop M/R. This means Gobblin will write Avro data to the local filesystem. In order to write to HDFS, set the `writer.fs.uri` property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro before it can be written out to the filesystem.  
-
-<!---ziliu
-Since any data pulled must be converted to Avro records, why is converter.class not a required property? [Technically the data you pull could be Avro data, also you could do the conversion in the Extractor class itself, so converters are not strictly necessary, if converter.classes is not set then the job will still go through]
--->
-
 
 The source.class property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. Examples of Source classes are [WikipediaSource](https://github.com/linkedin/gobblin/blob/master/example/src/main/java/com/linkedin/uif/example/wikipedia/WikipediaSource.java) and [SimpleJsonSource](https://github.com/linkedin/gobblin/blob/master/example/src/main/java/com/linkedin/uif/example/simplejson/SimpleJsonSource.java), which can be found in the GitHub repository. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
 
@@ -118,13 +101,6 @@ A boolean specifying whether the job will be only once, or multiple times. If se
 False 
 ###### Required
 No
-
-<!---ziliu
-1. "multiple times" is how many times?
-2. What if this conflicts with job.schedule? e.g., job.runonce=false but job.schedule says it should run once. [DONE]
--->
-
-
 #### job.disabled 
 ###### Description
 Whether the job is disabled or not. If set to true, then Gobblin will not run this job.
@@ -219,12 +195,6 @@ Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write interm
 None
 ###### Required
 Yes
-
-<!---ziliu
-Is this dir local or HDFS? [DONE]
--->
-
-
 #### mr.job.max.mappers 
 ###### Description
 Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limit is set then a map task for each workunit will be launched. If the value of this properties is less than the number of workunits created, then each map task will run multiple tasks.
