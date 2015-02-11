@@ -1,5 +1,6 @@
-* [General Questions](General Questions)
-* [Technical Questions](Technical Questions)
+* [General Questions](General Questions)  
+* [Technical Questions](Technical Questions)  
+
 #### General Questions
 ##### What is Gobblin?
 Gobblin is a universal ingestion framework. It's goal is to pull data from any source into an arbitrary data store. One major use case for Gobblin is pulling data into Hadoop. Gobblin can pull data from file systems, SQL stores, and data that is exposed by a REST API. See the Gobblin [Home](https://github.com/linkedin/gobblin/wiki) page for more information.
