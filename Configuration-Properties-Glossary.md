@@ -113,7 +113,7 @@ This class is used to schedule Gobblin jobs on Quartz. The job can be launched v
 * `writer.staging.dir`
 * `writer.output.dir`
 * `data.publisher.final.dir`
-* `state.store.dir`
+* `state.store.dir`  
 They should not be set in individual job files, as they are system-level parameters.
 For more information on how to set the configuration parameters for jobs launched through the SchedulerDaemon, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 #### job.schedule 
