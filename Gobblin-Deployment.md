@@ -22,9 +22,13 @@ Each `LocalJobLauncher` starts and manages a few components for executing tasks 
 Standalone Deployment
 --------------------
 Before Gobblin can be deployed, it needs to be built and packaged. Refer to the [Getting Started Guide](https://github.com/linkedin/gobblin/wiki/Getting%20Started) on how to build Gobblin. 
-<!--stakiar should we mention that the JobScheduler uses Quartz, and explain how to set a schedule for each .job file?-->
-In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files. 
+
+In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files.
+
+The `JobScheduler` is backed by a [Quartz](http://quartz-scheduler.org/) scheduler and it supports cron-based triggers using the configuration property `job.schedule` for defining the cron schedule. Please refer to this [tutorial](http://quartz-scheduler.org/documentation/quartz-2.2.x/tutorials/tutorial-lesson-06) for more information on how to use and configure a cron-based trigger.  
+ 
 <!--stakiar can you explain the difference between system properties and .job file properties, what needs to go where, I noticed that some properties must go in the .properties file otherwise the job will fail, but this is only for the JobLaucnher and not the AzkabanJobLauncher-->
+
 Gobblin needs a working directory at runtime, which is defined using an environment variable `GOBBLIN_WORK_DIR`. Once started, Gobblin will create some subdirectories under the root working directory, as follows: 
 ```
 GOBBLIN_WORK_DIR\
@@ -36,7 +40,6 @@ GOBBLIN_WORK_DIR\
 ```
 
 Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set.  Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. <!--stakiar Can you re-list the required env variables that need to be set before running this script, basically list out all the dependencies again, that way it is clear to the user what they need to do to run this script -->
-<!--stakiar -->
 
 To start the Gobblin standalone daemon, run the following command:
 ```
