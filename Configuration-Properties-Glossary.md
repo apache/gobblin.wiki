@@ -315,74 +315,25 @@ Metrics reporting interval in milliseconds.
 No
 #### metrics.log.dir
 ###### Description
-If this parameter is not present, metrics will not be written to a file. If it is present then metrics will be written to the folder specified by this key.
+The directory where metric files will be written to.
 ###### Default Value
 None
 ###### Required
 No
-#### rest.server.host
-###### Description
-
-###### Default Value
-
-###### Required
-
 #### metrics.reporting.file.enabled
 ###### Description
-
+A boolean indicating whether or not metrics should be reported to a file.
 ###### Default Value
-
+True
 ###### Required
-
+No
 #### metrics.reporting.jmx.enabled
 ###### Description
-
+A boolean indicating whether or not metrics should be exposed via JMX.
 ###### Default Value
-
+False
 ###### Required
-
-#### job.execinfo.server.enabled
-###### Description
-
-###### Default Value
-
-###### Required
-
-#### job.history.store.enabled
-###### Description
-
-###### Default Value
-
-###### Required
-
-#### job.history.store.url
-###### Description
-
-###### Default Value
-
-###### Required
-
-#### job.history.store.jdbc.driver
-###### Description
-
-###### Default Value
-
-###### Required
-
-#### job.history.store.user
-###### Description
-
-###### Default Value
-
-###### Required
-
-#### job.history.store.password
-###### Description
-
-###### Default Value
-
-###### Required
-
+No
 # Email Alert Properties <a name="Email-Alert-Properties"></a>
 #### email.alert.enabled 
 ###### Description
