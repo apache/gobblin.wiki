@@ -110,10 +110,12 @@ False
 No
 ## SchedulerDaemon Properties <a name="SchedulerDaemon-Properties"></a>
 This class is used to schedule Gobblin jobs on Quartz. The job can be launched via the command line, and takes in the location of a global configuration file as a parameter. This configuration file should have the property `jobconf.dir` in order to specify the location of all the `.job` or `.pull` files. Another core difference, is that the global configuration file for the SchedulerDaemon must specify the following properties:
-* `writer.staging.dir`
-* `writer.output.dir`
-* `data.publisher.final.dir`
+
+* `writer.staging.dir`  
+* `writer.output.dir`  
+* `data.publisher.final.dir`  
 * `state.store.dir`  
+
 They should not be set in individual job files, as they are system-level parameters.
 For more information on how to set the configuration parameters for jobs launched through the SchedulerDaemon, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
 #### job.schedule 
