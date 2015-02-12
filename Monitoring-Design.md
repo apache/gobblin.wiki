@@ -1,4 +1,4 @@
-# Metric collection
+# Metrics Collection Basics
 
 Gobblin relies heavily on metrics to monitor the status of the system and job executions. The [Metrics](https://dropwizard.github.io/metrics/) library is used internally. 
 
@@ -20,6 +20,6 @@ sourceConnectionCounter.inc();
 ```
 For more details on how to define and use custom metrics, please refer to the Developer Guide. 
 
-# Custom metric collection
+# Custom Metrics Collection
 
-WIP
+Comming soon ...
