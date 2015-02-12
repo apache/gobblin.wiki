@@ -6,7 +6,7 @@
   * [Compaction](Compaction)
   * [Configuration Glossary](Configuration Properties Glossary)
   * [Monitoring](Monitoring)
-  * [Troubleshooting (Q&A)](Troubleshooting)
+  * [Troubleshooting](Troubleshooting)
   * [FAQs] (FAQs)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
