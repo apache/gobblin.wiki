@@ -3,7 +3,6 @@
 
 _Current team members:_
 * [Chavdar Botev](www.linkedin.com/in/chavdarbotev/en)
-* [Chavdar Botev](www.linkedin.com/in/chavdarbotev/en)
 * [Henry Cai](www.linkedin.com/pub/henry-haiying-cai/0/246/792/en)
 * [Kapil Surlaker](www.linkedin.com/in/kapilsurlaker/en)
 * [Lin Qiao](www.linkedin.com/pub/lin-qiao/4/48b/222/en)
