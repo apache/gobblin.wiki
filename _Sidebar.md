@@ -14,7 +14,7 @@
   * [Code Style Guide](CodingStyle)
   * [Monitoring Design](Monitoring-Design)
 * Project
-  * [Feature List](ProjectFeatureList)
+  * [Feature List](Feature List)
   * [Contributors/Team](Team)
   * [Talks/Tech Blogs](Talks)
   * [News/Roadmap](News)
