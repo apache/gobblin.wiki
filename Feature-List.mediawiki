@@ -3,7 +3,7 @@
 
 Currently, Gobblin supports the following feature list:
 
-<BR>
+
 * Different Data Sources
 {|
 !Source Type 
