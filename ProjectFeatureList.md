@@ -1,8 +1,5 @@
 * Author: Ying
-* Reviewer: Lin
-
-Support Matrix
---------------
+* Reviewer: Lin, Henry
 
 Gobblin supports the following combination of data sources and protocols:
 * The types of data sources: RDBMS(JDBC), files(HDFS/SFTP/LocalFS), REST(Salesforce), etc.;
