@@ -20,7 +20,6 @@ Currently, Gobblin supports the following feature list:
 |Salesforce
 |REST
 |Salesforce
-|-
 |}
 <BR>
 * Different Pulling Types
