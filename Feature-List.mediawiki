@@ -9,11 +9,11 @@ Currently, Gobblin supports the following feature list:
 !Source Type 
 !Protocol API
 !Vendors
-|- style="vertical-align:middle;"
+|- valign="middle"
 |RDBMS
 |JDBC
 |MySQL/SQLServer
-|- style="vertical-align:middle;"
+|-valign="middle"
 |Files
 |HDFS/SFTP/LocalFS
 |N/A
