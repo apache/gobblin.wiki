@@ -16,5 +16,5 @@
 * Project
   * [Feature List](Feature List)
   * [Contributors/Team](Team)
-  * [Talks/Tech Blogs](Talks)
+  * [Talks/Tech Blogs](Talks and Tech Blogs)
   * [News/Roadmap](News)
