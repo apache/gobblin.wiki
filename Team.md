@@ -11,3 +11,5 @@ _Current team members:_
 * Yinan Li
 * Ying Dai
 * Ziyang Liu
+
+**hcai: Lin, do we need to add more people?**
