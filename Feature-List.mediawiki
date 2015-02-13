@@ -12,7 +12,7 @@ Currently, Gobblin supports the following feature list:
 |-
 |RDBMS
 |JDBC
-|MySQL, SQLServer
+|MySQL/SQLServer
 |-
 |Files
 |HDFS/SFTP/LocalFS
