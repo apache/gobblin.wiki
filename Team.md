@@ -1,7 +1,7 @@
 * Author: Ying
 * Reviewer: Lin, Henry
 
-_Current Team members:_
+_Current team members:_
 * Lin Qiao (Manager)
 * Chavdar Botev (Tech Lead)
 * Henry Cai
