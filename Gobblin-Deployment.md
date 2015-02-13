@@ -2,12 +2,12 @@ One important feature of Gobblin is that it can be run on different platforms. C
 
 Table of Contents
 --------------------
-[Standalone Architecture] (Standalone Architecture)
-[Standalone Deployment] (Standalone Deployment)
-[Hadoop MapReduce Architecture] (Hadoop MapReduce Architecture)
-[Hadoop MapReduce Deployment] (Hadoop MapReduce Deployment)
+* [Standalone Architecture] (#Standalone-Architecture)
+* [Standalone Deployment] (#Standalone-Deployment)
+* [Hadoop MapReduce Architecture] (#Hadoop-MapReduce-Architecture)
+* [Hadoop MapReduce Deployment] (#Hadoop-MapReduce-Deployment)
 
-Standalone Architecture
+Standalone Architecture <a name="Standalone-Architecture"></a>
 --------------------
 The following diagram illustrates the Gobblin standalone architecture. In the standalone mode, a Gobblin instance runs in a single JVM and tasks run in a thread pool, the size of which is configurable. The standalone mode is good for light-weight data sources such as small databases. The standalone mode is also the default mode for trying and testing Gobblin. 
 
@@ -23,7 +23,7 @@ Each `LocalJobLauncher` starts and manages a few components for executing tasks 
 4. Waiting for all the submitted tasks to finish.
 5. Upon completion of all the submitted tasks, collecting tasks states and persisting them to the state store, and publishing the extracted data.  
 
-Standalone Deployment
+Standalone Deployment <a name="Standalone-Deployment"></a>
 --------------------
 Before Gobblin can be deployed, it needs to be built and packaged. Refer to the [Getting Started Guide](https://github.com/linkedin/gobblin/wiki/Getting%20Started) on how to build Gobblin. 
 
@@ -77,7 +77,7 @@ bin/gobblin-standalone.sh stop
 
 The script also supports checking the status of the running daemon process using the `bin/gobblin-standalone.sh status` command.
 
-Hadoop MapReduce Architecture
+Hadoop MapReduce Architecture <a name="Hadoop-MapReduce-Architecture"></a>
 --------------------
 The digram below shows the architecture of Gobblin on Hadoop MapReduce. As the diagram shows, a Gobblin job runs as a mapper-only MapReduce job that runs tasks of the Gobblin job in the mappers. The basic idea here is to use the mappers purely as _containers_ to run Gobblin tasks. This design also makes it easier to integrate with Yarn. Unlike in the standalone mode, task retries are not handled by Gobblin itself in the Hadoop MapReduce mode. Instead, Gobblin relies on the task retry mechanism of Hadoop MapReduce.  
 
@@ -103,7 +103,7 @@ A mapper in a Gobblin MapReduce job follows the step below to run tasks assigned
 5. Upon completion of all the submitted tasks, writing out the state of each task into a file that will be read by the `MRJobLauncher` when collecting task states.
 6. Going back to step 2 and reading the next input record if available.
 
-Hadoop MapReduce Deployment
+Hadoop MapReduce Deployment <a name="Hadoop-MapReduce-Deployment"></a>
 --------------------
 Gobblin out-of-the-box supports running individual Gobblin jobs on Hadoop MapReduce, using the script `bin/gobblin-mapreduce.sh`. It is assumed that you already have Hadoop (both MapReduce and HDFS) setup and running somewhere. Before launching any Gobblin jobs on Hadoop MapReduce, check the Gobblin system configuration file located at `conf/gobblin-mapreduce.properties` for property `fs.uri`, which defines the file system URI used. The default value is `file:///`, which points to the local file system. Change it to the right value depending on your Hadoop/HDFS setup. For example, if you have HDFS setup somwhere on port 9000, then set the property as follows:
 
