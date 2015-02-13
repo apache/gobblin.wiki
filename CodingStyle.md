@@ -12,6 +12,10 @@ Callout
 The coding style is consistent with most of the open source projects with the following callout:
 
 1. Naming Conventions
+    * Class and instance variables begin with an underscore ("_"), e.g. _fooBar
+    * Local variables are camel case beginning with a lowercase letter, e.g. fooBar
+    * Constant variables are declared as static final and should be all uppercase ASCII letters delimited by underscore ("_"), e.g. FOO_BAR
+
 1. Import statement
     Do not use 'star' imports
 1. Indentation
