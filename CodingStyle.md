@@ -22,4 +22,9 @@ The coding style is consistent with most of the open source projects with the fo
 Code Style Template File
 -------------------------
 * Eclipse
+    * Download the codetyle-eclipse.xml, Import the file through Preferences > Java > Code Style > Formatter
+    * Download the prefs-eclipse.epf, Import the file File > Import > General > Preferences
 * IntelliJ
+    * Download the codestyle-intellij.xml, Copy the file to ~/.IntelliJIdeal3/config/codestyles on Linux (or $HOME/Library/Preferences/IntelliJIdeal3/codestyles on Mac)
+    * Restart the IDE
+    * Go to File > Settings > Code Style > General > Scheme to select the new style 
