@@ -2,6 +2,7 @@
 * Reviewer: Lin, Henry
 
 Currently, Gobblin supports the following feature list:
+<BR>
 * Different Data Sources
 {|
 !Source Type 
@@ -20,13 +21,12 @@ Currently, Gobblin supports the following feature list:
 |REST
 |Salesforce
 |}
-
+<BR>
 * Different Pulling Types
-  1. SNAPSHOT-ONLY: Pull the snapshot of one dataset.
-  2. SNAPSHOT-APPEND: Pull delta changes since last run, optionally merge delta changes into snapshot.
-  3. APPEND-ONLY: Pull delta changes since last run, and append to dataset.
-
-
+** SNAPSHOT-ONLY: Pull the snapshot of one dataset.
+** SNAPSHOT-APPEND: Pull delta changes since last run, optionally merge delta changes into snapshot.
+** APPEND-ONLY: Pull delta changes since last run, and append to dataset.
+<BR>
 * Different Deployment Types
-  1. standalone deploy on a single machine
-  2. cluster deploy on hadoop 1.2.1+, hadoop 2.3.0+
+** standalone deploy on a single machine
+** cluster deploy on hadoop 1.2.1+, hadoop 2.3.0+
