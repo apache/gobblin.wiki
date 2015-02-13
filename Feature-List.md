@@ -1,7 +1,7 @@
 * Author: Ying
 * Reviewer: Lin, Henry
 
-Gobblin supports the following feature list:
+Currently, Gobblin supports the following feature list:
 * Types of data sources
   1. RDBMS(JDBC)
   2. files(HDFS/SFTP/LocalFS) 
