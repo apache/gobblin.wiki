@@ -6,6 +6,7 @@ _Current Team members:_
 * Chavdar Botev (Tech Lead)
 * Henry Cai
 * Min Tu
+* Narasimha Reddy
 * Sahil Takiar
 * Yinan Li
 * Ying Dai
