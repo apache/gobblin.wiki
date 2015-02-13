@@ -1,7 +1,7 @@
 * Author: Ying
 * Reviewer: Lin, Henry
 
-_Current team members:_ (linkedin profile links)
+_Current team members:_
 * [Chavdar Botev](www.linkedin.com/in/chavdarbotev/en)
 * [Henry Cai](www.linkedin.com/pub/henry-haiying-cai/0/246/792/en)
 * [Kapil Surlaker](www.linkedin.com/in/kapilsurlaker/en)
