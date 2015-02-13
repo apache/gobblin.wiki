@@ -1,15 +1,15 @@
 * Author: Ying
 * Reviewer: Lin, Henry
 
-_Current team members:_
-* Lin Qiao (Manager)
-* Chavdar Botev (Tech Lead)
+_Current team members:_ (linkedin profile links)
+* Chavdar Botev
 * Henry Cai
+* Kapil Surlaker
+* Lin Qiao
 * Min Tu
 * Narasimha Reddy
 * Sahil Takiar
+* Shirshankar Das
 * Yinan Li
 * Ying Dai
 * Ziyang Liu
-
-**hcai: Lin, do we need to add more people?**
