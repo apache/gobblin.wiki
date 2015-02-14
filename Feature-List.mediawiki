@@ -25,7 +25,7 @@ Currently, Gobblin supports the following feature list:
 <BR>
 * Different Pulling Types
 ** SNAPSHOT-ONLY: Pull the snapshot of one dataset.
-** SNAPSHOT-APPEND: Pull delta changes since last run, optionally merge delta changes into snapshot.
+** SNAPSHOT-APPEND: Pull delta changes since last run, optionally merge delta changes into snapshot. __(Delta changes include updates to the dataset since last run)__
 ** APPEND-ONLY: Pull delta changes since last run, and append to dataset.
 <BR>
 * Different Deployment Types
