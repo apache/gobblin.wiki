@@ -1,6 +1,3 @@
-* Author: Ying
-* Reviewer: Lin, Henry
-
 _Current team members:_
 * [Chavdar Botev](https://www.linkedin.com/in/chavdarbotev/en)
 * [Henry Cai](https://www.linkedin.com/pub/henry-haiying-cai/0/246/792/en)
