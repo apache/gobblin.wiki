@@ -5,7 +5,12 @@ Gobblin Architecture Overview
 --------------------
 Gobblin is built around the idea of extensibility, i.e., it should be easy for users to add new adapters or extend existing adapters to work with new sources and start extracting data from the new sources in any deployment settings. The architecture of Gobblin reflects this idea, as shown in the diagram below:
  
-<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Architecture-Overview.png alt="Gobblin Image" width="600"></p> 
+<p align="center">
+  <figure>    
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Architecture-Overview.png alt="Gobblin Image" width="600">
+    <figcaption><br>Fig. 1: Gobblin architecture overview.<br></figcaption>
+  </figure>
+</p> 
 
 A Gobblin job is built on a set of constructs (illustrated by the light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All those constructs are pluggable through the job configuration and extensible by adding new or extending existing implementations. 
 
@@ -21,7 +26,12 @@ Gobblin Job Flow
 ----------------
 A Gobblin job is responsible for extracting data in a defined scope/range from a data source and writing data to a sink such as HDFS. It manages the entire lifecycle of data ingestion in a certain flow as illustrated by the diagram below.
 
-<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Job-Flow.png alt="Gobblin Image" width="500"></p>
+<p align="center">
+  <figure>
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Job-Flow.png alt="Gobblin Image" width="500">
+    <figcaption><br>Fig. 2: Gobblin job flow.<br></figcaption>
+  </figure>
+</p>
 
 1. A Gobblin job starts with an optional phase of acquiring a job lock. The purpose of doing this is to prevent the next scheduled run of the same job from starting until the current run finishes. This phase is optional because some job schedulers such as [Azkaban](http://azkaban.github.io/) is already doing this. 
 
@@ -48,13 +58,23 @@ Gobblin Constructs and Task Flow
 --------------------------------
 As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
   
-<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="800"></p>
+<p align="center">
+  <figure>
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Constructs.png alt="Gobblin Image" width="800">
+    <figcaption><br>Fig. 3: Gobblin constructs.<br></figcaption>
+  </figure>
+</p>
 
 A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for work partitioning and creating the list of `WorkUnit`s, based on which tasks are created and executed. It is also responsible for creating an `Extractor` for each given `WorkUnit`. An `Extractor`, as the name suggests, is responsible for actually extracting schema and data records from the data source. Each Gobblin task uses its own `Extractor` instance to extract the portion of data it is assigned. An `Extractor` reads one data record at a time, although internally it may choose to pull and cache a batch of data records. Gobblin out-of-the-box provides some built-in `Source` and `Extractor` implementations that work with various types of of data sources, e.g., web services offering some Rest APIs, databases supporting JDBC, FTP/SFTP servers, etc.  
 
 A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building arbitrarily complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema, but may convert an input data record to zero, one, or many output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the output converted schema of itself, except for the first one that takes in the original input schema. The following diagram explains how a chain of `Converter`s work.
 
-<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Converters-Explained.png alt="Gobblin Image" width="400"></p>
+<p align="center">
+  <figure>
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Converters-Explained.png alt="Gobblin Image" width="400">
+    <figcaption><br>Fig. 4: How converter chaining works.<br></figcaption>
+  </figure>
+</p>
 
 A `QualityChecker`, as the name suggests, is responsible for data quality checking. There are two types of `QualityChecker`s: one that checks individual data records and decides if each record should proceed to the next phase in the task flow and the other one that checks the whole task output and decides if data can be committed. We call the two types row-level `QualityChecker`s and task-level `QualityChecker`s, respectively. A `QualityChecker` can be configured to be `MANDATORY` or `OPTIONAL` and will participate in the decision on if quality checking passes if and only if it is `MANDATORY`. Similarly to `Converter`s, more than one `QualityChecker` can be specified to do quality checking from different perspectives. If multiple `QualityChecker`s are specified, quality checking is considered passed if and only if all `MANDATORY` `QualityChecker`s are passed.     
 
@@ -64,7 +84,12 @@ A `DataWriter` is responsible for writing data records to the sink it is associa
 
 The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
-<p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Task-Flow.png alt="Gobblin Image" width="600"></p>
+<p align="center">
+  <figure>
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-Task-Flow.png alt="Gobblin Image" width="600">
+    <figcaption><br>Fig. 5: Gobblin task flow.<br></figcaption>
+  </figure>
+</p>
 
 A Gobblin task flow consists of a main branch and a number of forked branches coming out of a `ForkOperator`. It is optional to specify a `ForkOperator` in the job configuration, However, internally a Gobblin task flow uses a `IdentityForkOperator` that simply connects the master branch and the single forked branch when no `ForkOperator` is specified in the job configuration. The reason behind this is it avoids special logic from being introduced into the task flow when a `ForkOperator` is specified in the job configuration.
      
