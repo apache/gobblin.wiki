@@ -1,14 +1,20 @@
-* Author: Yinan
-* Reviewer: Sahil
-
 Overview
 --------------------
 As a framework for ingesting potentially huge volume of data from many different sources, it's critical to monitor the health and status of the system and job executions. Gobblin employs a variety of approaches introduced below for this purpose. All the approaches are optional and can be configured to be turned on and off in different combinations through the framework and job configurations. 
 
 Metrics Collecting and Reporting
 --------------------
-Gobblin relies heavily on metrics to monitor the status of the system and job executions. The [Metrics](https://dropwizard.github.io/metrics/) library is used internally. 
 
+## Metrics Reporting
+
+Out-of-the-box, Gobblin reports metrics though:
+
+* _JMX_ : used in the standalone deployment. Metrics reported to JMX can be checked using using tools such as [VisualVM](http://visualvm.java.net/) or JConsole. 
+* _Metric log files_: Files are stored in a root directory defined by the property `metrics.log.dir`. Each Gobblin job has its own subdirectory under the root directory and each run of the job has its own metric log file named after the job ID as `${job_id}.metrics.log`.
+* _Hadoop counters_ : used for M/R deployments. Gobblin-specific metrics are reported in the "JOB" or "TASK" groups for job- and task- level metrics.
+
+
+## Metrics collection
 ### JVM Metrics
 The standalone deployment of Gobblin runs in a single JVM so it's important to monitor the health of the JVM, through a set of pre-defined JVM metrics in the following four categories. 
 
@@ -28,28 +34,6 @@ Internally, Gobblin pre-defines a minimum set of metrics listed below in two met
 * `${metric_group}.${id}.bytesPerSecond`: this metric keeps track of the rate of data extraction as bytes extracted per second by the job or task depending on the `${metric_group}`.
 
 The above metrics are also reported as Hadoop MapReduce counters for Gobblin jobs running on Hadoop.
-
-### User-defined Metrics
-Gobblin also allows users to define custom metrics in the custom `Source`, `Extractor`, `Converter`, `QualityChecker`, `ForkOperator`, `DataWriter`, and `DataPublisher` classes. using the `JobMetrics` class. For example, let's say a user wants to keep track of the total number of connection attempts made to the data source by a job. This can be done using a `Counter`, say, named `sourceConnections`. The following code snapshot shows how the user gets and uses the `Counter`.
- 
-```
-import com.codahale.metrics.Counter;
-import com.linkedin.gobblin.metrics.JobMetrics;
-
-// Get the JobMetrics object associated with the job
-JobMetrics jobMetrics = JobMetrics.get(jobName, jobId);
-// Get a new Counter with the given name in the form of JOB.${jobId}.sourceConnections 
-Counter sourceConnectionCounter = jobMetrics.getCounter(JobMetrics.name(JobMetrics.MetricGroup.JOB, jobId, "sourceConnections"));
-// Code to establish a connection to the data source
-// Increment the counter by one for the connection attempt made above 
-sourceConnectionCounter.inc();
-```
-For more details on how to define and use custom metrics, please refer to the Developer Guide. 
-
-### Metric Reporting
-Out-of-the-box, Gobblin supports reporting collected metrics to JMX in the standalone deployment as well as to metric log files stored in a root directory defined by the property `metrics.log.dir`. Each Gobblin job has its own subdirectory under the root directory and each run of the job has its own metric log file named after the job ID as `${job_id}.metrics.log`.
-
-Metrics reported to JMX can be checked using using tools such as [VisualVM](http://visualvm.java.net/) or JConsole. 
 
 Job Execution History Store
 --------------------

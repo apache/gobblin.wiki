@@ -1,6 +1,3 @@
-* Author: Ziyang
-* Reviewer: Lin
-
 This page will guide you to set up Gobblin, and run a quick and simple first job.
 
 # Download and Build
@@ -15,15 +12,13 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 
 Gobblin provides a Gradle wrapper, which means you do not need to install Gradle before building Gobblin.
 
-*&lt;lqiao&gt; It seems running gradlew will automatically install gradle. So gradle installation is not a prerequisite &lt;/lqiao&gt;*
-
 # Run Your First Job
 
 Here we illustrate how to run a simple job. This job will pull the five latest revisions of each of the four Wikipedia pages: NASA, Linkedin, Parris_Cues and Barbara_Corcoran. A total of 20 records, each corresponding to one revision, should be pulled if the job is successfully run. The records will be stored as Avro files.
 
 Gobblin can run either in standalone mode or on MapReduce. In this example we will run Gobblin in standalone mode.
 
-## Preliminary  *&lt;lqiao&gt; Introduction? &lt;/lqiao&gt;*
+## Preliminary 
 
 Each Gobblin job minimally involves three interfaces: [Source](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/common-api/src/main/java/com/linkedin/uif/source/Source.java), [Extractor](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/common-api/src/main/java/com/linkedin/uif/source/extractor/Extractor.java) and [DataWriter](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/common-api/src/main/java/com/linkedin/uif/writer/DataWriter.java). As the names suggest, Source defines the source to pull data from, Extractor implements the logic to extract data records, and DataWriter defines the way the extracted records are output. A job may optionally have one or more Converters, which transform the extracted records (i.e., T in ETL), as well as one or more PolicyCheckers that check the quality of the extracted records and determine whether they conform to certain policies.
 
@@ -37,16 +32,13 @@ A list of commonly used configuration properties can be found here: [Configurati
 
 * Create a folder to store the job configuration file. Put `wikipedia.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
 
-* Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORK_DIR` to point to that folder.  *&lt;lqiao&gt; should be GOBBLIN_WORK_DIR&lt;/lqiao&gt;*
-
+* Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORK_DIR` to point to that folder.  
+<!---stakiar can we list all the folders under gobblin-dist and explain what each folder means -->
 * Unpack Gobblin distribution:
 ```
 tar -zxvf gobblin-dist.tar.gz
 cd gobblin-dist
 ```
-
-*&lt;lqiao&gt; unpack gobblin distribution: tar -xzvf gobblin-dist.tar.gz; cd gobblin-dist &lt;/lqiao&gt;*
-
 * Launch Gobblin:
 
 `bin/gobblin-test.sh start`
@@ -85,8 +77,6 @@ INFO  AbstractJobLauncher - Persisting job/task states of job job_PullFromWikipe
 `bin/gobblin-test.sh stop`
 
 The job output is written in `GOBBLIN_WORK_DIR/job-output` folder as an Avro file.
-
-*&lt;lqiao&gt; should be GOBBLIN_WORK_DIR&lt;/lqiao&gt;*
 
 To see the content of the job output, use the Avro tools to convert Avro to JSON. Download the latest version of Avro tools (e.g. avro-tools-1.7.7.jar) from the [Avro download page](http://avro.apache.org/releases.html), and run
 

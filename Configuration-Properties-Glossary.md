@@ -1,16 +1,20 @@
-* Author: Sahil
-* Reviewer: Ziyang
-
-Configuration properties are set in files that end in ".job". Each .job file represents some unit of work that needs to be done in Gobblin. For example, there typically will be a separate .job file for each table that needs to be pulled from a database.  
+Configuration properties are key, value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in `.pull` or `.job` are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
   
-The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The git repo also contains sample config files for specific sources. For example, there are sample config files to connecting to MySQL datbases and SFTP Servers.
+The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The description of each configuration parameter will often refer to core Gobblin concepts and terms. If any of these terms are confusing, check out the [Gobblin Archiecture](https://github.com/linkedin/gobblin/wiki/Gobblin-Architecture) page for a more detailed explanation of how Gobblin works. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and [SFTP servers](https://github.com/linkedin/gobblin/tree/master/source/src/main/resources).  
+
+Gobblin also allows you to specify a global configuration file that contains common properties that are shared across all jobs. The [Job Launcher Properties](#Job-Launcher-Properties) section has more information on how to specify a global properties file.  
 
 # Table of Contents
-* [Required Properties](#Required-Properties)  
-* [Job Setup Properties](#Job-Setup-Properties)  
-  * [Common Job Setup Properties](#Common-Setup-Properties)  
-  * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
+* [Creating a Basic Properties File](#Creating-a-Basic-Properties-File)   
+* [Job Launcher Properties](#Job-Launcher-Properties)  
+  * [Common Job Launcher Properties](#Common-Launcher-Properties)  
+  * [SchedulerDaemon Properties](#SchedulerDaemon-Properties)  
+  * [CliMRJobLauncher Properties](#CliMRJobLauncher-Properties)  
+  * [AzkabanJobLauncher Properties](#AzkabanJobLauncher-Properties)  
+* [Job Type Properties](#Job-Type-Properties)  
+  * [Common Job Type Properties](#Common-Type-Properties)  
   * [LocalJobLauncher Properties](#LocalJobLauncher-Properties)  
+  * [MRJobLauncher Properties](#MRJobLauncher-Properties)  
 * [Task Execution Properties](#Task-Execution-Properties)  
 * [State Store Properties](#State-Store-Properties)  
 * [Metrics Properties](#Metrics-Properties)  
@@ -31,11 +35,27 @@ The first section of this document contains all the required properties needed t
 * [Data Publisher Properties](#Data-Publisher-Properties)  
 * [Generic Properties](#Generic-Properties)  
 
-# Required Properties <a name="Required-Properties"></a>
-# Job Setup Properties <a name="Job-Setup-Properties"></a>
-Gobblin can run in both Local (LocalJobLauncher) and MR mode (MRJobLauncher). Each mode has it's own set of setup properties, along with some common job setup properties.
-## Common Job Setup Properties <a name="Common-Setup-Properties"></a>
-These properties are common to both Local and MR mode.
+# Creating a Basic Properties File <a name="Creating-a-Basic-Properties-File"></a>
+In order to create a basic configuration property there is a small set of required properties that need to be set. The following properties are required to run any Gobblin job:
+* `job.name` - Name of the job  
+* `source.class` - Fully qualified path to the Source class responsible for connecting to the data source  
+* `writer.staging.dir` - The directory each task will write staging data to  
+* `writer.output.dir` - The directory each task will commit data to  
+* `data.publisher.final.dir` - The final directory where all the data will be published
+* `state.store.dir` - The directory where state-store files will be written  
+
+For more information on each property, check out the comprehensive list below.  
+
+If only these properties are set, then by default, Gobblin will run in Local mode, as opposed to running on Hadoop M/R. This means Gobblin will write Avro data to the local filesystem. In order to write to HDFS, set the `writer.fs.uri` property to the URI of the HDFS NameNode that data should be written to. Since the default version of Gobblin writes data in Avro format, the writer expects Avro records to be passed to it. Thus, any data pulled from an external source must be converted to Avro before it can be written out to the filesystem.  
+
+The `source.class` property is one of the most important properties in Gobblin. It specifies what Source class to use. The Source class is responsible for determining what work needs to be done during each run of the job, and specifies what Extractor to use in order to read over each sub-unit of data. Examples of Source classes are [WikipediaSource](https://github.com/linkedin/gobblin/blob/master/example/src/main/java/com/linkedin/uif/example/wikipedia/WikipediaSource.java) and [SimpleJsonSource](https://github.com/linkedin/gobblin/blob/master/example/src/main/java/com/linkedin/uif/example/simplejson/SimpleJsonSource.java), which can be found in the GitHub repository. For more information on Sources and Extractors, check out the [Architecture](Gobblin-Architecture) page.  
+
+Typically, Gobblin jobs will be launched using the launch scripts in the `bin` folder. These scripts allow jobs to be launched on the local machine (e.g. SchedulerDaemon) or on Hadoop (e.g. CliMRJobLauncher). Check out the Job Launcher section below, to see the configuration difference between each launch mode. The [Deployment](Gobblin Deployment) page also has more information on the different ways a job can be launched.  
+
+# Job Launcher Properties <a name="Job-Launcher-Properties"></a>
+Gobblin jobs can be launched and scheduled in a variety of ways. They can be scheduled via a Quartz scheduler or through [Azkaban](https://github.com/azkaban/azkaban). Jobs can also be run without a scheduler via the Command Line. For more information on launching Gobblin jobs, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+## Common Job Launcher Properties <a name="Common-Launcher-Properties"></a>
+These properties are common to both the Job Launcher and the Command Line.
 #### job.name 
 ###### Description
 The name of the job to run. This name must be unique within a single Gobblin instance.
@@ -73,7 +93,7 @@ True
 No
 #### job.runonce 
 ###### Description
-Whether the job will be only once, or multiple times. This is to when Gobblin is running in local mode.
+A boolean specifying whether the job will be only once, or multiple times. If set to true the job will only be run once even if a job.schedule is specified. If set to false and a job.schedule is specified then it will run according to the schedule. If set false and a job.schedule is not specified, it will run only once.
 ###### Default Value
 False 
 ###### Required
@@ -85,7 +105,59 @@ Whether the job is disabled or not. If set to true, then Gobblin will not run th
 False
 ###### Required
 No
-## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
+## SchedulerDaemon Properties <a name="SchedulerDaemon-Properties"></a>
+This class is used to schedule Gobblin jobs on Quartz. The job can be launched via the command line, and takes in the location of a global configuration file as a parameter. This configuration file should have the property `jobconf.dir` in order to specify the location of all the `.job` or `.pull` files. Another core difference, is that the global configuration file for the SchedulerDaemon must specify the following properties:
+
+* `writer.staging.dir`  
+* `writer.output.dir`  
+* `data.publisher.final.dir`  
+* `state.store.dir`  
+
+They should not be set in individual job files, as they are system-level parameters.
+For more information on how to set the configuration parameters for jobs launched through the SchedulerDaemon, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+#### job.schedule 
+###### Description
+Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
+###### Default Value
+None
+###### Required
+No
+#### jobconf.dir
+###### Description
+When running in local mode, Gobblin will check this directory for any configuration files. Each configuration file should correspond to a separate Gobblin job, and each one should in a suffix specified by the jobconf.extensions parameter.
+###### Default Value
+None
+###### Required
+No
+#### jobconf.extensions
+###### Description
+Comma-separated list of supported job configuration file extensions. When running in local mode, Gobblin will only pick up job files ending in these suffixes.
+###### Default Value
+pull,job
+###### Required
+No
+#### jobconf.monitor.interval
+###### Description
+Controls how often Gobblin checks the jobconf.dir for new configuration files, or for configuration file updates. The parameter is measured in milliseconds.
+###### Default Value
+300000
+###### Required
+No
+## CliMRJobLauncher Properties <a name="CliMRJobLauncher-Properties"></a>
+There are no configuration parameters specific to CliMRJobLauncher. This class is used to launch Gobblin jobs on Hadoop from the command line, the jobs are not scheduled. Common properties are set using the `--sysconfig` option when launching jobs via the command line. For more information on how to set the configuration parameters for jobs launched through the command line, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.  
+## AzkabanJobLauncher Properties <a name="AzkabanJobLauncher-Properties"></a>
+There are no configuration parameters specific to AzkabanJobLauncher. This class is used to schedule Gobblin jobs on Azkaban. Common properties can be set through Azkaban by creating a `.properties` file, check out the [Azkaban Documentation](http://azkaban.github.io/) for more information. For more information on how to set the configuration parameters for jobs scheduled through the Azkaban, check out the [Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) page.
+# Job Type Properties <a name="Job-Type-Properties"></a>
+## Common Job Type Properties <a name="Common-Job-Type-Properties"></a>
+#### launcher.type 
+###### Description
+Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
+###### Default Value
+LOCAL 
+###### Required
+No
+## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
+There are no configuration parameters specific to LocalJobLauncher. The LocalJobLauncher will launch a Hadoop job on a single machine. If launcher.type is set to LOCAL then this class will be used to launch the job.
 Properties required by the MRJobLauncher class.
 #### framework.jars 
 ###### Description
@@ -117,7 +189,7 @@ None
 No
 #### mr.job.root.dir 
 ###### Description
-Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. 
+Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. This has to be a path on HDFS.
 ###### Default Value
 None
 ###### Required
@@ -127,36 +199,6 @@ Yes
 Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limit is set then a map task for each workunit will be launched. If the value of this properties is less than the number of workunits created, then each map task will run multiple tasks.
 ###### Default Value
 None
-###### Required
-No
-## LocalJobLauncher Properties <a name="LocalJobLauncher-Properties"></a>
-Properties required by the LocalJobLauncher class.
-#### job.schedule 
-###### Description
-Cron-Based job schedule. This schedule only applies to jobs that run using Quartz.
-###### Default Value
-None
-###### Required
-No
-#### jobconf.dir
-###### Description
-When running in local mode, Gobblin will check this directory for any configuration files. Each configuration file should correspond to a separate Gobblin job, and each one should in a suffix specified by the jobconf.extensions parameter.
-###### Default Value
-None
-###### Required
-No
-#### jobconf.extensions
-###### Description
-Comma-separated list of supported job configuration file extensions. When running in local mode, Gobblin will only pick up job files ending in these suffixes.
-###### Default Value
-pull,job
-###### Required
-No
-#### jobconf.monitor.interval
-###### Description
-Controls how often Gobblin checks the jobconf.dir for new configuration files, or for configuration file updates. The parameter is measured in milliseconds.
-###### Default Value
-300000
 ###### Required
 No
 # Retry Properties <a name="Retry-Properties"></a>
@@ -194,14 +236,6 @@ No
 Maximum number of failures before an alert email is triggered.
 ###### Default Value
 1 
-# Scheduler Properties <a name="Scheduler-Properties"></a>
-#### launcher.type 
-###### Description
-Job launcher type; one of LOCAL, MAPREDUCE, YARN. LOCAL mode runs on a single machine (LocalJobLauncher), MAPREDUCE runs on a Hadoop cluster (MRJobLauncher), and YARN runs on a YARN cluster (not implemented yet).
-###### Default Value
-LOCAL 
-###### Required
-No
 # Task Execution Properties <a name="Task-Execution-Properties"></a>
 These properties control how tasks get executed for a job. Gobblin uses thread pools in order to executes the tasks for a specific job. In local mode there is a single thread pool per job that executes all the tasks for a job. In MR mode there is a thread pool for each map task (or container), and all Gobblin tasks assigned to that mapper are executed in that thread pool.
 #### taskexecutor.threadpool.size 
@@ -278,9 +312,23 @@ Metrics reporting interval in milliseconds.
 No
 #### metrics.log.dir
 ###### Description
-If this parameter is not present, metrics will not be written to a file. If it is present then metrics will be written to the folder specified by this key.
+The directory where metric files will be written to.
 ###### Default Value
 None
+###### Required
+No
+#### metrics.reporting.file.enabled
+###### Description
+A boolean indicating whether or not metrics should be reported to a file.
+###### Default Value
+True
+###### Required
+No
+#### metrics.reporting.jmx.enabled
+###### Description
+A boolean indicating whether or not metrics should be exposed via JMX.
+###### Default Value
+False
 ###### Required
 No
 # Email Alert Properties <a name="Email-Alert-Properties"></a>
@@ -384,7 +432,7 @@ Namespace for the extract data. The namespace will be included in the default fi
 ###### Default Value
 None
 ###### Required
-Yes
+No
 #### source.conn.use.proxy.url 
 ###### Description
 The URL of the proxy to connect to when connecting to the source. This parameter is only used for SFTP and REST sources.
@@ -455,13 +503,6 @@ Table name in Hadoop which is different table name in source.
 Source table name 
 ###### Required
 No
-#### extract.table.type 
-###### Description
-snapshot_only - implies the data is being extracted as a full dump, append_only - implies the data is being extracted as append data (e.g. fact tables), snapshot_append - implies you apply append only data to a full dump (e.g. dimension tables)
-###### Default Value
-None
-###### Required
-Yes
 #### extract.is.full 
 ###### Description
 True if this pull should treat the data as a full dump of table from the source, false otherwise
@@ -475,10 +516,10 @@ List of columns that will be used as the delta field for the data.
 ###### Default Value
 None
 ###### Required
-Yes
+No
 #### extract.primary.key.fields 
 ###### Description
-List of columns those will be used as the primary key for the data.
+List of columns that will be used as the primary key for the data.
 ###### Default Value
 None
 ###### Required
@@ -490,6 +531,13 @@ This limits the number of records read by Gobblin. In Gobblin's extractor the re
 Unbounded
 ###### Required
 No
+#### extract.full.run.time 
+###### Description
+
+###### Default Value
+
+###### Required
+
 ## QueryBasedExtractor Properties <a name="QueryBasedExtractor-Properties"></a>
 The following table lists the query based extractor configuration properties.
 #### source.querybased.watermark.type 
@@ -597,6 +645,34 @@ A boolean, if true then the QueryBasedExtractor will skip the source count calcu
 False 
 ###### Required
 No
+#### source.querybased.fetch.size
+###### Description
+This parameter is currently only used in JDBCExtractor. The JDBCExtractor will process this many number of records from the JDBC ResultSet at a time. It will then take these records and return them to the rest of the Gobblin flow so that they can get processed by the rest of the Gobblin components. 
+###### Default Value
+1000
+###### Required
+No
+#### source.querybased.is.metadata.column.check.enabled
+###### Description
+When a query is specified in the configuration file, it is possible a user accidentally adds in a column name that does not exist on the source side. By default, this parameter is set to false, which means that if a column is specified in the query and it does not exist in the source data set, Gobblin will just skip over that column. If it is set to true, Gobblin will actually take the config specified column and check to see if it exists in the source data set. If it doesn't exist then the job will fail.
+###### Default Value
+False
+###### Required
+No
+#### source.querybased.is.compression.enabled
+###### Description
+A boolean specifying whether or not compression should be enabled when pulling data from the source. This parameter is only used for MySQL sources. If set to true, the MySQL will send compressed data back to the source.
+###### Default Value
+False
+###### Required
+No
+#### source.querybased.jdbc.resultset.fetch.size
+###### Description
+The number of rows to pull through JDBC at a time. This is useful when the JDBC ResultSet is too big to fit into memory, so only "x" number of records will be fetched at a time.
+###### Default Value
+1000
+###### Required
+No
 ### JdbcExtractor Properties <a name="JdbcExtractor-Properties"></a>
 The following table lists the jdbc based extractor configuration properties.
 #### source.conn.driver
@@ -650,6 +726,13 @@ A boolean, if true then the original file names will be preserved when they are 
 False
 ###### Required
 No
+#### source.schema
+###### Description
+The schema of the data that will be pulled by the source.
+###### Default Value
+None
+###### Required
+Yes
 ### SftpExtractor Properties <a name="SftpExtractor-Properties"></a>
 #### source.conn.private.key 
 ###### Description

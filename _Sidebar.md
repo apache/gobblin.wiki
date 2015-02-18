@@ -6,13 +6,15 @@
   * [Compaction](Compaction)
   * [Configuration Glossary](Configuration Properties Glossary)
   * [Monitoring](Monitoring)
-  * [Troubleshooting (Q&A)](Troubleshooting)
+  * [Troubleshooting](Troubleshooting)
+  * [FAQs] (FAQs)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
   * [Code Style Guide](CodingStyle)
+  * [Monitoring Design](Monitoring-Design)
 * Project
-  * [Feature List](ProjectFeatureList)
+  * [Feature List](Feature List)
   * [Contributors/Team](Team)
-  * [Talks/Tech Blogs](Talks)
+  * [Talks/Tech Blogs](Talks and Tech Blogs)
   * [News/Roadmap](News)
