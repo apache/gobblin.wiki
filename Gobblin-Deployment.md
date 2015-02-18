@@ -46,11 +46,14 @@ GOBBLIN_WORK_DIR\
     metrics\      # Metrics store (in the form of metric log files), one subdirectory per job.
 ```
 
-Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set. Below is a summary of the environment variables that need to be set for standalone deployment.
+Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set to point to the home directory of the Java Runtime Environment (JRE) of choice. When starting the JVM process of the Gobblin standalone daemon, a default set of jars will be included on the `classpath`. Additional jars needed by your Gobblin jobs can be specified as a column-separated list using the environment variable `GOBBLIN_JOB_JARS`.
+
+Below is a summary of the environment variables that need to be set for standalone deployment.
 
 * `GOBBLIN_JOB_CONFIG_DIR`: this variable defines the directory where job configuration files are stored. 
 * `GOBBLIN_WORK_DIR`: this variable defines the working directory for Gobblin to operate.
 * `JAVA_HOME`: this variable defines the path to the home directory of the Java Runtime Environment (JRE) used to run the daemon process.
+* `GOBBLIN_JOB_JARS`: this variable defines a column-separated list of additional jars needed by the Gobblin jobs scheduled and run by the standalone deployment. 
 
 Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. 
 
