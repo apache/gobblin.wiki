@@ -10,7 +10,7 @@ Gobblin also allows users to define custom metrics in the custom `Source`, `Extr
  
 ```
 import com.codahale.metrics.Counter;
-import com.linkedin.gobblin.metrics.JobMetrics;
+import gobblin.metrics.JobMetrics;
 
 // Get the JobMetrics object associated with the job
 JobMetrics jobMetrics = JobMetrics.get(jobName, jobId);
