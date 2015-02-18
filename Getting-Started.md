@@ -41,7 +41,7 @@ cd gobblin-dist
 ```
 * Launch Gobblin:
 
-`bin/gobblin-test.sh start`
+`bin/gobblin-standalone.sh start`
 
 This script will launch Gobblin and pass the Gobblin configuration file ([gobblin-test.properties](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/conf/gobblin-test.properties)) as an argument.
 
@@ -74,7 +74,7 @@ INFO  AbstractJobLauncher - Persisting job/task states of job job_PullFromWikipe
 
 * After the job is done, stop Gobblin by running
 
-`bin/gobblin-test.sh stop`
+`bin/gobblin-standalone.sh stop`
 
 The job output is written in `GOBBLIN_WORK_DIR/job-output` folder as an Avro file.
 
