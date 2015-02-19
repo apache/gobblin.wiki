@@ -1,5 +1,5 @@
 * Author: Yinan
-* Reviewer: Chavdar
+* Reviewer: Lin
 
 Gobblin Architecture Overview
 --------------------
@@ -12,7 +12,7 @@ Gobblin is built around the idea of extensibility, i.e., it should be easy for u
   </figure>
 </p> 
 
-A Gobblin job is built on a set of constructs (illustrated by the light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All those constructs are pluggable through the job configuration and extensible by adding new or extending existing implementations. 
+A Gobblin job is built on a set of constructs (illustrated by the light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All the constructs are pluggable through the job configuration and extensible by adding new or extending existing implementations. The constructs will be discussed in more details later.
 
 A Gobblin job consists of a set of tasks (illustrated by the green boxes in the diagram above), each of which corresponds to a unit of work to be done (formally called a `WorkUnit` in Gobblin's terms) and is responsible for extracting a portion of the data. The tasks of a Gobblin job are executed by the Gobblin runtime (illustrated by the orange boxes in the diagram above) on the deployment setting of choice (illustrated by the red boxes in the diagram above). 
 
@@ -35,28 +35,28 @@ A Gobblin job is responsible for extracting data in a defined scope/range from a
 
 1. A Gobblin job starts with an optional phase of acquiring a job lock. The purpose of doing this is to prevent the next scheduled run of the same job from starting until the current run finishes. This phase is optional because some job schedulers such as [Azkaban](http://azkaban.github.io/) is already doing this. 
 
-2. The next thing a Gobblin job does is to create an instance of the `Source` class specified in the job configuration. A `Source` is responsible for partitioning the data ingestion work into a set of `WorkUnit`s, each of which represents a logic unit of work for extracting a portion of the data from a data source. A `Source` is also responsible for creating a `Extractor` for each `WorkUnit`. A `Extractor`, as the name suggests, actually talks to the data source and extracts data from it. The reason for this design is that Gobblin's `Source` is modeled after Hadoop's `InputFormat`, which is responsible for partitioning the input into `Split`s as well as creating a `RecordReader` for each `Split`. 
+2. The next thing the job does is to create an instance of the `Source` class specified in the job configuration. A `Source` is responsible for partitioning the data ingestion work into a set of `WorkUnit`s, each of which represents a logic unit of work for extracting a portion of the data from a data source. A `Source` is also responsible for creating a `Extractor` for each `WorkUnit`. A `Extractor`, as the name suggests, actually talks to the data source and extracts data from it. The reason for this design is that Gobblin's `Source` is modeled after Hadoop's `InputFormat`, which is responsible for partitioning the input into `Split`s as well as creating a `RecordReader` for each `Split`. 
 
 3. From the set of `WorkUnit`s given by the `Source`, the job creates a set of tasks. A task is a runtime counterpart of a `WorkUnit`, which represents a logic unit of work. Normally, a task is created per `WorkUnit`. However, there is a special type of `WorkUnit`s called `MultiWorkUnit` that wraps multiple `WorkUnit`s for which multiple tasks may be created, one per wrapped `WorkUnit`. 
 
 4. The next phase is to launch and run the tasks. How tasks are executed and where they run depend on the deployment setting. In the standalone mode on a single node, tasks are running in a thread pool dedicated to that job, the size of which is configurable on a per-job basis. In the Hadoop MapReduce mode on a Hadoop cluster, tasks are running in the mappers (used purely as containers to run tasks). 
 
-5. After all tasks of a Gobblin job finish (either successfully or unsuccessfully), the job publishes the data if it is OK to do so. Whether extracted data should be published is determined by the task states and the `JobCommitPolicy` used (configurable). More specifically, extracted data should be published if and only if any one of the following two conditions holds:
+5. After all tasks of the job finish (either successfully or unsuccessfully), the job publishes the data if it is OK to do so. Whether extracted data should be published is determined by the task states and the `JobCommitPolicy` used (configurable). More specifically, extracted data should be published if and only if any one of the following two conditions holds:
 
 * `JobCommitPolicy.COMMIT_ON_PARTIAL_SUCCESS` is specified in the job configuration.
 * `JobCommitPolicy.COMMIT_ON_FULL_SUCCESS` is specified in the job configuration and all tasks were successful.
 
-6. After the data extracted is published, a Gobblin job persists the job/task states into the state store.
+6. After the data extracted is published, the job persists the job/task states into the state store. When the next scheduled run of the job starts, it will load the job/task states of the previous run to get things like watermarks so it knows where to start.
 
-7. During its execution, a Gobblin job may create some temporary working data that is no longer needed after the job is done. So the job will cleanup such temporary work data before exiting.  
+7. During its execution, the job may create some temporary working data that is no longer needed after the job is done. So the job will cleanup such temporary work data before exiting.  
 
-8. Finally, an optional phase of a Gobblin job is to release the job lock if it is acquired at the beginning. This gives green light to the next scheduled run of the same job to proceed.  
+8. Finally, an optional phase of the job is to release the job lock if it is acquired at the beginning. This gives green light to the next scheduled run of the same job to proceed.  
 
 If a Gobblin job is cancelled before it finishes, the job will not persist any job/task state nor commit and publish any data (as the dotted line shows in the diagram).
 
 Gobblin Constructs and Task Flow
 --------------------------------
-As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
+As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks data quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
   
 <p align="center">
   <figure>
@@ -65,9 +65,13 @@ As described above, a Gobblin job creates and runs tasks, each of which is respo
   </figure>
 </p>
 
-A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for work partitioning and creating the list of `WorkUnit`s, based on which tasks are created and executed. It is also responsible for creating an `Extractor` for each given `WorkUnit`. An `Extractor`, as the name suggests, is responsible for actually extracting schema and data records from the data source. Each Gobblin task uses its own `Extractor` instance to extract the portion of data it is assigned. An `Extractor` reads one data record at a time, although internally it may choose to pull and cache a batch of data records. Gobblin out-of-the-box provides some built-in `Source` and `Extractor` implementations that work with various types of of data sources, e.g., web services offering some Rest APIs, databases supporting JDBC, FTP/SFTP servers, etc.  
+A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for partitioning the data ingestion work into a set of `WorkUnit`s, each of which represents a logic unit of work for extracting a portion of the data from a data source. 
 
-A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building arbitrarily complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema, but may convert an input data record to zero, one, or many output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the output converted schema of itself, except for the first one that takes in the original input schema. The following diagram explains how a chain of `Converter`s work.
+A `Source` is also responsible for creating an `Extractor` for each `WorkUnit`. An `Extractor`, as the name suggests, actually talks to the data source and extracts data from it. The reason for this design is that Gobblin's `Source` is modeled after Hadoop's `InputFormat`, which is responsible for partitioning the input into `Split`s as well as creating a `RecordReader` for each `Split`. 
+
+Gobblin out-of-the-box provides some built-in `Source` and `Extractor` implementations that work with various types of of data sources, e.g., web services offering some Rest APIs, databases supporting JDBC, FTP/SFTP servers, etc. Currently, `Extractor`s are record-oriented, i.e., an `Extractor` reads one data record at a time, although internally it may choose to pull and cache a batch of data records. We are planning to add options for `Extractor`s to support byte-oriented and file-oriented processing.   
+
+A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema. It may, however, convert an input data record to zero (1:0 mapping), one (1:1 mapping), or many (1:N mapping) output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the _output converted_ schema of itself, except for the first one that takes in the original input schema. So each converter first converts the input schema and then uses the output schema in the conversion of each data record. The output schema of each converter is fed into both the converter itself for data record conversion and also the next converter. The following diagram explains how a chain of `Converter`s works using three example converters that have 1:1, 1:M, and 1:1 mappings for data record conversion, respectively.
 
 <p align="center">
   <figure>
