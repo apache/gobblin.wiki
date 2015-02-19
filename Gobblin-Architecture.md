@@ -3,7 +3,7 @@
 
 Gobblin Architecture Overview
 --------------------
-Gobblin is built around the idea of extensibility, i.e., it should be easy for users to add new adapters or extend existing adapters to work with new sources and start extracting data from the new sources in any deployment settings. The architecture of Gobblin reflects this idea, as shown in the diagram below:
+Gobblin is built around the idea of extensibility, i.e., it should be easy for users to add new adapters or extend existing adapters to work with new sources and start extracting data from the new sources in any deployment settings. The architecture of Gobblin reflects this idea, as shown in Fig. 1 below:
  
 <p align="center">
   <figure>    
@@ -24,7 +24,7 @@ The running and operation of Gobblin are supported by a few components and utili
 
 Gobblin Job Flow
 ----------------
-A Gobblin job is responsible for extracting data in a defined scope/range from a data source and writing data to a sink such as HDFS. It manages the entire lifecycle of data ingestion in a certain flow as illustrated by the diagram below.
+A Gobblin job is responsible for extracting data in a defined scope/range from a data source and writing data to a sink such as HDFS. It manages the entire lifecycle of data ingestion in a certain flow as illustrated by Fig. 2 below.
 
 <p align="center">
   <figure>
@@ -56,7 +56,7 @@ If a Gobblin job is cancelled before it finishes, the job will not persist any j
 
 Gobblin Constructs and Task Flow
 --------------------------------
-As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks data quality on, and finally writes each extracted data record to the specified sink. The diagram below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
+As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks data quality on, and finally writes each extracted data record to the specified sink. Fig. 3 below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
   
 <p align="center">
   <figure>
@@ -71,7 +71,7 @@ A `Source` is also responsible for creating an `Extractor` for each `WorkUnit`. 
 
 Gobblin out-of-the-box provides some built-in `Source` and `Extractor` implementations that work with various types of of data sources, e.g., web services offering some Rest APIs, databases supporting JDBC, FTP/SFTP servers, etc. Currently, `Extractor`s are record-oriented, i.e., an `Extractor` reads one data record at a time, although internally it may choose to pull and cache a batch of data records. We are planning to add options for `Extractor`s to support byte-oriented and file-oriented processing.   
 
-A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema. It may, however, convert an input data record to zero (1:0 mapping), one (1:1 mapping), or many (1:N mapping) output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the _output converted_ schema of itself, except for the first one that takes in the original input schema. So each converter first converts the input schema and then uses the output schema in the conversion of each data record. The output schema of each converter is fed into both the converter itself for data record conversion and also the next converter. The following diagram explains how a chain of `Converter`s works using three example converters that have 1:1, 1:M, and 1:1 mappings for data record conversion, respectively.
+A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema. It may, however, convert an input data record to zero (1:0 mapping), one (1:1 mapping), or many (1:N mapping) output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the _output converted_ schema of itself, except for the first one that takes in the original input schema. So each converter first converts the input schema and then uses the output schema in the conversion of each data record. The output schema of each converter is fed into both the converter itself for data record conversion and also the next converter. Fig. 4 explains how a chain of `Converter`s works using three example converters that have 1:1, 1:M, and 1:1 mappings for data record conversion, respectively.
 
 <p align="center">
   <figure>
@@ -86,7 +86,7 @@ A `ForkOperator` is a type of control operators that allow a task flow to branch
 
 A `DataWriter` is responsible for writing data records to the sink it is associated to. Gobblin out-of-the-box provides a `AvroHdfsDataWriter` for writing data in [Avro](http://avro.apache.org/) onto HDFS. 
 
-The following diagram zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
+Fig. 5 below zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
 <p align="center">
   <figure>
