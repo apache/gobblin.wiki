@@ -1,5 +1,3 @@
-## Gobblin Compaction Tool
-
 Gobblin can be used to periodically pull full snapshots of a data set, as well as delta changes (i.e., inserted or updated records) since the last pull. The gobblin compaction tool can be used to merge a snapshot with one or multiple deltas.
 
 The compaction tool uses Hive to perform the compaction. It assumes the snapshot and the deltas meet the following requirements:
