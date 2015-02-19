@@ -54,7 +54,7 @@ A Gobblin job is responsible for extracting data in a defined scope/range from a
 
 If a Gobblin job is cancelled before it finishes, the job will not persist any job/task state nor commit and publish any data (as the dotted line shows in the diagram).
 
-Gobblin Constructs and Task Flow
+Gobblin Constructs
 --------------------------------
 As described above, a Gobblin job creates and runs tasks, each of which is responsible for extracting a portion of the data to be pulled by the job. A Gobblin task is created from a `WorkUnit` that represents a unit of work and serves as a container of job configuration at runtime. A task composes the Gobblin constructs into a flow to extract, transform, checks data quality on, and finally writes each extracted data record to the specified sink. Fig. 3 below gives an overview on the Gobblin constructs that constitute the task flows in a Gobblin job. 
   
@@ -86,6 +86,9 @@ A `ForkOperator` is a type of control operators that allow a task flow to branch
 
 A `DataWriter` is responsible for writing data records to the sink it is associated to. Gobblin out-of-the-box provides a `AvroHdfsDataWriter` for writing data in [Avro](http://avro.apache.org/) onto HDFS. 
 
+Gobblin Task Flow
+--------------------------------
+
 Fig. 5 below zooms in further and shows the details on how different constructs are connected and composed to form a task flow. The same task flow is employed regardless of the deployment setting and where tasks are running.
 
 <p align="center">
@@ -95,7 +98,7 @@ Fig. 5 below zooms in further and shows the details on how different constructs 
   </figure>
 </p>
 
-A Gobblin task flow consists of a main branch and a number of forked branches coming out of a `ForkOperator`. It is optional to specify a `ForkOperator` in the job configuration. When no `ForkOperator` is specified in the job configuration, internally a Gobblin task flow uses a `IdentityForkOperator` that simply connects the master branch and the _single_ forked branch and passes schema and data records between them. The reason behind this is it avoids special logic from being introduced into the task flow when a `ForkOperator` is specified in the job configuration.
+A Gobblin task flow consists of a main branch and a number of forked branches coming out of a `ForkOperator`. It is optional to specify a `ForkOperator` in the job configuration. When no `ForkOperator` is specified in the job configuration, a Gobblin task flow uses a `IdentityForkOperator` by default with a single forked branch. The `IdentityForkOperator` simply connects the master branch and the _single_ forked branch and passes schema and data records between them. The reason behind this is it avoids special logic from being introduced into the task flow when a `ForkOperator` is indeed specified in the job configuration.
      
 The master branch of a Gobblin task starts with schema extraction from the source using the `Extractor` class specified in the job configuration. The extracted schema will go through a schema transformation phase if at least one `Converter` class is specified in the job configuration. The next phase of the task flow is to repeatedly extract data records one at a time. Each extracted data record will also go through a transformation phase if at least one `Converter` class is specified in the job configuration. Each extracted (or converted if applicable) data record is fed into an optional list of `QualityChecker`s that perform data quality checking on the record. Each record passes the quality checking if and only if it gets a pass from every quality checkers on the list that are `MANDATORY` to participate in the final decision. Quality checkers on the list that are `OPTIONAL` are informational only and will no participate in the decision on if a record passes the quality checking. 
 
