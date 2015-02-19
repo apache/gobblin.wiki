@@ -15,7 +15,7 @@ Note that since delta tables don't have information of deleted records, such inf
 
 Depending on your environment, use one of the following:
 
-`java jar compaction.jar <global-config-file>`
+`java -jar compaction.jar <global-config-file>`
 
 or
 
