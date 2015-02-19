@@ -43,9 +43,9 @@ Hadoop configuration files that should be loaded
 
 - _**hdfs.uri**_
 
-If property fs.defaultFS is specified in the hadoop configfile, then this property is not needed. However, if it is specified, it will override fs.defaultFS.
+If property `fs.defaultFS` (or `fs.default.name`) is specified in the hadoop config file, then this property is not needed. However, if it is specified, it will override `fs.defaultFS` (or `fs.default.name`).
 
-If fs.defaultFS is not specified in the hadoop configfile, and this property is also not specified, then we will use default value "hdfs://localhost:9000"
+If `fs.defaultFS` or `fs.default.name` is not specified in the hadoop config file, and this property is also not specified, then the default value "hdfs://localhost:9000" will be used.
 
 - _**hiveserver.version**_ (default: 2)
 
@@ -59,11 +59,11 @@ Either 1 or 2.
 
 - _**hiveserver.password**_ (default: "")
 
-If hiveserver.connection.string is specified, it will be used to connect to hiveserver.
+If `hiveserver.connection.string` is specified, it will be used to connect to hiveserver.
 
-If hiveserver.connection.string is not specified but hiveserver.url is specified, then we use (hiveserver.url, hiveserver.user, hiveserver.password) to connect to hiveserver.
+If `hiveserver.connection.string` is not specified but `hiveserver.url` is specified, then it uses (`hiveserver.url`, `hiveserver.user`, `hiveserver.password`) to connect to hiveserver.
 
-If neither hiveserver.connection.string nor hiveserver.url is specified, then we will use embedded hiveserver (i.e., jdbc:hive:// if hiveserver.version=1, jdbc:hive2:// if hiveserver.version=2)
+If neither `hiveserver.connection.string` nor `hiveserver.url` is specified, then embedded hiveserver will be used (i.e., `jdbc:hive://` if `hiveserver.version=1`, `jdbc:hive2://` if `hiveserver.version=2`)
 
 - _**hivesite.dir**_
 
@@ -71,7 +71,7 @@ Directory that contains hive-site.xml, if hive-site.xml should be loaded.
 
 - _**hive.***_
 
-Any hive config property. (e.g., hive.join.cache.size). If specified, it will override the corresponding property in hive-site.xml.
+Any hive config property. (e.g., `hive.join.cache.size`). If specified, it will override the corresponding property in hive-site.xml.
 
 
 ### Job Config Properties (example: jobconf/task1.conf)
@@ -88,8 +88,8 @@ snapshot data directory in HDFS
 
 - _**delta.i.pkey**_ (i = 1, 2...)
 
-the pkey of ith delta table
-(the pkey of snapshot and all deltas should be the same)
+the primary key of ith delta table
+(the primary key of snapshot and all deltas should be the same)
 
 - _**delta.i.datalocation**_ (i = 1, 2...)
 
@@ -146,29 +146,29 @@ Note that if you do not have write permission on the default dir, you must speci
 
 - _**snapshot.copydata**_ (default: false)
 
-Set to true if you don't want to (or are unable to) create external table on snapshot.datalocation. We will create a copy of the snapshot data in hive.tmpdata.dir.
+Set to true if you don't want to (or are unable to) create external table on snapshot.datalocation. A copy of the snapshot data will be created in `hive.tmpdata.dir`.
 
 This property should be set to true if either of the following two situations applies:
 
-(i) You don't have write permission to snapshot.datalocation. If so, once you create an external table on snapshot.datalocation, you may not be able to drop it.
+(i) You don't have write permission to `snapshot.datalocation`. If so, once you create an external table on `snapshot.datalocation`, you may not be able to drop it.
 
-(ii) You want to use a certain subset of files in snapshot.datalocation (e.g., snapshot.datalocation contains both .csv and .avro files but you only want to use .avro files)
+(ii) You want to use a certain subset of files in `snapshot.datalocation` (e.g., `snapshot.datalocation` contains both .csv and .avro files but you only want to use .avro files)
 
 - _**delta.i.copydata**_ (i = 1, 2...) (default: false)
 
-Similar as snapshot.copydata
+Similar as `snapshot.copydata`
 
 - _**hive.tmpdata.dir**_ (default: "/")
 
-If snapshot.copydata = true or delta.i.copydata = true, the data will be copied to this dir. You should have write permission to this dir.
+If `snapshot.copydata` = true or `delta.i.copydata` = true, the data will be copied to this dir. You should have write permission to this dir.
 
 - _**snapshot.dataformat.extension.name**_ (default: "")
 
-If snapshot.copydata = true, then only those data files whose extension is snapshot.dataformat will be moved to hive.tmpdata.dir.
+If `snapshot.copydata` = true, then only those data files whose extension is `snapshot.dataformat` will be moved to `hive.tmpdata.dir`.
 
 - _**delta.i.dataformat.extension.name**_ (default: "")
 
-Similar as snapshot.dataformat.extension.name 
+Similar as `snapshot.dataformat.extension.name`. 
 
 - _**mapreduce.job.num.reducers**_
 
