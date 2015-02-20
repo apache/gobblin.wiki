@@ -14,13 +14,13 @@ Gobblin is built around the idea of extensibility, i.e., it should be easy for u
 
 A Gobblin job is built on a set of constructs (illustrated by the light green boxes in the diagram above) that work together in a certain way and get the data extraction work done. All the constructs are pluggable through the job configuration and extensible by adding new or extending existing implementations. The constructs will be discussed in more details later.
 
-A Gobblin job consists of a set of tasks (illustrated by the green boxes in the diagram above), each of which corresponds to a unit of work to be done (formally called a `WorkUnit` in Gobblin's terms) and is responsible for extracting a portion of the data. The tasks of a Gobblin job are executed by the Gobblin runtime (illustrated by the orange boxes in the diagram above) on the deployment setting of choice (illustrated by the red boxes in the diagram above). 
+A Gobblin job consists of a set of tasks, each of which corresponds to a unit of work to be done and is responsible for extracting a portion of the data. The tasks of a Gobblin job are executed by the Gobblin runtime (illustrated by the orange boxes in the diagram above) on the deployment setting of choice (illustrated by the red boxes in the diagram above). 
 
-The Gobblin runtime is responsible for running user-defined Gobblin jobs on the deployment setting of choice and and it handles the common tasks including job and task scheduling, error handling and task retries, resource negotiation and management, state management, data quality checking, data publishing, etc.
+The Gobblin runtime is responsible for running user-defined Gobblin jobs on the deployment setting of choice. It handles the common tasks including job and task scheduling, error handling and task retries, resource negotiation and management, state management, data quality checking, data publishing, etc.
 
-Gobblin currently supports two deployment settings: deployment on a single node and deployment on Hadoop MapReduce. We are working on adding support for deploying and running Gobblin as a native application on Yarn. Details on deployment of Gobblin can be found in [Gobblin Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment).
+Gobblin currently supports two deployment modes: the standalone mode on a single node and the Hadoop MapReduce mode on a Hadoop cluster. We are also working on adding support for deploying and running Gobblin as a native application on Yarn. Details on deployment of Gobblin can be found in [Gobblin Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment).
 
-The running and operation of Gobblin are supported by a few components and utilities (illustrated by the blue boxes in the diagram above) that handle important things such as metadata management, state management, metric collection and reporting, and monitoring. Details about those components are be described below. 
+The running and operation of Gobblin are supported by a few components and utilities (illustrated by the blue boxes in the diagram above) that handle important things such as metadata management, state management, metric collection and reporting, and monitoring. 
 
 Gobblin Job Flow
 ----------------
@@ -65,13 +65,17 @@ As described above, a Gobblin job creates and runs tasks, each of which is respo
   </figure>
 </p>
 
+### Source and Extractor
+
 A `Source` represents an adapter between a data source and Gobblin and is used by a Gobblin job at the beginning of the job flow. A `Source` is responsible for partitioning the data ingestion work into a set of `WorkUnit`s, each of which represents a logic unit of work for extracting a portion of the data from a data source. 
 
 A `Source` is also responsible for creating an `Extractor` for each `WorkUnit`. An `Extractor`, as the name suggests, actually talks to the data source and extracts data from it. The reason for this design is that Gobblin's `Source` is modeled after Hadoop's `InputFormat`, which is responsible for partitioning the input into `Split`s as well as creating a `RecordReader` for each `Split`. 
 
 Gobblin out-of-the-box provides some built-in `Source` and `Extractor` implementations that work with various types of of data sources, e.g., web services offering some Rest APIs, databases supporting JDBC, FTP/SFTP servers, etc. Currently, `Extractor`s are record-oriented, i.e., an `Extractor` reads one data record at a time, although internally it may choose to pull and cache a batch of data records. We are planning to add options for `Extractor`s to support byte-oriented and file-oriented processing.   
 
-A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema. It may, however, convert an input data record to zero (`1:0` mapping), one (`1:1` mapping), or many (`1:N` mapping) output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the _output converted_ schema of itself, except for the first one that takes in the original input schema. So each converter first converts the input schema and then uses the output schema in the conversion of each data record. The output schema of each converter is fed into both the converter itself for data record conversion and also the next converter. Fig. 4 explains how a chain of `Converter`s works using three example converters that have `1:1`, `1:N`, and `1:1` mappings for data record conversion, respectively.
+### Converter
+
+A `Converter` is responsible for converting both schema and data records and is the core construct for data transformation. `Converter`s are composible and can be chained together as long as each adjacent pair of `Converter`s are compatible in the input and output schema and data record types. This allows building complex data transformation from simple `Converter`s. Note that a `Converter` converts an input schema to one output schema. It may, however, convert an input data record to zero (`1:0` mapping), one (`1:1` mapping), or many (`1:N` mapping) output data records. Each `Converter` converts every output records of the previous `Converter`, except for the first one that converts the original extracted data record. When converting a data record, a `Converter` also takes in the _output converted_ schema of itself, except for the first one that takes in the original input schema. So each converter first converts the input schema and then uses the output schema in the conversion of each data record. The output schema of each converter is fed into both the converter itself for data record conversion and also the next converter. Fig. 4 explains how `Converter` chaining works using three example converters that have `1:1`, `1:N`, and `1:1` mappings for data record conversion, respectively.
 
 <p align="center">
   <figure>
@@ -80,9 +84,15 @@ A `Converter` is responsible for converting both schema and data records and is 
   </figure>
 </p>
 
+### Quality Checker
+
 A `QualityChecker`, as the name suggests, is responsible for data quality checking. There are two types of `QualityChecker`s: one that checks individual data records and decides if each record should proceed to the next phase in the task flow and the other one that checks the whole task output and decides if data can be committed. We call the two types row-level `QualityChecker`s and task-level `QualityChecker`s, respectively. A `QualityChecker` can be configured to be `MANDATORY` or `OPTIONAL` and will participate in the decision on if quality checking passes if and only if it is `MANDATORY`. Similarly to `Converter`s, more than one `QualityChecker` can be specified to do quality checking from different perspectives. If multiple `QualityChecker`s are specified, quality checking is considered passed if and only if all `MANDATORY` `QualityChecker`s are passed.     
 
+### Fork Operator
+
 A `ForkOperator` is a type of control operators that allow a task flow to branch into multiple streams, each of which goes to a separately configured sink. This is useful for situations, e.g., that data records need to be written into multiple different storages, or that data records need to be written out to the same storage (say, HDFS) but in different forms for different downstream consumers. 
+
+### Data Writer
 
 A `DataWriter` is responsible for writing data records to the sink it is associated to. Gobblin out-of-the-box provides a `AvroHdfsDataWriter` for writing data in [Avro](http://avro.apache.org/) onto HDFS. 
 
