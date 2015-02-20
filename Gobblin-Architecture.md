@@ -1,6 +1,16 @@
 * Author: Yinan
 * Reviewer: Lin
 
+Table of Contents
+--------------------
+* [Gobblin Architecture Overview] (#gobblin-architecture-overview)
+* [Gobblin Job Flow] (#gobblin-job-flow)
+* [Gobblin Constructs] (#gobblin-constructs)
+* [Gobblin Task Flow] (#gobblin-task-flow)
+* [Job State Management] (#job-state-management)
+* [Handling of Failures] (#handling-of-failures)
+* [Job Scheduling] (#job-scheduling)
+
 Gobblin Architecture Overview
 --------------------
 Gobblin is built around the idea of extensibility, i.e., it should be easy for users to add new adapters or extend existing adapters to work with new sources and start extracting data from the new sources in any deployment settings. The architecture of Gobblin reflects this idea, as shown in Fig. 1 below:
