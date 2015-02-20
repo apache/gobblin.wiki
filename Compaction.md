@@ -146,7 +146,7 @@ Note that if you do not have write permission on the default dir, you must speci
 
 - _**snapshot.copydata**_ (default: false)
 
-Set to true if you don't want to (or are unable to) create external table on snapshot.datalocation. A copy of the snapshot data will be created in `hive.tmpdata.dir`.
+Set to true if you don't want to (or are unable to) create external table on snapshot.datalocation. A copy of the snapshot data will be created in `hive.tmpdata.dir`, and will be removed after the compaction.
 
 This property should be set to true if either of the following two situations applies:
 
