@@ -1,6 +1,3 @@
-* Author: Yinan
-* Reviewer: Lin
-
 Table of Contents
 --------------------
 * [Gobblin Architecture Overview] (#gobblin-architecture-overview)
