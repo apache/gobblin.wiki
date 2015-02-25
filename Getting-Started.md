@@ -6,9 +6,12 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 
 `git clone https://github.com/linkedin/gobblin.git`
 
-* Build Gobblin: Gobblin is built using Gradle. cd to your gobblin-os folder and run
+* Build Gobblin: Gobblin is built using Gradle.
 
-`./gradlew clean build`
+```
+cd gobblin
+./gradlew clean build
+```
 
 Gobblin provides a Gradle wrapper, which means you do not need to install Gradle before building Gobblin.
 
@@ -24,15 +27,15 @@ Each Gobblin job minimally involves three interfaces: [Source](https://github.co
 
 Some of the classes relevant to this example include [WikipediaSource](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/java/com/linkedin/uif/example/wikipedia/WikipediaSource.java), [WikipediaExtractor](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/java/com/linkedin/uif/example/wikipedia/WikipediaExtractor.java), [WikipediaConverter](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/java/com/linkedin/uif/example/wikipedia/WikipediaConverter.java), and [AvroHdfsDataWriter](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/writer/src/main/java/com/linkedin/uif/writer/AvroHdfsDataWriter.java). We will not use QualityCheckers in this example.
 
-To run the job we need a configuration file for Gobblin (this example uses [gobblin-test.properties](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/conf/gobblin-test.properties)), as well as a configuration file for the job (this example uses [wikipedia.pull](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/resources/wikipedia.pull)). The Gobblin configuration file is passed as an argument to launch Gobblin. Job configuration files should be placed in the directory specified by `jobconf.dir` in the Gobblin configuration file. By default, Gobblin considers each .pull and .job file in this directory a job configuration file (this is customizable using `jobconf.extensions`), and will launch a job for each such file.
+To run Gobblin in standalone mode we need a Gobblin configuration file (such as uses [gobblin-standalone.properties](https://github.com/linkedin/gobblin/blob/master/conf/gobblin-standalone.properties)). And for each job we wish to run, we also need a job configuration file (such as [wikipedia.pull](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull)). The Gobblin configuration file, which is passed to Gobblin as a command line argument, should contain a property `jobconf.dir` which specifies where the job configuration files are located. By default, `jobconf.dir` points to environment variable `GOBBLIN_JOB_CONFIG_DIR`. Each file in `jobconf.dir` with extension `.job` or `.pull` is considered a job configuration file, and Gobblin will launch a job for each such file.
 
 A list of commonly used configuration properties can be found here: [Configuration Properties Glossary](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary).
 
 ## Steps
 
-* Create a folder to store the job configuration file. Put `wikipedia.pull` in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
+* Create a folder to store the job configuration file. Put [wikipedia.pull](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull) in this folder, and set environment variable `GOBBLIN_JOB_CONFIG_DIR` to point to this folder.
 
-* Create a folder as Gobblin's working directory. Gobblin will write job output as well as some other information there. Set environment variable `GOBBLIN_WORK_DIR` to point to that folder.  
+* Create a folder as Gobblin's working directory. Gobblin will write job output as well as other information there, such as locks and state-store (for more information, see the [Standalone Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment) page). Set environment variable `GOBBLIN_WORK_DIR` to point to that folder.  
 <!---stakiar can we list all the folders under gobblin-dist and explain what each folder means -->
 * Unpack Gobblin distribution:
 ```
@@ -43,7 +46,7 @@ cd gobblin-dist
 
 `bin/gobblin-standalone.sh start`
 
-This script will launch Gobblin and pass the Gobblin configuration file ([gobblin-test.properties](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/conf/gobblin-test.properties)) as an argument.
+This script will launch Gobblin and pass the Gobblin configuration file ([gobblin-standalone.properties](https://github.com/linkedin/gobblin/blob/master/conf/gobblin-standalone.properties)) as an argument.
 
 The job log, which contains the progress and status of the job, will be written into `logs/gobblin-current.log` (to change where the log is written, modify the Log4j configuration file `conf/log4j-test.xml`). Stdout will be written into `nohup.out`.
 
@@ -84,7 +87,7 @@ To see the content of the job output, use the Avro tools to convert Avro to JSON
 
 `output.json` will contain all retrieved records in JSON format.
 
-Note that since this job configuration file we used ([wikipedia.pull](https://github.com/linkedin/gobblin/blob/20900f773a86075d06c9f64175de8ef58813d63a/example/src/main/resources/wikipedia.pull)) doesn't specify a job schedule, the job will run immediately and will run only once. To schedule a job to run at a certain time and/or repeatedly, set the `job.schedule` property with a cron-based syntax. For example, `job.schedule=0 0/2 * * * ?` will run the job every two minutes. See [this link](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger) (Quartz CronTrigger) for more details.
+Note that since this job configuration file we used ([wikipedia.pull](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull)) doesn't specify a job schedule, the job will run immediately and will run only once. To schedule a job to run at a certain time and/or repeatedly, set the `job.schedule` property with a cron-based syntax. For example, `job.schedule=0 0/2 * * * ?` will run the job every two minutes. See [this link](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger) (Quartz CronTrigger) for more details.
 
 
 # Other Example Jobs
