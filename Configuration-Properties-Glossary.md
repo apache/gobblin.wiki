@@ -1,10 +1,11 @@
-Configuration properties are key, value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in `.pull` or `.job` are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
+Configuration properties are key/value pairs that are set in text files. They include system properties that control how Gobblin will pull data, and control what source Gobblin will pull the data from. Configuration files end in some user-specified suffix (by default text files ending in `.pull` or `.job` are recognized as configs files, although this is configurable). Each file represents some unit of work that needs to be done in Gobblin. For example, there will typically be a separate configuration file for each table that needs to be pulled from a database.  
   
 The first section of this document contains all the required properties needed to run a basic Gobblin job. The rest of the document is dedicated to other properties that can be used to configure Gobbin jobs. The description of each configuration parameter will often refer to core Gobblin concepts and terms. If any of these terms are confusing, check out the [Gobblin Archiecture](https://github.com/linkedin/gobblin/wiki/Gobblin-Architecture) page for a more detailed explanation of how Gobblin works. The GitHub repo also contains sample config files for specific sources. For example, there are sample config files to connect to MySQL databases and [SFTP servers](https://github.com/linkedin/gobblin/tree/master/source/src/main/resources).  
 
 Gobblin also allows you to specify a global configuration file that contains common properties that are shared across all jobs. The [Job Launcher Properties](#Job-Launcher-Properties) section has more information on how to specify a global properties file.  
 
 # Table of Contents
+* [Properties File Format](#Properties-File-Format)
 * [Creating a Basic Properties File](#Creating-a-Basic-Properties-File)   
 * [Job Launcher Properties](#Job-Launcher-Properties)  
   * [Common Job Launcher Properties](#Common-Launcher-Properties)  
@@ -34,6 +35,20 @@ Gobblin also allows you to specify a global configuration file that contains com
 * [Writer Properties](#Writer-Properties)  
 * [Data Publisher Properties](#Data-Publisher-Properties)  
 * [Generic Properties](#Generic-Properties)  
+
+# Properties File Format <a name="Properties-File-Format"></a>
+
+Configuration properties files follow the [Java Properties text file format](http://docs.oracle.com/javase/7/docs/api/java/util/Properties.html#load(java.io.Reader)). Further, file includes and variable expansion/interpolation as defined in [Apache Commons Configuration](http://commons.apache.org/proper/commons-configuration/userguide_v1.10/user_guide.html) are also supported.
+
+Example:
+
+* common.properties
+    writer.staging.dir=/path/to/staging/dir/
+    writer.output.dir=/path/to/output/dir/
+* my-job.properties
+    include=common.properties
+    
+    job.name=MyFirstJob
 
 # Creating a Basic Properties File <a name="Creating-a-Basic-Properties-File"></a>
 In order to create a basic configuration property there is a small set of required properties that need to be set. The following properties are required to run any Gobblin job:
