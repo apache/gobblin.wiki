@@ -43,12 +43,16 @@ Configuration properties files follow the [Java Properties text file format](htt
 Example:
 
 * common.properties
+
     writer.staging.dir=/path/to/staging/dir/
     writer.output.dir=/path/to/output/dir/
+
 * my-job.properties
+
     include=common.properties
     
     job.name=MyFirstJob
+
 
 # Creating a Basic Properties File <a name="Creating-a-Basic-Properties-File"></a>
 In order to create a basic configuration property there is a small set of required properties that need to be set. The following properties are required to run any Gobblin job:
