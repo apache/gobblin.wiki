@@ -44,14 +44,14 @@ Example:
 
 * common.properties
 
-    writer.staging.dir=/path/to/staging/dir/
-    writer.output.dir=/path/to/output/dir/
+>    writer.staging.dir=/path/to/staging/dir/
+>    writer.output.dir=/path/to/output/dir/
 
 * my-job.properties
 
-    include=common.properties
-    
-    job.name=MyFirstJob
+>    include=common.properties
+>    
+>    job.name=MyFirstJob
 
 
 # Creating a Basic Properties File <a name="Creating-a-Basic-Properties-File"></a>
