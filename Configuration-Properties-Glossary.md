@@ -208,9 +208,7 @@ Comma-separated list of files on HDFS the job depends on. These files will be av
 None
 ###### Required
 No
-
 ## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
-
 #### mr.job.root.dir 
 ###### Description
 Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. This has to be a path on HDFS.
