@@ -208,6 +208,9 @@ Comma-separated list of files on HDFS the job depends on. These files will be av
 None
 ###### Required
 No
+
+## MRJobLauncher Properties <a name="MRJobLauncher-Properties"></a>
+
 #### mr.job.root.dir 
 ###### Description
 Working directory for a Gobblin Hadoop MR job. Gobblin uses this to write intermediate data, such as the workunit state files that are used by each map task. This has to be a path on HDFS.
@@ -220,6 +223,13 @@ Yes
 Maximum number of mappers to use in a Gobblin Hadoop MR job. If no explicit limit is set then a map task for each workunit will be launched. If the value of this properties is less than the number of workunits created, then each map task will run multiple tasks.
 ###### Default Value
 None
+###### Required
+No
+#### mr.include.task.counters 
+###### Description
+Whether to include task-level counters in the set of counters reported as Hadoop counters. Hadoop imposes a system-level limit (default to 120) on the number of counters, so a Gobblin MR job may easily go beyond that limit if the job has a large number of tasks and each task has a few counters. This property gives users an option to not include task-level counters to avoid going over that limit.
+###### Default Value
+True
 ###### Required
 No
 # Retry Properties <a name="Retry-Properties"></a>
