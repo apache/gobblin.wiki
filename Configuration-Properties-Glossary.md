@@ -227,7 +227,7 @@ No
 ###### Description
 Whether to include task-level counters in the set of counters reported as Hadoop counters. Hadoop imposes a system-level limit (default to 120) on the number of counters, so a Gobblin MR job may easily go beyond that limit if the job has a large number of tasks and each task has a few counters. This property gives users an option to not include task-level counters to avoid going over that limit.
 ###### Default Value
-True
+False
 ###### Required
 No
 # Retry Properties <a name="Retry-Properties"></a>
