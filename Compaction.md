@@ -26,7 +26,7 @@ export HADOOP_CLASSPATH=.
 export HADOOP_USER_CLASSPATH_FIRST=true
 ```
 
-The first command adds the current directory to the Hadoop classpath, and the second command tells Hadoop/Yarn to use prioritize user's classpath. Then you can run the compaction jar:
+The first command adds the current directory to the Hadoop classpath, and the second command tells Hadoop/Yarn to prioritize user's classpath. Then you can run the compaction jar:
 
 `hadoop jar compaction.jar <global-config-file>`
 
