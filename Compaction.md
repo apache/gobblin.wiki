@@ -13,11 +13,20 @@ Note that since delta tables don't have information of deleted records, such inf
 
 ## Usage
 
-Depending on your environment, use one of the following:
+After building Gobblin (i.e., `./gradlew clean build`), a folder `build/gobblin-compaction/jar` should be created. The jar folder contains a jar file (`gobblin-compaction.jar`), a folder of dependencies (`gobblin-compaction_lib`), and a log4j config file (`log4j.xml`).
+
+To run compaction, go to the jar folder (or copy everything in the jar folder to another folder and go to that folder), and run 
 
 `java -jar compaction.jar <global-config-file>`
 
-or
+If for whatever reason (e.g., your Hadoop cluster is in secure mode) you need to run the jar using Hadoop or Yarn, then you first need to make sure the correct log4j config file is used, since there is another log4j config file in the Hadoop classpath. To do so, run the following two commans:
+
+```
+export HADOOP_CLASSPATH=.
+export HADOOP_USER_CLASSPATH_FIRST=true
+```
+
+The first command adds the current directory to the Hadoop classpath, and the second command tells Hadoop/Yarn to use prioritize user's classpath. Then you can run the compaction jar:
 
 `hadoop jar compaction.jar <global-config-file>`
 
