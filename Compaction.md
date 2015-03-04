@@ -19,7 +19,7 @@ To run compaction, go to the jar folder (or copy everything in the jar folder to
 
 `java -jar compaction.jar <global-config-file>`
 
-If for whatever reason (e.g., your Hadoop cluster is in secure mode) you need to run the jar using Hadoop or Yarn, then you first need to make sure the correct log4j config file is used, since there is another log4j config file in the Hadoop classpath. To do so, run the following two commans:
+If for whatever reason (e.g., your Hadoop cluster is in secure mode) you need to run the jar using Hadoop or Yarn, then you first need to make sure the correct log4j config file is used, since there is another log4j config file in the Hadoop classpath. To do so, run the following two commands:
 
 ```
 export HADOOP_CLASSPATH=.
