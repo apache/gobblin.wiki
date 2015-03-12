@@ -6,6 +6,7 @@ Table of Contents
 * [Adding a Cron Schedule](#adding-a-cron-schedule)
 * [Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
 * [Adding or Changing Job Configuration Files to a Standalone Instance](#adding-or-changing-job-configuration-files-to-a-standalone-instance)
+* [Run Once Job](#run-once-job)
 
 Job Configuration Basics
 --------------------
@@ -60,3 +61,7 @@ In this example, `common.properties` will be included when loading `foo1.job`, `
 Adding or Changing Job Configuration Files to a Standalone Instance
 --------------------
 The Gobblin job scheduler in the standalone deployment monitors any changes to the job configuration file directory and reloads any new or updated job configuration files when detected. This allows adding new job configuration files or making changes to existing ones without bringing down the standalone instance. 
+
+Run Once Jobs
+--------------------
+Some Gobblin jobs may only need to be run once. A job without a cron schedule in the job configuration is considered a run-once job and will not be scheduled but run immediately after being loaded. A job with a cron schedule but also the properties `job.runonce=true` specified in the job configuration is also treated as a run-once job but will only be run the first time the cron schedule is triggered.
