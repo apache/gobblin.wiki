@@ -18,5 +18,9 @@ Adding a Cron Schedule
 --------------------
 Gobblin ships with a job scheduler backed by a [Quartz](http://quartz-scheduler.org/) scheduler. 
 
+Hierarchical Structure of Job Configuration Files
+--------------------
+
+
 Adding New Job Configuration Files to a Standalone Instance
 --------------------
