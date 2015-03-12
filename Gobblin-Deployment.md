@@ -10,7 +10,7 @@ Deployment Overview <a name="Standalone-Overview"></a>
 --------------------
 One important feature of Gobblin is that it can be run on different platforms. Currently, Gobblin can run in standalone mode (which runs on a single machine), and on Hadoop MapReduce mode (which runs on a Hadoop cluster, both Hadoop 1.x and Hadoop 2.x are supported). This page summarizes the different deployment modes of Gobblin. It is important to understand the architecture of Gobblin in a specific deployment mode, so this page also describes the architecture of each deployment mode.  
 
-Gobblin supports Java 6 and up, and can run on either Hadoop 1.x or Hadoop 2.x. By default, Gobblin will build against Hadoop 1.x, in order to build against Hadoop 2.x, run `./gradlew -PuseHadoop2 clean build`.
+Gobblin supports Java 6 and up, and can run on either Hadoop 1.x or Hadoop 2.x. By default, Gobblin will build against Hadoop 1.x, in order to build against Hadoop 2.x, run `./gradlew -PuseHadoop2 clean build`. More information on how to build Gobblin can be found [here](https://github.com/linkedin/gobblin/blob/master/README.md).
 
 Standalone Architecture <a name="Standalone-Architecture"></a>
 --------------------
@@ -30,13 +30,12 @@ Each `LocalJobLauncher` starts and manages a few components for executing tasks 
 
 Standalone Deployment <a name="Standalone-Deployment"></a>
 --------------------
-Before Gobblin can be deployed, it needs to be built and packaged. Refer to the [Getting Started Guide](https://github.com/linkedin/gobblin/wiki/Getting%20Started) on how to build Gobblin. 
 
-In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. An environment variable named `GOBBLIN_JOB_CONFIG_DIR` must be set to point to the directory where job configuration files are stored. Note that this job configuration directory is different from `gobblin-dist/conf`, which stores Gobblin system configuration files, in which deployment-specific configuration properties applicable to all jobs are stored. In comparison, job configuration files store job-specific configuration properties such as the `Source` and `Converter` classes used.
+In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. The job configuration file directory can be specified using the `--conf` command-line option of `bin/gobblin-standalone.sh` or through an environment variable named `GOBBLIN_JOB_CONFIG_DIR`. The `--conf` option takes precedence and will take the value of `GOBBLIN_JOB_CONFIG_DIR` if not set. Note that this job configuration directory is different from `conf`, which stores Gobblin system configuration files, in which deployment-specific configuration properties applicable to all jobs are stored. In comparison, job configuration files store job-specific configuration properties such as the `Source` and `Converter` classes used.
 
 The `JobScheduler` is backed by a [Quartz](http://quartz-scheduler.org/) scheduler and it supports cron-based triggers using the configuration property `job.schedule` for defining the cron schedule. Please refer to this [tutorial](http://quartz-scheduler.org/documentation/quartz-2.2.x/tutorials/tutorial-lesson-06) for more information on how to use and configure a cron-based trigger.  
  
-Gobblin needs a working directory at runtime, which is defined using an environment variable `GOBBLIN_WORK_DIR`. Once started, Gobblin will create some subdirectories under the root working directory, as follows: 
+Gobblin needs a working directory at runtime, which can be specified using the command-line option `--workdir` of `bin/gobblin-standalone.sh` or an environment variable named `GOBBLIN_WORK_DIR`. The `--workdir` option takes precedence and will take the value of `GOBBLIN_WORK_DIR` if not set. Once started, Gobblin will create some subdirectories under the root working directory, as follows: 
 ```
 GOBBLIN_WORK_DIR\
     task-staging\ # Staging area where data pulled by individual tasks lands
@@ -46,20 +45,28 @@ GOBBLIN_WORK_DIR\
     metrics\      # Metrics store (in the form of metric log files), one subdirectory per job.
 ```
 
-Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set to point to the home directory of the Java Runtime Environment (JRE) of choice. When starting the JVM process of the Gobblin standalone daemon, a default set of jars will be included on the `classpath`. Additional jars needed by your Gobblin jobs can be specified as a column-separated list using the environment variable `GOBBLIN_JOB_JARS`.
+Before starting the Gobblin standalone daemon, make sure the environment variable `JAVA_HOME` is properly set to point to the home directory of the Java Runtime Environment (JRE) of choice. When starting the JVM process of the Gobblin standalone daemon, a default set of jars will be included on the `classpath`. Additional jars needed by your Gobblin jobs can be specified as a comma-separated list using the command-line option `--jars` of `bin/gobblin-standaline.sh`. If the `--jar` option is not set, only the jars under `lib` will be included.
 
-Below is a summary of the environment variables that need to be set for standalone deployment.
+Below is a summary of the environment variables that may be set for standalone deployment.
 
 * `GOBBLIN_JOB_CONFIG_DIR`: this variable defines the directory where job configuration files are stored. 
 * `GOBBLIN_WORK_DIR`: this variable defines the working directory for Gobblin to operate.
 * `JAVA_HOME`: this variable defines the path to the home directory of the Java Runtime Environment (JRE) used to run the daemon process.
-* `GOBBLIN_JOB_JARS`: this variable defines a column-separated list of additional jars needed by the Gobblin jobs scheduled and run by the standalone deployment. 
 
-Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. 
+Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. Below is the usage of this launch script:
+
+```
+gobblin-standalone.sh <start | status | restart | stop> [OPTION]
+Where:
+  --workdir <job work dir>                       Gobblin's base work directory: if not set, taken from ${GOBBLIN_WORK_DIR}
+  --jars <comma-separated list of job jars>      Job jar(s): if not set, /Users/ynli/workspace/gobblin-github/lib is examined
+  --conf <directory of job configuration files>  Directory of job configuration files: if not set, taken from 
+  --help                                         Display this help and exit
+```
 
 To start the Gobblin standalone daemon, run the following command:
 ```
-bin/gobblin-standalone.sh start
+bin/gobblin-standalone.sh start [OPTION]
 ```
 After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. Gobblin uses [SLF4J](http://www.slf4j.org/) and the [slf4j-log4j12](http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12) binding for logging. The [log4j](http://logging.apache.org/log4j/1.2/) configuration can be found at `gobblin-dist/conf/log4j-standalone.xml`.
 
@@ -75,7 +82,7 @@ By default, the Gobblin standalone daemon uses the following JVM settings. Chang
 
 To restart the Gobblin standalone daemon, run the following command:
 ```
-bin/gobblin-standalone.sh restart
+bin/gobblin-standalone.sh restart [OPTION]
 ```
 
 To stop the running Gobblin standalone daemon, run the following command:
