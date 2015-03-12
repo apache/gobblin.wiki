@@ -25,7 +25,30 @@ job.schedule=0 0/2 * * * ?
 
 Hierarchical Structure of Job Configuration Files
 --------------------
-Gobblin uses a hierarchical structure to organize job configuration files. 
+It is often the case that a Gobblin instance runs many jobs and manage the job configuration files corresponding to those jobs. The jobs may belong to different job groups and are for different data sources. It is also highly likely that jobs for the same data source shares a lot of common properties. So it is very useful to support the following features:
+* Job configuration files can be grouped by the job groups they belong to and put into different subdirectories under the root job configuration file directory.
+* Common job properties shared among multiple jobs can be extracted out to a common properties file that will be applied into the job configurations of the jobs. 
+
+Gobblin supports the above features using a hierarchical structure to organize job configuration files under the root job configuration file directory. The basic idea is that there can be arbitrarily deep nesting of subdirectories under the root job configuration directory. Each directory regardless how deep it is can have a single `.properties` file storing common properties that will be included when loading the job configuration files under the same directory or any subdirectories. Below is an example directory structure.
+
+```
+root_job_config_dir/
+  common.properties
+  foo/
+    foo1.job
+    foo2.job
+    foo.properties
+  bar/
+    bar1.job
+    bar2.job
+    bar.properties
+    baz/
+      baz1.pull
+      baz2.pull
+      baz.properties
+```
+
+In this example, `common.properties` will be included when loading `foo1.job`, `foo2.job`, `bar1.job`, `bar2.job`, `baz1.pull`, and `baz2.pull`. `foo.properties` will be included when loading `foo1.job` and `foo2.job` and properties set here are considered more special and will overwrite the same properties defined in `common.properties`. Similarly, `bar.properties` will be included when loading `bar1.job` and `bar2.job`, as well as `baz1.pull` and `baz2.pull`. `baz.properties` will be included when loading `baz1.pull` and `baz2.pull` and will overwrite the same properties defined in `bar.properties` and `common.properties`.
 
 Adding or Changing Job Configuration Files to a Standalone Instance
 --------------------
