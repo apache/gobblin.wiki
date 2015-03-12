@@ -1,5 +1,3 @@
-Author: ynli
-
 Table of Contents
 --------------------
 * [Job Configuration Basics](#job-configuration-basics)
