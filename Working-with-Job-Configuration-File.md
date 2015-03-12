@@ -1,5 +1,12 @@
 Author: ynli
 
+Table of Contents
+--------------------
+[Job Configuration Basics](#job-configuration-basics)
+[Adding a Cron Schedule](#adding-a-cron-schedule)
+[Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
+[Adding or Changing Job Configuration Files to a Standalone Instance](adding-or-changing-job-configuration-files-to-a-standalone-instance)
+
 Job Configuration Basics
 --------------------
 A Job configuration file is a text file with extension `.pull` or `.job` that defines the job properties that can be loaded into a Java [Properties](http://docs.oracle.com/javase/7/docs/api/java/util/Properties.html) object. Gobblin uses [commons-configuration](http://commons.apache.org/proper/commons-configuration/) to allow variable substitutions in job configuration files. You can find some example Gobblin job configuration files [here](https://github.com/linkedin/gobblin/tree/master/gobblin-core/src/main/resources). 
