@@ -31,6 +31,17 @@ Each `LocalJobLauncher` starts and manages a few components for executing tasks 
 Standalone Deployment <a name="Standalone-Deployment"></a>
 --------------------
 
+Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. Below is the usage of this launch script:
+
+```
+gobblin-standalone.sh <start | status | restart | stop> [OPTION]
+Where:
+  --workdir <job work dir>                       Gobblin's base work directory: if not set, taken from ${GOBBLIN_WORK_DIR}
+  --jars <comma-separated list of job jars>      Job jar(s): if not set, /Users/ynli/workspace/gobblin-github/lib is examined
+  --conf <directory of job configuration files>  Directory of job configuration files: if not set, taken from 
+  --help                                         Display this help and exit
+```
+
 In the standalone mode, the `JobScheduler`, upon startup, will pick up job configuration files from a user-defined directory and schedule the jobs to run. The job configuration file directory can be specified using the `--conf` command-line option of `bin/gobblin-standalone.sh` or through an environment variable named `GOBBLIN_JOB_CONFIG_DIR`. The `--conf` option takes precedence and will take the value of `GOBBLIN_JOB_CONFIG_DIR` if not set. Note that this job configuration directory is different from `conf`, which stores Gobblin system configuration files, in which deployment-specific configuration properties applicable to all jobs are stored. In comparison, job configuration files store job-specific configuration properties such as the `Source` and `Converter` classes used.
 
 The `JobScheduler` is backed by a [Quartz](http://quartz-scheduler.org/) scheduler and it supports cron-based triggers using the configuration property `job.schedule` for defining the cron schedule. Please refer to this [tutorial](http://quartz-scheduler.org/documentation/quartz-2.2.x/tutorials/tutorial-lesson-06) for more information on how to use and configure a cron-based trigger.  
@@ -52,17 +63,6 @@ Below is a summary of the environment variables that may be set for standalone d
 * `GOBBLIN_JOB_CONFIG_DIR`: this variable defines the directory where job configuration files are stored. 
 * `GOBBLIN_WORK_DIR`: this variable defines the working directory for Gobblin to operate.
 * `JAVA_HOME`: this variable defines the path to the home directory of the Java Runtime Environment (JRE) used to run the daemon process.
-
-Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. Below is the usage of this launch script:
-
-```
-gobblin-standalone.sh <start | status | restart | stop> [OPTION]
-Where:
-  --workdir <job work dir>                       Gobblin's base work directory: if not set, taken from ${GOBBLIN_WORK_DIR}
-  --jars <comma-separated list of job jars>      Job jar(s): if not set, /Users/ynli/workspace/gobblin-github/lib is examined
-  --conf <directory of job configuration files>  Directory of job configuration files: if not set, taken from 
-  --help                                         Display this help and exit
-```
 
 To start the Gobblin standalone daemon, run the following command:
 ```
@@ -120,28 +120,28 @@ A mapper in a Gobblin MapReduce job follows the step below to run tasks assigned
 
 Hadoop MapReduce Deployment <a name="Hadoop-MapReduce-Deployment"></a>
 --------------------
-Gobblin out-of-the-box supports running individual Gobblin jobs on Hadoop MapReduce, using the script `bin/gobblin-mapreduce.sh`. It is assumed that you already have Hadoop (both MapReduce and HDFS) setup and running somewhere. Before launching any Gobblin jobs on Hadoop MapReduce, check the Gobblin system configuration file located at `conf/gobblin-mapreduce.properties` for property `fs.uri`, which defines the file system URI used. The default value is `file:///`, which points to the local file system. Change it to the right value depending on your Hadoop/HDFS setup. For example, if you have HDFS setup somwhere on port 9000, then set the property as follows:
+Gobblin out-of-the-box ships with a script for launching a Gobblin job on Hadoop MapReduce, found at `bin/gobblin-mapreduce.sh`. Below is the usage of this launch script:
+
+```
+Usage: gobblin-mapreduce.sh [OPTION] --conf <job configuration file>
+Where OPTION can be:
+  --jt <job tracker / resource manager URL>      Job submission URL: if not set, taken from ${HADOOP_HOME}/conf
+  --fs <file system URL>                         Target file system: if not set, taken from ${HADOOP_HOME}/conf
+  --jars <comma-separated list of job jars>      Job jar(s): if not set, /Users/ynli/workspace/gobblin-github/lib is examined
+  --workdir <job work dir>                       Gobblin's base work directory: if not set, taken from ${GOBBLIN_WORK_DIR}
+  --help                                         Display this help and exit
+```
+
+It is assumed that you already have Hadoop (both MapReduce and HDFS) setup and running somewhere. Before launching any Gobblin jobs on Hadoop MapReduce, check the Gobblin system configuration file located at `conf/gobblin-mapreduce.properties` for property `fs.uri`, which defines the file system URI used. The default value is `hdfs://localhost:8020`, which points to the local file system. Change it to the right value depending on your Hadoop/HDFS setup. For example, if you have HDFS setup somwhere on port 9000, then set the property as follows:
 
 ```
 fs.uri=hdfs://<namenode host name>:9000/
 ```
 
-All job data and persisted job/task states will be written to the specified file system. Before launching any jobs, make sure the environment variable `HADOOP_BIN_DIR` is set to point to the `bin` directory under the Hadoop installation directory, and the environment variable `GOBBLIN_WORK_DIR` is set to point to the working directory of Gobblin. Note that the Gobblin working directory will be created on the file system specified above. Below is a summary of the environment variables that need to be set for deployment on Hadoop MapReduce:
+All job data and persisted job/task states will be written to the specified file system. Before launching any jobs, make sure the environment variable `HADOOP_BIN_DIR` is set to point to the `bin` directory under the Hadoop installation directory. Similarly to the standalone deployment, the Hadoop MapReduce deployment also needs a working directory, which can be specified using the command-line option `--workdir` of `bin/gobblin-mapreduce.sh` or the environment variable `GOBBLIN_WORK_DIR`. Note that the Gobblin working directory will be created on the file system specified above. Below is a summary of the environment variables that need to be set for deployment on Hadoop MapReduce:
 
 * `GOBBLIN_WORK_DIR`: this variable defines the working directory for Gobblin to operate.
 * `HADOOP_BIN_DIR`: this variable defines the path to the `bin` directory under the Hadoop installation directory.
-
-To launch a Gobblin job on Hadoop MapReduce, run the following command. The logs are located under the `gobblin-dist/logs` directory.
-
-```
-bin/gobblin-mapreduce.sh <job tracker URL> <file system URL> <job configuration file>
-```
-
-For example, if you have Hadoop and HDFS setup somewhere on port 9001 and 9000, respectively, then the command should look like:
-
-```
-bin/gobblin-mapreduce.sh <job tracker host name>:9001 hdfs://<namenode host name>:9000/ <job configuration file>
-```
 
 This setup will have the minimum set of jars Gobblin needs to run the job added to the Hadoop `DistributedCache` for use in the mappers. If a job has additional jars needed for task executions (in the mappers), those jars can also be included by using the following job configuration property in the job configuration file:
 
