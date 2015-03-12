@@ -31,13 +31,13 @@ Each `LocalJobLauncher` starts and manages a few components for executing tasks 
 Standalone Deployment <a name="Standalone-Deployment"></a>
 --------------------
 
-Gobblin ships with a script for starting and stopping the standalone Gobblin daemon on a single node, found at `bin/gobblin-standalone.sh`. Below is the usage of this launch script:
+Gobblin ships with a script `bin/gobblin-standalone.sh` for starting and stopping the standalone Gobblin daemon on a single node. Below is the usage of this launch script:
 
 ```
 gobblin-standalone.sh <start | status | restart | stop> [OPTION]
 Where:
   --workdir <job work dir>                       Gobblin's base work directory: if not set, taken from ${GOBBLIN_WORK_DIR}
-  --jars <comma-separated list of job jars>      Job jar(s): if not set, /Users/ynli/workspace/gobblin-github/lib is examined
+  --jars <comma-separated list of job jars>      Job jar(s): if not set, lib is examined
   --conf <directory of job configuration files>  Directory of job configuration files: if not set, taken from 
   --help                                         Display this help and exit
 ```
@@ -90,6 +90,8 @@ To stop the running Gobblin standalone daemon, run the following command:
 bin/gobblin-standalone.sh stop
 ```
 
+If there are any additional jars that any jobs depend on, the jars can be added to the classpath using the `--jars` option.
+
 The script also supports checking the status of the running daemon process using the `bin/gobblin-standalone.sh status` command.
 
 Hadoop MapReduce Architecture <a name="Hadoop-MapReduce-Architecture"></a>
@@ -120,7 +122,7 @@ A mapper in a Gobblin MapReduce job follows the step below to run tasks assigned
 
 Hadoop MapReduce Deployment <a name="Hadoop-MapReduce-Deployment"></a>
 --------------------
-Gobblin out-of-the-box ships with a script for launching a Gobblin job on Hadoop MapReduce, found at `bin/gobblin-mapreduce.sh`. Below is the usage of this launch script:
+Gobblin out-of-the-box ships with a script `bin/gobblin-mapreduce.sh` for launching a Gobblin job on Hadoop MapReduce. Below is the usage of this launch script:
 
 ```
 Usage: gobblin-mapreduce.sh [OPTION] --conf <job configuration file>
