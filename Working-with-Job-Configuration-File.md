@@ -65,3 +65,7 @@ The Gobblin job scheduler in the standalone deployment monitors any changes to t
 Run Once Jobs
 --------------------
 Some Gobblin jobs may only need to be run once. A job without a cron schedule in the job configuration is considered a run-once job and will not be scheduled but run immediately after being loaded. A job with a cron schedule but also the properties `job.runonce=true` specified in the job configuration is also treated as a run-once job but will only be run the first time the cron schedule is triggered.
+
+Disabled Jobs
+--------------------
+A Gobblin job can be disabled by setting the property `job.disabled` to `true`. A disabled job will not be loaded nor scheduled to run.
