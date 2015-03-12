@@ -6,7 +6,7 @@ Table of Contents
 * [Adding a Cron Schedule](#adding-a-cron-schedule)
 * [Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
 * [Adding or Changing Job Configuration Files to a Standalone Instance](#adding-or-changing-job-configuration-files-to-a-standalone-instance)
-* [Run Once Job](#run-once-job)
+* [Run Once Jobs](#run-once-jobs)
 
 Job Configuration Basics
 --------------------
