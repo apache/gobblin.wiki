@@ -2,7 +2,7 @@
 * [Getting Started](Getting Started) 
 * [Architecture](Gobblin-Architecture)
 * User Guide
-  * [Creating a New Job Configuration](Creating a New Job Configuration)
+  * [Working with Job Configuration Files](Working-with-Job-Configuration-Files)
   * [Deployment](Gobblin Deployment)
   * [Compaction](Compaction)
   * [Configuration Glossary](Configuration Properties Glossary)
