@@ -9,20 +9,23 @@ A Job configuration file typically include the following properties. For a compl
 * `job.name`: job name.
 * `job.group`: the group the job belongs to.
 * `source.class`: the `Source` class the job uses.
-* `converter.classes`: a comma-separated list of `Converter` classes to use in the job. This property is optional as a job can have an empty list of converters.
+* `converter.classes`: a comma-separated list of `Converter` classes to use in the job. This property is optional.
 * `qualitychecker.task.policies`: a comma-separated list of task-level `QualityChecker`s. This property is optional.
-* `qualitychecker.task.policy.types`: a comma-separated list of `QualityChecker` types corresponding to `qualitychecker.task.policies`.
-*
-
-Gobblin uses a hierarchical structure for job configuration files. 
+* `qualitychecker.task.policy.types`: a comma-separated list of task-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.task.policies`. The number of types specified should be the same as the number of `QualityChecker`s specified in `qualitychecker.task.policies`. This property is optional, but must be set if `qualitychecker.task.policies` is set.
+* `qualitychecker.row.policies`: a comma-separated list of row-level `QualityChecker`s. This property is optional.
+* `qualitychecker.row.policy.types`: a comma-separated list of row-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.row.policies`. The number of types specified should be the same as the number of `QualityChecker`s specified in `qualitychecker.row.policies`. This property is optional, but must be set if `qualitychecker.row.policies` is set.
 
 Adding a Cron Schedule
 --------------------
-Gobblin ships with a job scheduler backed by a [Quartz](http://quartz-scheduler.org/) scheduler. 
+Gobblin ships with a job scheduler backed by a [Quartz](http://quartz-scheduler.org/) scheduler and supports Quartz's [cron triggers](http://quartz-scheduler.org/generated/2.2.1/html/qs-all/#page/Quartz_Scheduler_Documentation_Set%2Fco_ins_starting_sample_app.html%23). A job that's to be scheduled should have a cron schedule defined using the property `job.schedule`. Here is an example cron schedule that triggers every two minutes:
+
+```
+job.schedule=0 0/2 * * * ?
+```
 
 Hierarchical Structure of Job Configuration Files
 --------------------
-
+Gobblin uses a hierarchical structure to organize job configuration files. 
 
 Adding New Job Configuration Files to a Standalone Instance
 --------------------
