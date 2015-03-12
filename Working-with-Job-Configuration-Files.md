@@ -13,7 +13,7 @@ Job Configuration Basics
 --------------------
 A Job configuration file is a text file with extension `.pull` or `.job` that defines the job properties that can be loaded into a Java [Properties](http://docs.oracle.com/javase/7/docs/api/java/util/Properties.html) object. Gobblin uses [commons-configuration](http://commons.apache.org/proper/commons-configuration/) to allow variable substitutions in job configuration files. You can find some example Gobblin job configuration files [here](https://github.com/linkedin/gobblin/tree/master/gobblin-core/src/main/resources). 
 
-A Job configuration file typically include the following properties. For a complete reference of all configuration properties supported by Gobblin, please refer to [Configuratio Propertie Glossary](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary).
+A Job configuration file typically include the following properties, in additional to any mandatory configuration properties required by the custom [Gobblin Constructs](https://github.com/linkedin/gobblin/wiki/Gobblin-Architecture#gobblin-constructs) classes. For a complete reference of all configuration properties supported by Gobblin, please refer to [Configuratio Propertie Glossary](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary).
 
 * `job.name`: job name.
 * `job.group`: the group the job belongs to.
