@@ -5,7 +5,7 @@ Table of Contents
 * [Job Configuration Basics](#job-configuration-basics)
 * [Adding a Cron Schedule](#adding-a-cron-schedule)
 * [Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
-* [Adding or Changing Job Configuration Files to a Standalone Instance](adding-or-changing-job-configuration-files-to-a-standalone-instance)
+* [Adding or Changing Job Configuration Files to a Standalone Instance](#adding-or-changing-job-configuration-files-to-a-standalone-instance)
 
 Job Configuration Basics
 --------------------
