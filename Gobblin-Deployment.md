@@ -10,7 +10,7 @@ Deployment Overview <a name="Standalone-Overview"></a>
 --------------------
 One important feature of Gobblin is that it can be run on different platforms. Currently, Gobblin can run in standalone mode (which runs on a single machine), and on Hadoop MapReduce mode (which runs on a Hadoop cluster, both Hadoop 1.x and Hadoop 2.x are supported). This page summarizes the different deployment modes of Gobblin. It is important to understand the architecture of Gobblin in a specific deployment mode, so this page also describes the architecture of each deployment mode.  
 
-Gobblin supports Java 6 and up, and can run on either Hadoop 1.x or Hadoop 2.x. By default, Gobblin will build against Hadoop 1.x, in order to build against Hadoop 2.x, run `./gradlew -PuseHadoop2 clean build`. More information on how to build Gobblin can be found [here](https://github.com/linkedin/gobblin/blob/master/README.md).
+Gobblin supports Java 6 and up, and can run on either Hadoop 1.x or Hadoop 2.x. By default, Gobblin will build against Hadoop 1.x, in order to build against Hadoop 2.x, run `./gradlew -PuseHadoop2 clean build`. More information on how to build Gobblin can be found [here](https://github.com/linkedin/gobblin/blob/master/README.md). All directories/paths referred below are relative to `gobblin-dist`.
 
 Standalone Architecture <a name="Standalone-Architecture"></a>
 --------------------
@@ -68,9 +68,9 @@ To start the Gobblin standalone daemon, run the following command:
 ```
 bin/gobblin-standalone.sh start [OPTION]
 ```
-After the Gobblin standalone daemon is started, the logs can be found under `gobblin-dist/logs`. Gobblin uses [SLF4J](http://www.slf4j.org/) and the [slf4j-log4j12](http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12) binding for logging. The [log4j](http://logging.apache.org/log4j/1.2/) configuration can be found at `gobblin-dist/conf/log4j-standalone.xml`.
+After the Gobblin standalone daemon is started, the logs can be found under `logs`. Gobblin uses [SLF4J](http://www.slf4j.org/) and the [slf4j-log4j12](http://mvnrepository.com/artifact/org.slf4j/slf4j-log4j12) binding for logging. The [log4j](http://logging.apache.org/log4j/1.2/) configuration can be found at `conf/log4j-standalone.xml`.
 
-By default, the Gobblin standalone daemon uses the following JVM settings. Change the settings in `gobblin-dist/conf/gobblin-standalone.sh` if necessary for your deployment.
+By default, the Gobblin standalone daemon uses the following JVM settings. Change the settings in `bin/gobblin-standalone.sh` if necessary for your deployment.
 
 ```
 -Xmx2g -Xms1g
