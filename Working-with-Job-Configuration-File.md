@@ -29,7 +29,7 @@ It is often the case that a Gobblin instance runs many jobs and manage the job c
 * Job configuration files can be grouped by the job groups they belong to and put into different subdirectories under the root job configuration file directory.
 * Common job properties shared among multiple jobs can be extracted out to a common properties file that will be applied into the job configurations of the jobs. 
 
-Gobblin supports the above features using a hierarchical structure to organize job configuration files under the root job configuration file directory. The basic idea is that there can be arbitrarily deep nesting of subdirectories under the root job configuration directory. Each directory regardless how deep it is can have a single `.properties` file storing common properties that will be included when loading the job configuration files under the same directory or any subdirectories. Below is an example directory structure.
+Gobblin supports the above features using a hierarchical structure to organize job configuration files under the root job configuration file directory. The basic idea is that there can be arbitrarily deep nesting of subdirectories under the root job configuration file directory. Each directory regardless how deep it is can have a single `.properties` file storing common properties that will be included when loading the job configuration files under the same directory or in any subdirectories. Below is an example directory structure.
 
 ```
 root_job_config_dir/
