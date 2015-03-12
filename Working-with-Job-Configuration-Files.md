@@ -3,9 +3,9 @@ Author: ynli
 Table of Contents
 --------------------
 * [Job Configuration Basics](#job-configuration-basics)
-* [Adding a Cron Schedule](#adding-a-cron-schedule)
 * [Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
 * [Adding or Changing Job Configuration Files](#adding-or-changing-job-configuration-files)
+* [Scheduled Jobs](#scheduled-jobs)
 * [Run Once Jobs](#run-once-jobs)
 * [Disabled Jobs](#disabled-jobs)
 
@@ -23,14 +23,6 @@ A Job configuration file typically include the following properties, in addition
 * `qualitychecker.task.policy.types`: a comma-separated list of task-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.task.policies`. The number of types specified must be the same as the number of `QualityChecker`s specified in `qualitychecker.task.policies`. This property is optional, but must be set if `qualitychecker.task.policies` is set.
 * `qualitychecker.row.policies`: a comma-separated list of row-level `QualityChecker`s. This property is optional.
 * `qualitychecker.row.policy.types`: a comma-separated list of row-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.row.policies`. The number of types specified must be the same as the number of `QualityChecker`s specified in `qualitychecker.row.policies`. This property is optional, but must be set if `qualitychecker.row.policies` is set.
-
-Adding a Cron Schedule
---------------------
-Gobblin ships with a job scheduler backed by a [Quartz](http://quartz-scheduler.org/) scheduler and supports Quartz's [cron triggers](http://quartz-scheduler.org/generated/2.2.1/html/qs-all/#page/Quartz_Scheduler_Documentation_Set%2Fco_ins_starting_sample_app.html%23). A job that's to be scheduled should have a cron schedule defined using the property `job.schedule`. Here is an example cron schedule that triggers every two minutes:
-
-```
-job.schedule=0 0/2 * * * ?
-```
 
 Hierarchical Structure of Job Configuration Files
 --------------------
@@ -62,6 +54,14 @@ In this example, `common.properties` will be included when loading `foo1.job`, `
 Adding or Changing Job Configuration Files
 --------------------
 The Gobblin job scheduler in the standalone deployment monitors any changes to the job configuration file directory and reloads any new or updated job configuration files when detected. This allows adding new job configuration files or making changes to existing ones without bringing down the standalone instance. 
+
+Scheduled Jobs
+--------------------
+Gobblin ships with a job scheduler backed by a [Quartz](http://quartz-scheduler.org/) scheduler and supports Quartz's [cron triggers](http://quartz-scheduler.org/generated/2.2.1/html/qs-all/#page/Quartz_Scheduler_Documentation_Set%2Fco_ins_starting_sample_app.html%23). A job that's to be scheduled should have a cron schedule defined using the property `job.schedule`. Here is an example cron schedule that triggers every two minutes:
+
+```
+job.schedule=0 0/2 * * * ?
+```
 
 Run Once Jobs
 --------------------
