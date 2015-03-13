@@ -492,7 +492,7 @@ None
 No
 #### source.conn.host 
 ###### Description
-The host URL to connect to.
+The name of the host to connect to.
 ###### Default Value
 None
 ###### Required
