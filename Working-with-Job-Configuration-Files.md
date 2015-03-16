@@ -15,18 +15,13 @@ Job Configuration Basics
 --------------------
 A Job configuration file is a text file with extension `.pull` or `.job` that defines the job properties that can be loaded into a Java [Properties](http://docs.oracle.com/javase/7/docs/api/java/util/Properties.html) object. Gobblin uses [commons-configuration](http://commons.apache.org/proper/commons-configuration/) to allow variable substitutions in job configuration files. You can find some example Gobblin job configuration files [here](https://github.com/linkedin/gobblin/tree/master/gobblin-core/src/main/resources). 
 
-_Ying: Just curiosity, why do we need to have two types of job configuration files (`.pull` or `.job`), since they are basically the same thing?_
-
 A Job configuration file typically include the following properties, in additional to any mandatory configuration properties required by the custom [Gobblin Constructs](https://github.com/linkedin/gobblin/wiki/Gobblin-Architecture#gobblin-constructs) classes. For a complete reference of all configuration properties supported by Gobblin, please refer to [Configuratio Propertie Glossary](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary).
 
 * `job.name`: job name.
 * `job.group`: the group the job belongs to.
 * `source.class`: the `Source` class the job uses.
 * `converter.classes`: a comma-separated list of `Converter` classes to use in the job. This property is optional.
-* `qualitychecker.task.policies`: a comma-separated list of task-level `QualityChecker`s. This property is optional.
-* `qualitychecker.task.policy.types`: a comma-separated list of task-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.task.policies`. The number of types specified must be the same as the number of `QualityChecker`s specified in `qualitychecker.task.policies`. This property is optional, but must be set if `qualitychecker.task.policies` is set.
-* `qualitychecker.row.policies`: a comma-separated list of row-level `QualityChecker`s. This property is optional.
-* `qualitychecker.row.policy.types`: a comma-separated list of row-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.row.policies`. The number of types specified must be the same as the number of `QualityChecker`s specified in `qualitychecker.row.policies`. This property is optional, but must be set if `qualitychecker.row.policies` is set.
+* Quality checker related configuration properties: please refer to [Quality Checker Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) for configuration properties related to quality checkers. 
 
 _Ying: Can we combine the quality checker properties together? Since [Quality-Checker-Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) has a section talking about the quality check properties, maybe it is better if we just cite the link here?_
 
