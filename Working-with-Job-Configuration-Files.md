@@ -26,7 +26,7 @@ A Job configuration file typically include the following properties, in addition
 * `qualitychecker.row.policies`: a comma-separated list of row-level `QualityChecker`s. This property is optional.
 * `qualitychecker.row.policy.types`: a comma-separated list of row-level `QualityChecker` types (`MANDATORY` or `OPTIONAL`) corresponding to `qualitychecker.row.policies`. The number of types specified must be the same as the number of `QualityChecker`s specified in `qualitychecker.row.policies`. This property is optional, but must be set if `qualitychecker.row.policies` is set.
 
-**Ying: Can we combine the quality checker properties together? Since [Quality-Checker-Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) has a section talking about the quality check properties, maybe it is better if we just cite the link here?**
+_Ying: Can we combine the quality checker properties together? Since [Quality-Checker-Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) has a section talking about the quality check properties, maybe it is better if we just cite the link here?_
 
 Hierarchical Structure of Job Configuration Files
 --------------------
