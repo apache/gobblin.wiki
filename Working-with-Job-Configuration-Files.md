@@ -1,7 +1,3 @@
-Author: Yinan
-
-Reviewer: Ying
-
 Table of Contents
 --------------------
 * [Job Configuration Basics](#job-configuration-basics)
