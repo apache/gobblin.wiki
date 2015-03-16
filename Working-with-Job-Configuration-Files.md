@@ -21,9 +21,7 @@ A Job configuration file typically include the following properties, in addition
 * `job.group`: the group the job belongs to.
 * `source.class`: the `Source` class the job uses.
 * `converter.classes`: a comma-separated list of `Converter` classes to use in the job. This property is optional.
-* Quality checker related configuration properties: please refer to [Quality Checker Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) for configuration properties related to quality checkers. 
-
-_Ying: Can we combine the quality checker properties together? Since [Quality-Checker-Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) has a section talking about the quality check properties, maybe it is better if we just cite the link here?_
+* Quality checker related configuration properties: a Gobblin job typically has both row-level and task-level quality checkers specified. Please refer to [Quality Checker Properties](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary#Quality-Checker-Properties) for configuration properties related to quality checkers. 
 
 Hierarchical Structure of Job Configuration Files
 --------------------
