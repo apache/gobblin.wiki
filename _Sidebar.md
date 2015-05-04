@@ -5,6 +5,7 @@
   * [Working with Job Configuration Files](Working-with-Job-Configuration-Files)
   * [Deployment](Gobblin Deployment)
   * [Compaction](Compaction)
+  * [Watermarks] (Watermarks)
   * [Configuration Glossary](Configuration Properties Glossary)
   * [Monitoring](Monitoring)
   * [Troubleshooting](Troubleshooting)
