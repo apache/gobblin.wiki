@@ -14,6 +14,7 @@ The coding style is consistent with most of the open source projects with the fo
 
 1. Import statement
     * Do not use 'star' imports, e.g. import java.io.*;
+    * Import order: java, org, com, gobblin.
 
 1. Indentation
     * Two spaces should be used as the unit of indentation;
