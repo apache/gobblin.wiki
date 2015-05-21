@@ -4,7 +4,7 @@ Table of Contents
 * [Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
 * [Adding or Changing Job Configuration Files](#adding-or-changing-job-configuration-files)
 * [Scheduled Jobs](#scheduled-jobs)
-* [Run Once Jobs](#run-once-jobs)
+* [One Time Jobs](#one-time-jobs)
 * [Disabled Jobs](#disabled-jobs)
 
 Job Configuration Basics
@@ -64,7 +64,7 @@ Gobblin ships with a job scheduler backed by a [Quartz](http://quartz-scheduler.
 job.schedule=0 0/2 * * * ?
 ```
 
-Run Once Jobs
+One Time Jobs
 --------------------
 Some Gobblin jobs may only need to be run once. A job without a cron schedule in the job configuration is considered a run-once job and will not be scheduled but run immediately after being loaded. A job with a cron schedule but also the properties `job.runonce=true` specified in the job configuration is also treated as a run-once job and will only be run the first time the cron schedule is triggered.
 
