@@ -46,6 +46,17 @@ root_job_config_dir/
 
 In this example, `common.properties` will be included when loading `foo1.job`, `foo2.job`, `bar1.job`, `bar2.job`, `baz1.pull`, and `baz2.pull`. `foo.properties` will be included when loading `foo1.job` and `foo2.job` and properties set here are considered more special and will overwrite the same properties defined in `common.properties`. Similarly, `bar.properties` will be included when loading `bar1.job` and `bar2.job`, as well as `baz1.pull` and `baz2.pull`. `baz.properties` will be included when loading `baz1.pull` and `baz2.pull` and will overwrite the same properties defined in `bar.properties` and `common.properties`.
 
+Password Encryption
+--------------------
+To avoid storing passwords in configuration files in plain text, Gobblin supports encryption of the password configuration properties. All such properties can be encrypted (and decrypted) using a master password. The master password is stored in a file available at runtime. The file can be on a local file system or HDFS and has restricted access.
+
+The URI of the master password file is controlled by the configuration option `encrypt.key.loc` .
+
+Encrypted passwords can be generated using the `CLIPasswordEncryptor` tool.
+
+    gradle assemble
+    java -jar build/gobblin-utility/libs/gobblin-cli-password-encryptor.jar
+
 Adding or Changing Job Configuration Files
 --------------------
 The Gobblin job scheduler in the standalone deployment monitors any changes to the job configuration file directory and reloads any new or updated job configuration files when detected. This allows adding new job configuration files or making changes to existing ones without bringing down the standalone instance. Currently, the following types of changes are monitored and supported:
