@@ -2,6 +2,7 @@ Table of Contents
 --------------------
 * [Job Configuration Basics](#job-configuration-basics)
 * [Hierarchical Structure of Job Configuration Files](#hierarchical-structure-of-job-configuration-files)
+* [Password Encryption](#password-encryption)
 * [Adding or Changing Job Configuration Files](#adding-or-changing-job-configuration-files)
 * [Scheduled Jobs](#scheduled-jobs)
 * [One Time Jobs](#one-time-jobs)
