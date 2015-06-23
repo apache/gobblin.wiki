@@ -55,8 +55,11 @@ The URI of the master password file is controlled by the configuration option `e
 
 Encrypted passwords can be generated using the `CLIPasswordEncryptor` tool.
 
-    gradle assemble
-    java -jar build/gobblin-utility/libs/gobblin-cli-password-encryptor.jar
+    $ gradle assemble
+    $ cd build/gobblin-utility/distributions/
+    $ tar -zxf gobblin-utility.tar.gz
+    $ bin/gobblin_password_encryptor.sh -m Hello -p Bye
+    ENC(ehr/jfG8Z418Bq9b8ZYzmA==)
 
 Adding or Changing Job Configuration Files
 --------------------
