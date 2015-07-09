@@ -52,15 +52,26 @@ Password Encryption
 To avoid storing passwords in configuration files in plain text, Gobblin supports encryption of the password configuration properties. All such properties can be encrypted (and decrypted) using a master password. The master password is stored in a file available at runtime. The file can be on a local file system or HDFS and has restricted access.
 
 The URI of the master password file is controlled by the configuration option `encrypt.key.loc` . By default, Gobblin will use [org.jasypt.util.password.BasicPasswordEncryptor](http://www.jasypt.org/api/jasypt/1.8/org/jasypt/util/password/BasicPasswordEncryptor.html). If you have installed the [JCE Unlimited Strength Policy](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html), you can set
-`encrypt.use.strong.encryptor=true` which will configure Gobblin to use [org.jasypt.util.password.StrongPasswordEncryptor](http://www.jasypt.org/api/jasypt/1.8/org/jasypt/util/password/StrongPasswordEncryptor.html) 
+`encrypt.use.strong.encryptor=true` which will configure Gobblin to use [org.jasypt.util.password.StrongPasswordEncryptor](http://www.jasypt.org/api/jasypt/1.8/org/jasypt/util/password/StrongPasswordEncryptor.html).
 
 Encrypted passwords can be generated using the `CLIPasswordEncryptor` tool.
 
-    $ gradle assemble
+    $ gradle :gobblin-utility:assemble
     $ cd build/gobblin-utility/distributions/
     $ tar -zxf gobblin-utility.tar.gz
+    $ bin/gobblin_password_encryptor.sh 
+      usage:
+       -f <master password file>   file that contains the master password used
+                                   to encrypt the plain password
+       -h                          print this message
+       -m <master password>        master password used to encrypt the plain
+                                   password
+       -p <plain password>         plain password to be encrypted
+       -s                          use strong encryptor
     $ bin/gobblin_password_encryptor.sh -m Hello -p Bye
-    ENC(ehr/jfG8Z418Bq9b8ZYzmA==)
+    ENC(AQWoQ2Ybe8KXDXwPOA1Ziw==)
+
+If you are extending Gobblin and you want some you configurations (e.g. the ones containing credentials) to support encryption, you can use `gobblin.password.PasswordManager.getInstance(State)`, `gobblin.password.PasswordManager.getInstance(Properties)`, or `gobblin.password.PasswordManager.getInstance(Path)` to get an instance of `PasswordManager`. You can then use `gobblin.password.PasswordManager.readPassword(String)` which will transparently decrypt the value if needed, i.e. if it is in the form `ENC(...)`.
 
 Adding or Changing Job Configuration Files
 --------------------
