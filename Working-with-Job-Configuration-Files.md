@@ -71,7 +71,7 @@ Encrypted passwords can be generated using the `CLIPasswordEncryptor` tool.
     $ bin/gobblin_password_encryptor.sh -m Hello -p Bye
     ENC(AQWoQ2Ybe8KXDXwPOA1Ziw==)
 
-If you are extending Gobblin and you want some you configurations (e.g. the ones containing credentials) to support encryption, you can use `gobblin.password.PasswordManager.getInstance(State)`, `gobblin.password.PasswordManager.getInstance(Properties)`, or `gobblin.password.PasswordManager.getInstance(Path)` to get an instance of `PasswordManager`. You can then use `gobblin.password.PasswordManager.readPassword(String)` which will transparently decrypt the value if needed, i.e. if it is in the form `ENC(...)`.
+If you are extending Gobblin and you want some of your configurations (e.g. the ones containing credentials) to support encryption, you can use `gobblin.password.PasswordManager.getInstance()` methods to get an instance of `PasswordManager`. You can then use `PasswordManager.readPassword(String)` which will transparently decrypt the value if needed, i.e. if it is in the form `ENC(...)`.
 
 Adding or Changing Job Configuration Files
 --------------------
