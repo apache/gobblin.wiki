@@ -14,6 +14,7 @@
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
   * [Code Style Guide](CodingStyle)
+  * [IDE setup](IDE-setup)
   * [Monitoring Design](Monitoring-Design)
 * Project
   * [Feature List](Feature List)
