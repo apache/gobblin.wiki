@@ -7,4 +7,4 @@ Our experiences and challenges motivated us to build _Gobblin_. Gobblin is a uni
 You can find a lot of useful resources in our wiki pages, including [how to get started](https://github.com/linkedin/gobblin/wiki/Getting%20Started), [architecture overview](https://github.com/linkedin/gobblin/wiki/Gobblin-Architecture),
 [user guide](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment), [developer guide](https://github.com/linkedin/gobblin/wiki/Customization%20for%20New%20Source), and [project related information](https://github.com/linkedin/gobblin/wiki/Feature%20List). We also provide a discussion group: [Google Gobblin-Users Group](https://groups.google.com/forum/#!forum/gobblin-users). Please feel free to post any questions or comments.
 
-
+For a detailed overview, please take a look at the [VLDB 2015 paper](http://www.vldb.org/pvldb/vol8/p1764-qiao.pdf).
