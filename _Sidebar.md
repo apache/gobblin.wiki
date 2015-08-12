@@ -10,6 +10,8 @@
   * [Monitoring](Monitoring)
   * [Troubleshooting](Troubleshooting)
   * [FAQs] (FAQs)
+* Case Study
+  * Kafka-HDFS ingestion
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
