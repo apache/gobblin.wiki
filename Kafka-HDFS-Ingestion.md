@@ -13,7 +13,7 @@ Gobblin currently provides two concrete implementations: [`KafkaSimpleSource`](h
 
 ### Writer and Publisher
 
-For Writer and Publisher, one may use the AvroHdfsDataWriter and the BaseDataPublisher, similar as the [Wikipedia example job](https://github.com/linkedin/gobblin/wiki/Getting%20Started). They will publish the records pulled in each task to a different folder as Avro files. Gobblin also has an AvroHdfsTimePartitionedWriter and a TimePartitionedDataPublisher. They publish records based on timestamp of the records, which means records pulled in the same task may be published to different folders, and records pulled in different tasks may be published to the same folder.
+For Writer and Publisher, one may use the `AvroHdfsDataWriter` and the `BaseDataPublisher`, similar as the [Wikipedia example job](https://github.com/linkedin/gobblin/wiki/Getting%20Started). They will publish the records pulled in each task to a different folder as Avro files. Gobblin also has an [`AvroHdfsTimePartitionedWriter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/writer/AvroHdfsTimePartitionedWriter.java) and a [`TimePartitionedDataPublisher`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/publisher/TimePartitionedDataPublisher.java). They publish records based on timestamp of the records, which means records pulled in the same task may be published to different folders, and records pulled in different tasks may be published to the same folder.
 
 ## Job Config Properties
 
