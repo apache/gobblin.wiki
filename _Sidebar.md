@@ -11,7 +11,7 @@
   * [Troubleshooting](Troubleshooting)
   * [FAQs] (FAQs)
 * Case Study
-  * Kafka-HDFS ingestion
+  * [Kafka-HDFS Ingestion](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
