@@ -13,6 +13,7 @@
 * Case Study
   * [Kafka-HDFS Ingestion](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion)
 * [Gobblin Metrics](Gobblin Metrics)
+  * [Gobblin Metrics Architecture](Gobblin Metrics Architecture)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
