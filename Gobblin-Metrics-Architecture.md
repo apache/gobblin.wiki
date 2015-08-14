@@ -1,1 +1,1 @@
-[](https://github.com/linkedin/gobblin/wiki/images/Gobblin-Metrics-Architecture.png)
+![Gobblin Metrics Architecture Diagram](https://raw.githubusercontent.com/wiki/linkedin/gobblin/images/Gobblin-Metrics-Architecture.png)
