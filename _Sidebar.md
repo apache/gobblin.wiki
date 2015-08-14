@@ -12,7 +12,8 @@
   * [FAQs] (FAQs)
 * Case Study
   * [Kafka-HDFS Ingestion](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion)
-* [Gobblin Metrics](Gobblin Metrics)
+* Gobblin Metrics
+  * [Quick Start](Gobblin Metrics)
   * [Existing Reporters](Existing Reporters)
   * [Gobblin Metrics Architecture](Gobblin Metrics Architecture)
   * [Implementing New Reporters](Implementing New Reporters)
