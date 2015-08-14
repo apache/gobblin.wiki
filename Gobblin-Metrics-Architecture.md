@@ -1,0 +1,1 @@
+[](https://github.com/linkedin/gobblin/wiki/images/Gobblin-Metrics-Architecture.png)
