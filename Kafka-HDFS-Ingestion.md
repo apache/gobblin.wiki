@@ -79,3 +79,40 @@ extract.limit.time.limit.timeunit=minutes
 
 ## Launch Job
 Launching the job in standalone mode involves similar steps as the Wikipedia example job. The job can also be launched in MR mode. See [deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) for more details.
+
+## Metrics and Events
+### Task Level Metrics
+Task level metrics can be created in `Extractor`, `Converter` and `Writer` by extending [`InstrumentedExtractor`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/instrumented/extractor/InstrumentedExtractor.java), [`InstrumentedConverter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/instrumented/converter/InstrumentedConverter.java) and [`InstrumentedDataWriter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/instrumented/writer/InstrumentedDataWriter.java).
+
+For example, `KafkaExtractor` extends `InstrumentedExtractor`. So you can do the following in subclasses of `KafkaExtractor`:
+
+```
+Counter decodingErrorCounter = this.getMetricContext().counter("num.of.decoding.errors");
+decodingErrorCounter.inc();
+```
+
+Besides Counter, Meter and Histogram are also supported.
+
+###Task Level Events
+Task level events can be submitted by creating an [`EventSubmitter`](https://github.com/linkedin/gobblin/blob/master/gobblin-metrics/src/main/java/gobblin/metrics/event/EventSubmitter.java) instance and using `EventSubmitter.submit()` or `EventSubmitter.getTimingEvent()`.
+
+###Job Level Metrics 
+
+To create job level metrics, one may extend [`AbstractJobLauncher`](https://github.com/linkedin/gobblin/blob/master/gobblin-runtime/src/main/java/gobblin/runtime/AbstractJobLauncher.java) and create metrics there. For example:
+
+```
+Optional<JobMetrics> jobMetrics = this.jobContext.getJobMetricsOptional();
+if (!jobMetrics.isPresent()) {
+  LOG.warn("job metrics is absent");
+  return;
+}
+Counter recordsWrittenCounter = jobMetrics.get().getCounter("job.records.written");
+recordsWrittenCounter.inc(value);
+```
+
+Job level metrics are often aggregations of task level metrics, such as the `job.records.written` counter above. Since `AbstractJobLauncher` doesn't have access to task-level metrics, one should set these counters in `TaskState`s, and override `AbstractJobLauncher.postProcessTaskStates()` to aggregate them. For example, in `AvroHdfsTimePartitionedWriter.close()`, property `writer.records.written` is set for the `TaskState`. 
+
+###Job Level Events
+Job level events can be created by extending `AbstractJobLauncher` and use `this.eventSubmitter.submit()` or `this.eventSubmitter.getTimingEvent()`.
+
+For more details about metrics, events and reporting them, please see Gobblin Metrics section.
