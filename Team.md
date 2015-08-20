@@ -1,6 +1,7 @@
 _Current team members:_
 * [Chavdar Botev](https://www.linkedin.com/in/chavdarbotev/en)
 * [Henry Cai](https://www.linkedin.com/pub/henry-haiying-cai/0/246/792/en)
+* [Issac Buenrostro](https://www.linkedin.com/in/ibuenros)
 * [Kapil Surlaker](https://www.linkedin.com/in/kapilsurlaker/en)
 * [Lin Qiao](https://www.linkedin.com/pub/lin-qiao/4/48b/222/en)
 * [Min Tu](https://www.linkedin.com/pub/min-tu/15/643/787/en)
