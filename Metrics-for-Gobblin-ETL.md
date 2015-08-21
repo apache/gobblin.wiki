@@ -46,3 +46,45 @@ Data Writer Metrics
 * gobblin.writer.records.failed: meter for records failed to be written.
 * gobblin.writer.write.time: timer for writing each record.
 
+Runtime Events
+==============
+
+The Gobblin ETL runtime emits events marking its progress. All events have the following metadata:
+* jobName: Gobblin generated name for the job.
+* jobId: Gobblin generated id for the job.
+* clusterIdentifier: string identifier the cluster / host where the job was run. Obtained from resource manager, job tracker, or the name of the host.
+* taskId: Gobblin generated id for the task that generated the metric (if applicable).
+
+This is the list of events that are emitted by the Gobblin runtime:
+
+Job Progression Events
+----------------------
+
+* LockInUse: emitted if a job fails because it fails to get a lock.
+* WorkUnitsMissing: emitted if a job exits because source failed to get work units.
+* WorkUnitsEmpty: emitted if a job exits because there were no work units to process.
+* TasksSubmitted: emitted when tasks are submitted for execution. Metadata: tasksCount(number of tasks submitted).
+* TaskFailed: emitted when a task fails. Metadata: taskId(id of the failed task).
+* Job_Successful: emitted at the end of a successful job.
+* Job_Failed: emitted at the end of a failed job.
+
+Job Timing Events
+-----------------
+These events give information on timing on certain parts of the execution. Each timing event contains the following metadata:
+* startTime: timestamp when the timed processing started.
+* endTime: timestamp when the timed processing finished.
+* durationMillis: duration in milliseconds of the timed processing.
+* eventType: always "timingEvent" for timing events.
+
+The following timing events are emitted:
+* FullJobExecutionTimer: times the entire job execution.
+* WorkUnitsCreationTimer: times the creation of work units.
+* WorkUnitsPreparationTime: times the preparation of work units.
+* JobRunTimer: times the actual running of job (i.e. processing of all work units).
+* JobCommitTimer: times the committing of work units.
+* JobCleanupTimer: times the job cleanup.
+* JobLocalSetupTimer: times the setup of a local job.
+* JobMrStagingDataCleanTimer: times the deletion of staging directories from previous work units (MR mode).
+* JobMrDistributedCacheSetupTimer: times the setting up of distributed cache (MR mode).
+* JobMrSetupTimer: times the setup of the MR job (MR mode).
+* JobMrRunTimer: times the execution of the MR job (MR mode).
