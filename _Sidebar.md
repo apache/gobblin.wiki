@@ -15,6 +15,7 @@
 * Gobblin Metrics
   * [Quick Start](Gobblin Metrics)
   * [Existing Reporters](Existing Reporters)
+  * [Metrics for Gobblin ETL](Metrics for Gobblin ETL)
   * [Gobblin Metrics Architecture](Gobblin Metrics Architecture)
   * [Implementing New Reporters](Implementing New Reporters)
 * Developer Guide
