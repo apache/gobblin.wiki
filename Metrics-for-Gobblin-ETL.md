@@ -1,5 +1,27 @@
 Gobblin ETL comes equipped with instrumentation using [Gobblin Metrics](Gobblin Metrics), as well as end points to easily extend this instrumentation.
 
+Configuring Metrics and Event emission
+======================================
+
+The following configurations are used for metrics and event emission:
+
+|Configuration Key                | Definition           | Default        |
+|---------------------------------|----------------------|----------------|
+|metrics.enabled                  | Whether metrics are enabled. If false, will not report metrics. | true |
+|metrics.report.interval          | Metrics report interval in milliseconds.    | 30000 |
+|metrics.reporting.file.enabled   | Whether metrics will be reported to a file. | false |
+|metrics.log.dir                  | If file enabled, the directory where metrics will be written. If missing, will not report to file. | N/A |
+|metrics.reporting.kafka.enabled  | Whether metrics will be reported to Kafka. | false |
+|metrics.reporting.kafka.brokers  | Kafka brokers for Kafka metrics emission.  | N/A   |
+|metrics.reporting.kafka.topic.metrics | Kafka topic where metrics (but not events) will be reported. | N/A   |
+|metrics.reporting.kafka.topic.events  | Kafka topic where events (but not metrics) will be reported. | N/A   |
+|metrics.reporting.kafka.format   | Format of metrics / events emitted to Kafka. (Options: json, avro) | json |
+|metrics.reporting.kafka.avro.use.schema.registry | Whether to use a schema registry for Kafka emitting. | false |
+|kafka.schema.registry.url        | If using schema registry, the url of the schema registry. | N/A   |
+|metrics.reporting.jmx.enabled    | Whether to report metrics to JMX.      | false  |
+|metrics.reporting.custom.builders | Comma-separated list of classes for custom metrics reporters. |    |
+
+ 
 Operational Metrics
 ===================
 
