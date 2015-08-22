@@ -1,5 +1,5 @@
 ## Job Constructs
-### Source and Extractor
+**Source and Extractor**
 
 Gobblin provides two abstract classes, [`KafkaSource`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/source/extractor/extract/kafka/KafkaSource.java) and [`KafkaExtractor`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/source/extractor/extract/kafka/KafkaExtractor.java). `KafkaSource` creates a workunit for each Kafka topic partition to be pulled, then merges and groups the workunits based on the desired number of workunits specified by property `mr.job.max.mappers` (this property is used in both standalone and MR mode). More details about how workunits are merged and grouped is available [here](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#merging-and-grouping-workunits-in-kafkasource). `KafkaExtractor` extracts the partitions assigned to a workunit, based on the specified low watermark and high watermark.
 
@@ -11,7 +11,7 @@ Gobblin currently provides two concrete implementations: [`KafkaSimpleSource`](h
 
 `KafkaAvroExtractor` decodes the payload of the `MessageAndOffset` object into an Avro [`GenericRecord`](http://avro.apache.org/docs/current/api/java/index.html?org/apache/avro/generic/GenericRecord.html) object. It requires that the byte 0 of the payload be 0, bytes 1-16 of the payload be a 16-byte schema ID, and the remaining bytes be the encoded Avro record. It also requires the existence of a schema registry that returns the Avro schema given the schema ID, which is used to decode the byte array. Thus this class is mainly applicable to LinkedIn's internal Kafka clusters.
 
-### Writer and Publisher
+**Writer and Publisher**
 
 For Writer and Publisher, one may use the `AvroHdfsDataWriter` and the `BaseDataPublisher`, similar as the [Wikipedia example job](https://github.com/linkedin/gobblin/wiki/Getting%20Started). They will publish the records pulled in each task to a different folder as Avro files. Gobblin also has an [`AvroHdfsTimePartitionedWriter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/writer/AvroHdfsTimePartitionedWriter.java) and a [`TimePartitionedDataPublisher`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/publisher/TimePartitionedDataPublisher.java). They publish records based on timestamp of the records, which means records pulled in the same task may be published to different folders, and records pulled in different tasks may be published to the same folder.
 
@@ -81,7 +81,9 @@ extract.limit.time.limit.timeunit=minutes
 Launching the job in standalone mode involves similar steps as the Wikipedia example job. The job can also be launched in MR mode. See [deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment) for more details.
 
 ## Metrics and Events
-### Task Level Metrics
+
+**Task Level Metrics**
+
 Task level metrics can be created in `Extractor`, `Converter` and `Writer` by extending [`InstrumentedExtractor`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/instrumented/extractor/InstrumentedExtractor.java), [`InstrumentedConverter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/instrumented/converter/InstrumentedConverter.java) and [`InstrumentedDataWriter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/instrumented/writer/InstrumentedDataWriter.java).
 
 For example, `KafkaExtractor` extends `InstrumentedExtractor`. So you can do the following in subclasses of `KafkaExtractor`:
@@ -93,10 +95,11 @@ decodingErrorCounter.inc();
 
 Besides Counter, Meter and Histogram are also supported.
 
-###Task Level Events
+**Task Level Events**
+
 Task level events can be submitted by creating an [`EventSubmitter`](https://github.com/linkedin/gobblin/blob/master/gobblin-metrics/src/main/java/gobblin/metrics/event/EventSubmitter.java) instance and using `EventSubmitter.submit()` or `EventSubmitter.getTimingEvent()`.
 
-###Job Level Metrics 
+**Job Level Metrics**
 
 To create job level metrics, one may extend [`AbstractJobLauncher`](https://github.com/linkedin/gobblin/blob/master/gobblin-runtime/src/main/java/gobblin/runtime/AbstractJobLauncher.java) and create metrics there. For example:
 
@@ -112,7 +115,8 @@ recordsWrittenCounter.inc(value);
 
 Job level metrics are often aggregations of task level metrics, such as the `job.records.written` counter above. Since `AbstractJobLauncher` doesn't have access to task-level metrics, one should set these counters in `TaskState`s, and override `AbstractJobLauncher.postProcessTaskStates()` to aggregate them. For example, in `AvroHdfsTimePartitionedWriter.close()`, property `writer.records.written` is set for the `TaskState`. 
 
-###Job Level Events
+**Job Level Events**
+
 Job level events can be created by extending `AbstractJobLauncher` and use `this.eventSubmitter.submit()` or `this.eventSubmitter.getTimingEvent()`.
 
 For more details about metrics, events and reporting them, please see Gobblin Metrics section.
