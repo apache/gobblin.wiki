@@ -3,7 +3,7 @@ Job Execution History Store
 
 Overview
 --------------------
-Gobblin provides the users a way of keeping tracking of executions of their jobs through the Job Execution History Store, which can be queried either directly if the implementation supports queries directly or through a Rest API. Note that using the Rest API needs the Job Execution History Server to be up and running. In the standalone deployment mode, the server will be started if the configuration property `job.execinfo.server.enabled` is set to `true`.  
+Gobblin provides the users a way of keeping tracking of executions of their jobs through the Job Execution History Store, which can be queried either directly if the implementation supports queries directly or through a Rest API. Note that using the Rest API needs the Job Execution History Server to be up and running. The Job Execution History Server will be discussed later.
 
 Information Recorded
 --------------------------------
@@ -150,3 +150,14 @@ For each query type, there are also some option fields that can be used to contr
     ]
 }
 ```
+
+
+Job Execution History Server
+--------------------------------
+The Job Execution History Server is a Rest server for serving queries on the Job Execution History Store through the Rest API described above. The Rest endpoint URL is configurable through the following configuration properties (with their default values):
+```
+rest.server.host=localhost
+rest.server.port=8080
+```
+
+This server is started in the standalone deployment if configuration property `job.execinfo.server.enabled` is set to `true`.
