@@ -1,6 +1,16 @@
 Job Execution History Store
 --------------------
 
+Table of Contents
+--------------------
+* [Overview] (#overview)
+* [Information Recorded] (#information-recorded)
+** [Job Execution Information] (#job-execution-information)
+** [Task Execution Information] (#task-execution-information)
+* [Default Implementation] (#default-implementation)
+* [Rest Query APIs] (#rest-query-apis)
+* [Job Execution History Server] (#job-execution-history-server)
+
 Overview
 --------------------
 Gobblin provides the users a way of keeping tracking of executions of their jobs through the Job Execution History Store, which can be queried either directly if the implementation supports queries directly or through a Rest API. Note that using the Rest API needs the Job Execution History Server to be up and running. The Job Execution History Server will be discussed later.
@@ -71,7 +81,7 @@ job.history.store.password=gobblin
 ``` 
 
 
-Rest API for Queries
+Rest Query API
 --------------------------------
 
 The Job Execution History Store Rest API supports three types of queries: query by job name, query by job ID, or query by extract name. The query type can be specified using the field `idType` in the query json object and can have one of the values `JOB_NAME`, `JOB_ID`, or `TABLE`. All three query types require the field `id` in the query json object, which should have a proper value as documented in the following table. 
