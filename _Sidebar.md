@@ -8,6 +8,7 @@
   * [Watermarks] (Watermarks)
   * [Configuration Glossary](Configuration Properties Glossary)
   * [Monitoring](Monitoring)
+  * [Job Execution History Store](Job Execution History Store)
   * [Troubleshooting](Troubleshooting)
   * [FAQs] (FAQs)
 * Case Study
