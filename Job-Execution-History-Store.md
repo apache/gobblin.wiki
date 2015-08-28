@@ -5,8 +5,8 @@ Table of Contents
 --------------------
 * [Overview] (#overview)
 * [Information Recorded] (#information-recorded)
-** [Job Execution Information] (#job-execution-information)
-** [Task Execution Information] (#task-execution-information)
+ * [Job Execution Information] (#job-execution-information)
+ * [Task Execution Information] (#task-execution-information)
 * [Default Implementation] (#default-implementation)
 * [Rest Query APIs] (#rest-query-apis)
 * [Job Execution History Server] (#job-execution-history-server)
