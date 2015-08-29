@@ -1,3 +1,13 @@
+Table of Contents
+--------------------
+* [1 Managing Watermarks in a Job](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#1-managing-watermarks-in-a-job)
+ * [1.1 Basics](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#11-basics)
+ * [1.2 Task Failures](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#12-task-failures)
+ * [1.3 Multi-Dataset Jobs](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#13-multi-dataset-jobs)
+* [2 Gobblin State Deep Dive](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#2-gobblin-state-deep-dive)
+ * [2.1 `State` class hierarchy](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#21-state-class-hierarchy)
+ * [2.2 How States are Used in a Gobblin Job](https://github.com/linkedin/gobblin/wiki/State-Management-and-Watermarks#22-how-states-are-used-in-a-gobblin-job)
+
 This page has two parts. Section 1 is an instruction on how to carry over checkpoints between two runs of a scheduled batch ingestion job, so that each run can start at where the previous run left off. Section 2 is a deep dive of different types of states in Gobblin and how they are used in a typical job run.
 
 ## 1 Managing Watermarks in a Job
