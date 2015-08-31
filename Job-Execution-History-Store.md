@@ -1,6 +1,3 @@
-Job Execution History Store
---------------------
-
 Table of Contents
 --------------------
 * [Overview] (#overview)
