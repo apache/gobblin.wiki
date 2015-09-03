@@ -5,7 +5,7 @@ Table of Contents
  * [Job Execution Information] (#job-execution-information)
  * [Task Execution Information] (#task-execution-information)
 * [Default Implementation] (#default-implementation)
-* [Rest Query APIs] (#rest-query-apis)
+* [Rest Query API] (#rest-query-api)
 * [Job Execution History Server] (#job-execution-history-server)
 
 Overview
