@@ -70,7 +70,7 @@ The default implementation of the Job Execution History Store stores job executi
 
 To enable writing to the MySQL-backed Job Execution History Store, the following configuration properties (with sample values) need to be set:
 
-```
+```properties
 job.history.store.url=jdbc:mysql://localhost/gobblin
 job.history.store.jdbc.driver=com.mysql.jdbc.Driver
 job.history.store.user=gobblin
@@ -89,7 +89,7 @@ The Job Execution History Store Rest API supports three types of queries: query 
 |JOB_ID|Gobblin job ID.|
 |TABLE|A json object following the `TABLE` schema shown below.|
 
-```
+```json
 {
     "type": "record",
     "name": "Table",
@@ -130,7 +130,7 @@ For each query type, there are also some option fields that can be used to contr
 |`jobProperties`|`boolean`|This controls whether the returned record should include the job configuration properties.|
 |`taskProperties`|`boolean`|This controls whether the returned record should include the task configuration properties.|
 
-```
+```json
 {
     "type": "record",
     "name": "TimeRange",
@@ -162,7 +162,7 @@ For each query type, there are also some option fields that can be used to contr
 Job Execution History Server
 --------------------------------
 The Job Execution History Server is a Rest server for serving queries on the Job Execution History Store through the Rest API described above. The Rest endpoint URL is configurable through the following configuration properties (with their default values):
-```
+```properties
 rest.server.host=localhost
 rest.server.port=8080
 ```
