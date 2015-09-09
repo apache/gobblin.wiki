@@ -1001,6 +1001,13 @@ This is used to specify the type of compression used when writing data out. Poss
 DEFLATE 
 ###### Required
 No
+#### writer.eager.initialization
+###### Description
+This is used to control the writer creation. If the value is set to true writer is created before records are read. This means an empty file will be created even if no records were read.
+###### Default Value
+False 
+###### Required
+No
 # Data Publisher Properties <a name="Data-Publisher-Properties"></a>
 #### data.publisher.type 
 ###### Description
