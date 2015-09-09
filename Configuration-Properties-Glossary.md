@@ -1003,7 +1003,7 @@ DEFLATE
 No
 #### writer.eager.initialization
 ###### Description
-This is used to control the writer creation. If the value is set to true writer is created before records are read. This means an empty file will be created even if no records were read.
+This is used to control the writer creation. If the value is set to true, writer is created before records are read. This means an empty file will be created even if no records were read.
 ###### Default Value
 False 
 ###### Required
