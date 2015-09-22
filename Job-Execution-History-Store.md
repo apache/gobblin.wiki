@@ -167,4 +167,4 @@ rest.server.host=localhost
 rest.server.port=8080
 ```
 
-This server is started in the standalone deployment if configuration property `job.execinfo.server.enabled` is set to `true`.
+**Note:** This server is started in the standalone deployment if configuration property `job.execinfo.server.enabled` is set to `true`.
