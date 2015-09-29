@@ -161,7 +161,7 @@ For each query type, there are also some option fields that can be used to contr
 ### Example Queries
 *Fetch the 10 most recent job executions with a job name `TestJobName`*
 ```bash
-curl "http://<hostname:port>/jobExecutions/idType=JOB_NAME&id.string=TestJobName&limit=10
+curl "http://<hostname:port>/jobExecutions/idType=JOB_NAME&id.string=TestJobName&limit=10"
 ```
 
 Job Execution History Server
