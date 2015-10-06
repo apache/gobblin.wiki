@@ -36,3 +36,22 @@ Remarks:
 * reset.on.offset.out.of.range: This property controls what to do if a partition's previously persisted offset is out of the range of the currently available offsets. Possible values: earliest (always move to earliest available offset), latest (always move to latest available offset), nearest (move to earliest if the previously persisted offset is smaller than the earliest offset, otherwise move to latest), skip (skip this partition).
 
 ### Config properties for compaction
+
+| Gobblin Property   |  Corresponding Camus Property | Default value | Required |
+|----------|-------------|:------:|:------:|
+| compaction.input.dir |  camus.sweeper.source.dir | | yes|
+| compaction.dest.dir |  camus.sweeper.dest.dir | | yes|
+| compaction.input.dir |  camus.sweeper.source.dir | hourly | |
+| compaction.dest.dir |  camus.sweeper.dest.dir | daily | |
+| compaction.whitelist |  camus.sweeper.whitelist | .* | |
+| compaction.blacklist |  camus.sweeper.blacklist | a^ | |
+| compaction.high.priority.topics | none |a^||
+| compaction.normal.priority.topics | none |a^||
+| compaction.timebased.max.time.ago |  none | 3d | |
+| compaction.timebased.min.time.ago | none | 1d | |
+| compaction.timebased.folder.pattern | none | YYYY/mm/dd ||
+| compaction.thread.pool.size | num.threads | 20 ||
+| compaction.max.num.reducers | max.files | 900 ||
+| compaction.target.output.file.size | camus.sweeper.target.file.size | 268435456 ||
+| compaction.mapred.min.split.size | mapred.min.split.size | 268435456 ||
+| compaction.mapred.max.split.size | mapred.max.split.size | 268435456 ||
