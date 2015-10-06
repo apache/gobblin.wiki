@@ -16,12 +16,23 @@ It is recommended that one read [Kafka-HDFS Ingestion](https://github.com/linked
 
 This list contains Kafka-specific properties. For general configuration properties please refer to [Configuration Properties Glossary](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary).
 
-| Gobblin Property   |  Corresponding Camus Property |  Remark | Required |
-|----------|-------------|------|:------:|
-| topic.whitelist |  kafka.whitelist.topics | supports regex, default = .* (matches everything) | |
-| topic.blacklist |  kafka.blacklist.topics  | supports regex, default = a^ (matches nothing) | |
-| mr.job.max.mappers | mapred.map.tasks | number of mappers, default = 100 | |
+### Config properties for pulling Kafka topics
+
+| Gobblin Property   |  Corresponding Camus Property | Default value | Required |
+|----------|-------------|:------:|:------:|
+| topic.whitelist |  kafka.whitelist.topics | .*| |
+| topic.blacklist |  kafka.blacklist.topics  | a^ | |
+| mr.job.max.mappers | mapred.map.tasks | 100 | |
 | kafka.brokers  | kafka.host.url |  | yes |
-| topics.move.to.latest.offset  | kafka.move.to.last.offset.list | Topics in this list will always start from the latest offset (i.e., no records will be pulled). To move all topics to the latest offset, use "all". This property should rarely, if ever, be used. Does not support regex. | |
-| bootstrap.with.offset  | none | For new topics / partitions, this property controls whether they start at the earliest offset or the latest offset. Possible values: earliest, latest, skip. Default: latest | |
-| reset.on.offset.out.of.range | none | This property controls what to do if a partition's previously persisted offset is out of the range of the currently available offsets. Possible values: earliest (always move to earliest available offset), latest (always move to latest available offset), nearest (move to earliest if the previously persisted offset is smaller than the earliest offset, otherwise move to latest), skip (skip this partition). Default: nearest | |
+| topics.move.to.latest.offset  | kafka.move.to.last.offset.list | empty | |
+| bootstrap.with.offset  | none | latest | |
+| reset.on.offset.out.of.range | none | nearest | |
+
+Remarks:
+
+* topic.whitelist and topic.blacklist supports regex.
+* topics.move.to.latest.offset: Topics in this list will always start from the latest offset (i.e., no records will be pulled). To move all topics to the latest offset, use "all". This property is useful in Camus for moving a new topic to the latest offset, but in Gobblin it should rarely, if ever, be used, since you can use bootstrap.with.offset to achieve the same purpose more conveniently.
+* bootstrap with offset: For new topics / partitions, this property controls whether they start at the earliest offset or the latest offset. Possible values: earliest, latest, skip.
+* reset.on.offset.out.of.range: This property controls what to do if a partition's previously persisted offset is out of the range of the currently available offsets. Possible values: earliest (always move to earliest available offset), latest (always move to latest available offset), nearest (move to earliest if the previously persisted offset is smaller than the earliest offset, otherwise move to latest), skip (skip this partition).
+
+### Config properties for compaction
