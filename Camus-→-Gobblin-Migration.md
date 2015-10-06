@@ -18,15 +18,15 @@ This list contains Kafka-specific properties. For general configuration properti
 
 ### Config properties for pulling Kafka topics
 
-| Gobblin Property   |  Corresponding Camus Property | Default value | Required |
-|----------|-------------|:------:|:------:|
-| topic.whitelist |  kafka.whitelist.topics | .*| |
-| topic.blacklist |  kafka.blacklist.topics  | a^ | |
-| mr.job.max.mappers | mapred.map.tasks | 100 | |
-| kafka.brokers  | kafka.host.url |  | yes |
-| topics.move.to.latest.offset  | kafka.move.to.last.offset.list | empty | |
-| bootstrap.with.offset  | none | latest | |
-| reset.on.offset.out.of.range | none | nearest | |
+| Gobblin Property   |  Corresponding Camus Property | Default value |
+|----------|-------------|:------:|
+| topic.whitelist |  kafka.whitelist.topics | .*|
+| topic.blacklist |  kafka.blacklist.topics  | a^ |
+| mr.job.max.mappers | mapred.map.tasks | 100 |
+| kafka.brokers  | kafka.host.url | (required) |
+| topics.move.to.latest.offset  | kafka.move.to.last.offset.list | empty |
+| bootstrap.with.offset  | none | latest |
+| reset.on.offset.out.of.range | none | nearest |
 
 Remarks:
 
@@ -37,21 +37,49 @@ Remarks:
 
 ### Config properties for compaction
 
-| Gobblin Property   |  Corresponding Camus Property | Default value | Required |
-|----------|-------------|:------:|:------:|
-| compaction.input.dir |  camus.sweeper.source.dir | | yes|
-| compaction.dest.dir |  camus.sweeper.dest.dir | | yes|
-| compaction.input.dir |  camus.sweeper.source.dir | hourly | |
-| compaction.dest.dir |  camus.sweeper.dest.dir | daily | |
-| compaction.whitelist |  camus.sweeper.whitelist | .* | |
-| compaction.blacklist |  camus.sweeper.blacklist | a^ | |
-| compaction.high.priority.topics | none |a^||
-| compaction.normal.priority.topics | none |a^||
-| compaction.timebased.max.time.ago |  none | 3d | |
-| compaction.timebased.min.time.ago | none | 1d | |
-| compaction.timebased.folder.pattern | none | YYYY/mm/dd ||
-| compaction.thread.pool.size | num.threads | 20 ||
-| compaction.max.num.reducers | max.files | 900 ||
-| compaction.target.output.file.size | camus.sweeper.target.file.size | 268435456 ||
-| compaction.mapred.min.split.size | mapred.min.split.size | 268435456 ||
-| compaction.mapred.max.split.size | mapred.max.split.size | 268435456 ||
+Compaction is useful for Kafka-HDFS ingestion for two reasons:
+
+1. Although Gobblin guarantees no loss of data, in rare circumstances where data is published on HDFS but checkpoints failed to be persisted into the state store, it may pull the same records twice.
+
+2. If you have a hierarchy of Kafka clusters where topics are replicated among the Kafka clusters, duplicate records may be generated during replication.
+
+Gobblin compaction is comparable to Camus sweeper, which can deduplicate records in an input folder. Below are the configuration properties related to compaction.
+
+| Gobblin Property   |  Corresponding Camus Property | Default value |
+|----------|-------------|:------:|
+| compaction.input.dir |  camus.sweeper.source.dir | (required) |
+| compaction.dest.dir |  camus.sweeper.dest.dir | (required) |
+| compaction.input.dir |  camus.sweeper.source.dir | hourly |
+| compaction.dest.dir |  camus.sweeper.dest.dir | daily |
+| compaction.tmp.dir | camus.sweeper.tmp.dir | /tmp/gobblin-compaction |
+| compaction.whitelist |  camus.sweeper.whitelist | .* |
+| compaction.blacklist |  camus.sweeper.blacklist | a^ |
+| compaction.high.priority.topics | none |a^|
+| compaction.normal.priority.topics | none |a^|
+| compaction.deduplicate | none | true |
+| compaction.file.system.uri | none ||
+| compaction.timebased.max.time.ago |  none | 3d |
+| compaction.timebased.min.time.ago | none | 1d |
+| compaction.timebased.folder.pattern | none | YYYY/mm/dd |
+| compaction.thread.pool.size | num.threads | 20 |
+| compaction.max.num.reducers | max.files | 900 |
+| compaction.target.output.file.size | camus.sweeper.target.file.size | 268435456 |
+| compaction.mapred.min.split.size | mapred.min.split.size | 268435456 |
+| compaction.mapred.max.split.size | mapred.max.split.size | 268435456 |
+| compaction.mr.job.timeout.minutes | none | |
+
+Remarks:
+
+* The following properties support regex: compaction.whitelist, compaction.blacklist, compaction.high.priority.topics, compaction.normal.priority.topics
+* compaction.input.dir is the parent folder of input topics, e.g., /data/kafka_topics, which contains topic folders such as /data/kafka_topics/Topic1, /data/kafka_topics/Topic2, etc. Note that Camus uses camus.sweeper.source.dir both as the input folder of Camus sweeper (i.e., compaction), and as the output folder for ingesting Kafka topics. In Gobblin, one should use data.publisher.final.dir as the output folder for ingesting Kafka topics.
+* compaction.output.dir is the parent folder of output topics, e.g., /data/compacted_kafka_topics.
+* compaction.input.subdir is the subdir name of output topics, if exists. For example, if the input topics are partitioned by hour, e.g., /data/kafka_topics/Topic1/hourly/2015/10/06/20, then compaction.input.subdir should be 'hourly'.
+* compaction.output.subdir is the subdir name of output topics, if exists. For example, if you want to publish compacted data into day-partitioned folders, e.g., /data/compacted_kafka_topics/Topic1/daily/2015/10/06, then compaction.output.subdir should be 'daily'.
+* There are 3 priority levels: high, normal, low. Topics not included in compaction.high.priority.topics or compaction.normal.priority.topics are considered low priority.
+* compaction.deduplicate controls whether to MapReduce job that deduplicates the records, or a Map-only job that do not perform deduplication. 
+* compaction.timebased.max.time.ago and compaction.timebased.min.time.ago controls the earliest and latest input folders to process, when using `MRCompactorTimeBasedJobPropCreator`. The format is ?m?d?h, e.g., 3m or 2d10h (m = month, not minute). For example, suppose `compaction.timebased.max.time.ago=3d`, `compaction.timebased.min.time.ago=1d` and the current time is 10/07 9am. Folders whose timestamps are before 10/04 9am, or folders whose timestamps are after 10/06 9am will not be processed.
+* compaction.timebased.folder.pattern: time pattern in the folder path, when using `MRCompactorTimeBasedJobPropCreator`. This should come after `compaction.input.subdir`, e.g., if the input folder to a compaction job is `/data/compacted_kafka_topics/Topic1/daily/2015/10/06`, this property should be `YYYY/mm/dd`.
+* compaction.thread.pool.size: how many compaction MR jobs to run concurrently.
+* compaction.max.num.reducers: max number of reducers for each compaction job
+* compaction.target.output.file.size: This also controls the number of reducers. The number of reducers will be the smaller of `compaction.max.num.reducers` and `<input data size> / compaction.target.output.file.size`.
+* compaction.mapred.min.split.size and compaction.mapred.max.split.size are used to control the number of mappers.
