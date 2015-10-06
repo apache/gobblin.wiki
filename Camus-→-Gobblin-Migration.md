@@ -37,13 +37,13 @@ Remarks:
 
 ### Config properties for compaction
 
-Compaction is useful for Kafka-HDFS ingestion for two reasons:
+Gobblin compaction is comparable to Camus sweeper, which can deduplicate records in an input folder. Compaction is useful for Kafka-HDFS ingestion for two reasons:
 
 1. Although Gobblin guarantees no loss of data, in rare circumstances where data is published on HDFS but checkpoints failed to be persisted into the state store, it may pull the same records twice.
 
 2. If you have a hierarchy of Kafka clusters where topics are replicated among the Kafka clusters, duplicate records may be generated during replication.
 
-Gobblin compaction is comparable to Camus sweeper, which can deduplicate records in an input folder. Below are the configuration properties related to compaction.
+Below are the configuration properties related to compaction. For more information please visit the [Compaction](https://github.com/linkedin/gobblin/wiki/Compaction) page.
 
 | Gobblin Property   |  Corresponding Camus Property | Default value |
 |----------|-------------|:------:|
