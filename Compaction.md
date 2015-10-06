@@ -1,6 +1,53 @@
-Gobblin can be used to periodically pull full snapshots of a data set, as well as delta changes (i.e., inserted or updated records) since the last pull. The gobblin compaction tool can be used to merge a snapshot with one or multiple deltas.
+Compaction can be used to post-process files pulled by Gobblin with certain semantics. Deduplication is one of the common reasons to do compaction, e.g., you may want to
 
-The compaction tool uses Hive to perform the compaction. It assumes the snapshot and the deltas meet the following requirements:
+* deduplicate on all fields of the records.
+* deduplicate on key fields of the records, keep the one with the latest timestamp for records with the same key.
+
+This is because duplicates can be generated for multiple reasons including both intended and unintended:
+
+* For ingestion from data sources with mutable records (e.g., relational databases), instead of ingesting a full snapshot of a table every time, one may wish to ingest only the records that were changed since the previous run (i.e., delta records), and merge these delta records with previously generated snapshots in a compaction. In this case, for records with the same primary key, the one with the latest timestamp should be kept.
+* The data source you ingest from may have duplicate records, e.g., if you have a hierarchy of Kafka clusters where topics are replicated among the Kafka clusters, duplicate records may be generated during the replication. In some data sources duplicate records may also be produced by the data producer.
+* In rare circumstances, Gobblin may pull the same data twice, thus creating duplicate records. This may happen if Gobblin publishes the data successfully, but for some reason fails to persist the checkpoints (watermarks) into the state store.
+
+Gobblin provides two compactors out-of-the-box, a MapReduce compactor and a Hive compactor.
+
+## MapReduce Compactor
+
+The MapReduce compactor can be used to deduplicate on all or certain fields of the records. For duplicate records, one of them will be preserved; there is no guarantee which one will be preserved.
+
+A use case of MapReduce Compactor is for Kafka records deduplication.
+
+### Basic Usage
+
+`MRCompactor.compact()` is the entry point for MapReduce-based compaction. The input data to be compacted is specified by `compaction.input.dir`. Each subdir under `compaction.input.dir` is considered a _topic_. Each topic may contain multiple _dataset_s, each of which is a unit for compaction. It is up to `MRCompactorJobPropCreator` to determine what is a dataset under each topic. If a topic has multiple levels of folders, subsequent levels can be specified using `compaction.input.subdir`.
+
+**Example**: suppose the root folder for your input data is `/data/kafka_topics`. There are three topics: `NewUserEvent`, `PasswordChangeEvent`, `PrivateMessageEvent`. The data for each topic is partitioned by hours, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06/14`. You want to run compaction on each day's 24 hourly folders, and publish a deduplicated daily folder, e.g., `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`.
+
+In this case each dataset contains the 24 hourly folder of a day, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06`. A MapReduce job will be launched for each such dataset to deduplicate the records and publish output folder `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`. You will use the following config properties:
+
+```
+compaction.input.dir=/data/kafka_topics
+compaction.dest.dir=/data/kafka_topics
+compaction.input.subdir=hourly
+compaction.dest.subdir=daily_deduped
+compaction.folder.pattern=YYYY/MM/dd
+compaction.timebased.max.time.ago=3d
+compaction.timebased.min.time.ago=1d
+compaction.jobprops.creator.class=gobblin.compaction.mapreduce.MRCompactorTimeBasedJobPropCreator
+compaction.job.runner.class=gobblin.compaction.mapreduce.avro.MRCompactorAvroKeyDedupJobRunner (if your data is Avro)
+```
+
+If your data format is not Avro, you can implement a different job runner class for deduplicating your data format. `compaction.timebased.max.time.ago` and `compaction.timebased.min.time.ago` are used to control the earliest and latest folders to be processed, e.g., if there values are 3d and 1d, respectively, and suppose the current time is 10/07 9am, it will not process folders on 10/04 or before (since they are more than 3 days ago) or folders on 10/07 (since they are less than 1 day ago). (■)
+
+### Non-deduping Compaction vs Map-only Jobs
+
+### Handling Late Records
+
+### Verifying Data Completeness Before Compaction
+
+## Hive Compactor
+
+The Hive compactor can be used to merge a snapshot with one or multiple deltas. It assumes the snapshot and the deltas meet the following requirements:
 
 1. Snapshot and all deltas are in Avro format.
 1. Snapshot and all deltas have the same primary key attributes (they do not need to have the same schema).
@@ -11,7 +58,7 @@ In the near future we also plan to support selecting records by timestamps (rath
 
 Note that since delta tables don't have information of deleted records, such information is only available the next time the full snapshot is pulled.
 
-## Usage
+### Usage
 
 After building Gobblin (i.e., `./gradlew clean build`), a zipped file `build/gobblin-compaction/distributions/gobblin-compaction.tar.gz` should be created. It contains a jar file (`gobblin-compaction.jar`), a folder of dependencies (`gobblin-compaction_lib`), and a log4j config file (`log4j.xml`).
 
@@ -38,7 +85,7 @@ The merged data will be written to the HDFS directory specified in `output.datal
 
 The provided log4j config file (`log4j.xml`) prints logs from Gobblin compaction classes to the console, and writes logs from other classes (e.g., Hive classes) to logs/gobblin-compaction.log. Note that for drop table queries (`DROP TABLE IF EXISTS <tablename>`), the Hive JDBC client will throw `NoSuchObjectException` if the table doesn't exist. This is normal and such exceptions should be ignored.
 
-### Global Config Properties (example: compaction.properties)
+#### Global Config Properties (example: compaction.properties)
 
 (1) Required:
 - _**compaction.config.dir**_
@@ -85,7 +132,7 @@ Directory that contains hive-site.xml, if hive-site.xml should be loaded.
 Any hive config property. (e.g., `hive.join.cache.size`). If specified, it will override the corresponding property in hive-site.xml.
 
 
-### Job Config Properties (example: jobconf/task1.conf)
+#### Job Config Properties (example: jobconf/task1.conf)
 
 (1) Required:
 
