@@ -44,11 +44,19 @@ compaction.job.runner.class=gobblin.compaction.mapreduce.avro.MRCompactorAvroKey
 
 If your data format is not Avro, you can implement a different job runner class for deduplicating your data format. `compaction.timebased.max.time.ago` and `compaction.timebased.min.time.ago` are used to control the earliest and latest folders to be processed, e.g., if there values are 3d and 1d, respectively, and suppose the current time is 10/07 9am, it will not process folders on 10/04 or before (since they are more than 3 days ago) or folders on 10/07 (since they are less than 1 day ago). (■)
 
-### Non-deduping Compaction vs Map-only Jobs
+### Non-deduping Compaction via Map-only Jobs
+
+If deduplication is not needed, for example you simply want to consolidate files in 24 hourly folders into a single daily folder, you may set `compaction.deduplicate=false`.
 
 ### Handling Late Records
 
 ### Verifying Data Completeness Before Compaction
+
+Besides aborting the compaction job for a dataset if new data in the input folder is found, another way to reduce the chance of seeing late events is to verify the completeness of input data before running compaction. To do so, set `compaction.completeness.verification.enabled=true`, extend `DataCompletenessVerifier.AbstractRunner` and put in your verification logic, and pass it via `compaction.completeness.verification.class`.
+
+When data completeness verification is enabled, `MRCompactor` will verify data completeness for the input datasets, and meanwhile speculatively start the compaction MR jobs. When the compaction MR job for a dataset finishes, if the completeness of the dataset is verified, its compacted data will be published, otherwise it is discarded, and the compaction MR job for this dataset will be launched again with a reduced priority.
+
+It is possible to control which topics should or should not be verified via `compaction.completeness.verification.whitelist` and `compaction.completeness.verification.blacklist`. It is also possible to set a timeout for data completeness verification via `compaction.completeness.verification.timeout.minutes`. A dataset whose completeness verification timed out can be configured to be either compacted anyway or not compacted.
 
 ## Hive Compactor
 
