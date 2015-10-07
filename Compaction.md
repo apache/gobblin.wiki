@@ -24,11 +24,11 @@ A use case of MapReduce Compactor is for Kafka records deduplication.
 
 ### Basic Usage
 
-`MRCompactor.compact()` is the entry point for MapReduce-based compaction. The input data to be compacted is specified by `compaction.input.dir`. Each subdir under `compaction.input.dir` is considered a _topic_. Each topic may contain multiple _dataset_s, each of which is a unit for compaction. It is up to `MRCompactorJobPropCreator` to determine what is a dataset under each topic. If a topic has multiple levels of folders, subsequent levels can be specified using `compaction.input.subdir`.
+`MRCompactor.compact()` is the entry point for MapReduce-based compaction. The input data to be compacted is specified by `compaction.input.dir`. Each subdir under `compaction.input.dir` is considered a _topic_. Each topic may contain multiple _datasets_, each of which is a unit for compaction. It is up to `MRCompactorJobPropCreator` to determine what is a dataset under each topic. If a topic has multiple levels of folders, subsequent levels can be specified using `compaction.input.subdir`.
 
 **Example**: suppose the root folder for your input data is `/data/kafka_topics`. There are three topics: `NewUserEvent`, `PasswordChangeEvent`, `PrivateMessageEvent`. The data for each topic is partitioned by hours, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06/14`. You want to run compaction on each day's 24 hourly folders, and publish a deduplicated daily folder, e.g., `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`.
 
-In this case each dataset contains the 24 hourly folder of a day, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06`. A MapReduce job will be launched for each such dataset to deduplicate the records and publish output folder `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`. You will use the following config properties:
+In this case each dataset contains the 24 hourly folder of a day, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06`. A MapReduce job will be launched for each such dataset to deduplicate the records and publish output folder `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`. You may use the following config properties:
 
 ```
 compaction.input.dir=/data/kafka_topics
