@@ -43,7 +43,7 @@ Gobblin compaction is comparable to Camus sweeper, which can deduplicate records
 
 2. If you have a hierarchy of Kafka clusters where topics are replicated among the Kafka clusters, duplicate records may be generated during replication.
 
-Below are the configuration properties related to compaction. For more information please visit the [Compaction](https://github.com/linkedin/gobblin/wiki/Compaction) page.
+Below are the configuration properties related to compaction. For more information please visit the MapReduce Compaction section in the [Compaction](https://github.com/linkedin/gobblin/wiki/Compaction) page.
 
 | Gobblin Property   |  Corresponding Camus Property | Default value |
 |----------|-------------|:------:|
