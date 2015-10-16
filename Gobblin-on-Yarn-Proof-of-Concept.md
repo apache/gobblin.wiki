@@ -20,9 +20,37 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 
 ### Gobblin ApplicationMaster
 
-The ApplicationMaster process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services supporting the operation of the ApplicationMaster process. 
+The ApplicationMaster process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services supporting the operation of the ApplicationMaster process. The services running in `GobblinApplicationMaster` will be discussed later. When it starts, the first thing `GobblinApplicationMaster` does is to connect to ZooKeeper and register itself as a Helix controller. It then starts the `ServiceManager`, which in turn starts the services it manages. 
+
+#### `YarnService`
+
+The service `YarnService` handles all Yarn-related task including the following:
+
+* Registering and un-registering the ApplicationMaster with the Yarn ResourceManager.
+* Requesting the initial set of containers from the Yarn ResourceManager.
+* Handling any container changes at runtime, e.g., adding more containers or shutting down containers no longer needed. This also includes stopping running containers when the application is asked to stop.
+
+This design makes it switch to a different resource manager, e.g., Mesos, by replacing the service `YarnService` with something else specific to the resource manager, e.g., `MesosService`.
+
+#### `GobblinHelixJobScheduler`
+
+`GobblinApplicationMaster` runs the `GobblinHelixJobScheduler` that schedules jobs to run through the Helix [`Distributed Task Execution Framework`](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
+
+#### `LogCopier`
+
+#### `YarnContainerSecurityManager`
+
+
 
 ### Gobblin WorkUnitRunner
+
+#### `TaskExecutor`
+
+#### `GobblinHelixTaskStateTracker`
+
+#### `LogCopier`
+
+#### `YarnContainerSecurityManager`
 
 ## Log Aggregation
 
@@ -81,5 +109,4 @@ A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 
 ```
 
 ```
-
 
