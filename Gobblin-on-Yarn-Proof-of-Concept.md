@@ -29,7 +29,7 @@ The `ApplicationMaster` process runs the `GobblinApplicationMaster`, which uses 
 
 ## Configuration Properties
 
-|Property|Default Value|Description|
+||Property||Default Value||Description||
 |`gobblin.yarn.app.name`|N/A|The Gobblin Yarn appliation name.|
 |`gobblin.yarn.app.queue`|Default queue as configured for the Yarn cluster.|The Yarn queue the Gobblin Yarn application will run in.|
 
