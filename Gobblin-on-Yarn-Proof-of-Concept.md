@@ -14,11 +14,13 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 
 ## Architecture
 
+### The Role of Apache Helix
 
+[`Apache Helix`](http://helix.apache.org/) is mainly used for managing the cluster of containers and running the `WorkUnit`s through its [`Distributed Task Execution Framework`](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html).
 
 ### Gobblin ApplicationMaster
 
-The `ApplicationMaster` process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services.
+The ApplicationMaster process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services supporting the operation of the ApplicationMaster process. 
 
 ### Gobblin WorkUnitRunner
 
@@ -31,7 +33,7 @@ Yarn provides both a Web UI and a command-line tool to access the logs of an app
 
 Because Gobblin runs on Yarn as a long-running native Yarn application, getting access to the logs at runtime is critical to know what's going on in the application and to detect any issues in the application as early as possible. Unfortunately we cannot use the log facility provided by Yarn here due to the above limitations. Alternatively, Gobblin on Yarn has its own mechanism for doing log aggregation and providing access to the logs at runtime, described as follows.
 
-Both the Gobblin ApplicationMaster and WorkUnitRunner run a `LogCopier` that periodically copies new entries of both `stdout` and `stderr` logs of the corresponding processes from the containers to a central location on HDFS under the directory `${gobblin.yarn.work.dir}/_applogs`. The Gobblin YarnApplicationLauncher also runs a `LogCopier` that periodically copies new log entries from log files under `${gobblin.yarn.work.dir}/_applogs` on HDFS to the local filesystem under the directory configured by the property `gobblin.yarn.logs.sink.root.dir`. By default, the `LogCopier` checks for new log entries every 60 seconds and will keep reading new log entries until it reaches the end of the log file. This setup enables the Gobblin Yarn application to stream container process logs near real-time all the way to the client/driver. 
+Both the Gobblin ApplicationMaster and WorkUnitRunner run a `LogCopier` that periodically copies new entries of both `stdout` and `stderr` logs of the corresponding processes from the containers to a central location on HDFS under the directory `${gobblin.yarn.work.dir}/_applogs`. The names of the log files on HDFS combine the container IDs and the original log file names so it's easy to tell which container generates which log file. The Gobblin YarnApplicationLauncher also runs a `LogCopier` that periodically copies new log entries from log files under `${gobblin.yarn.work.dir}/_applogs` on HDFS to the local filesystem under the directory configured by the property `gobblin.yarn.logs.sink.root.dir`. By default, the `LogCopier` checks for new log entries every 60 seconds and will keep reading new log entries until it reaches the end of the log file. This setup enables the Gobblin Yarn application to stream container process logs near real-time all the way to the client/driver. 
 
 ## Security and Delegation Token Management
 
