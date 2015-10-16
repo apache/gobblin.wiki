@@ -20,14 +20,20 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 
 The `ApplicationMaster` process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services.
 
-### Gobblin WorkUnit Runner
+### Gobblin WorkUnitRunner
 
 ## Log Aggregation
 
 
-## Security and Token Management
+## Security and Delegation Token Management
+
+On a Yarn cluster with security enabled (e.g., Kerberos authentication is required to access HDFS), security and delegation token management is necessary to allow Gobblin run as a long-running Yarn application. Specifically, Gobblin running on a secured Yarn cluster needs to get its delegation token for accessing HDFS renewed periodically, which also requires periodic keytab re-logins because a delegation token can only be renewed up to a limited number of times in one login.
+
+ 
 
 ## Configuration Properties
+
+In additional to the common Gobblin configuration properties, documented in [`Configuration Properties Glossary`](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary), Gobblin on Yarn uses the following configuration properties. 
 
 |Property|Default Value|Description|
 |-------------|-------------|-------------|
