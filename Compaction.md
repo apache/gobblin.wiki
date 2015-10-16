@@ -67,7 +67,9 @@ Late records are records that arrived at a folder after compaction on this folde
 
 In this use case, both hourly compaction and daily compaction need a mechanism to handle late records. For hourly compaction, late records are records that arrived at an `hourly_staging` folder after the hourly compaction of that folder has started. It is similar for daily compaction.
 
-For a compaction _**with deduplication**_ (i.e., hourly compaction in the above use case), there are two options to deal with late data:
+**Compaction with Deduplication**
+
+For a compaction with deduplication (i.e., hourly compaction in the above use case), there are two options to deal with late data:
 - **Option 1**: if there are late data, re-do the compaction. For example, you may run the hourly compaction multiple times per hour. The first run will do the normal compaction, and in each subsequent run, if it detects late data in a folder, it will re-do compaction for that folder.
 
 To do so, set `compaction.job.overwrite.output.dir=true` and `compaction.recompact.from.input.for.late.data=true`.
@@ -80,7 +82,15 @@ If re-compaction is not necessary, this is all you need to do. If re-compaction 
 
 Note that this re-compaction is different from the re-compaction in Option 1: this re-compaction consumes data in output folders (i.e., `hourly`) whereas the re-compaction in Option 1 consumes data in input folders (i.e., `hourly_staging`).
 
-For a compaction _**without deduplication**_ (i.e., daily compaction in the above use case)
+**Compaction without Deduplication**
+
+For a compaction without deduplication, if it is type 2, the same two options above apply. If it is type 1, late data will simply be copied to the output folder.
+
+**How to Determine if a Data File is Late**
+
+Every time a compaction finishes (except the case below), Gobblin will create a file named `_COMPACTION_COMPLETE` in the compaction output folder. This file contains the timestamp of when the compaction job starts. All files in the input folder with earlier modification timestamps have been compacted. Next time the compaction runs, files in the input folder with later timestamps are considered late data.
+
+The `_COMPACTION_COMPLETE` file will be only be created if it is a regular compaction that consumes input data (including compaction jobs that just copy late data to the output folder or the `[output_subdir]/_late` folder without launching an MR job). It will not be created if it is a re-compaction that consumes output data. This is because whether a file in the input folder is a late file depends on whether it has been compacted or moved into the output folder, which is not affected by a re-compaction that consumes output data.
 
 One way of reducing the chance of seeing late records is to verify data completeness before running compaction, which will be explained next.
 
