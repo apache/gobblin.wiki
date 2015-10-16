@@ -31,7 +31,10 @@ The `ApplicationMaster` process runs the `GobblinApplicationMaster`, which uses 
 
 |Property|Default Value|Description|
 |-------------|-------------|-------------|
-|`gobblin.yarn.app.name`|N/A|The Gobblin Yarn appliation name.|
-|`gobblin.yarn.app.queue`|Default queue as configured for the Yarn cluster.|The Yarn queue the Gobblin Yarn application will run in.|
+|`gobblin.yarn.app.name`|`GobblinYarn`|The Gobblin Yarn appliation name.|
+|`gobblin.yarn.app.queue`|`default`|The Yarn queue the Gobblin Yarn application will run in.|
+|`gobblin.yarn.app.report.interval.minutes`|5|The interval in minutes between two Gobblin Yarn application status reports.|
+|`gobblin.yarn.app.master.memory.mbs`|512|How much memory in MBs to request for the container running the `GobblinApplicationMaster`.|
+
 
 ## Deployment
