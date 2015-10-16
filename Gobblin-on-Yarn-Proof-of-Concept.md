@@ -9,20 +9,28 @@ On another aspect, for high data volume data sources such as Kafka, Gobblin typi
 * In the MR mode, every Gobblin job run starts a new MR job, which costs a considerable amount of time to allocate and start the containers for running the mapper/reducer tasks. This cost can be totally eliminated if the containers are already up and running.
 * Each Gobblin job running in the MR mode requests a new set of containers and releases them upon job completion. So it's impossible for two jobs to share the containers even though the containers are perfectly capable of running tasks of both jobs.
 * A MR job can only hold its containers for a limited of time, beyond which the job may get killed. Real-time data ingestion, however, requires the ingestion tasks to be running all the time or alternatively dividing a continuous data stream into well-defined mini-batches (as in Spark Streaming) that can be promptly executed once created. Both require long-running containers, which are not supported in the MR mode. 
-     
+
+Those deficiencies motivated the work on making Gobblin run on Yarn as a native Yarn application. Running Gobblin as a native Yarn application allows much more control over container provisioning and lifecycle management so it's possible to keep the containers running continuously. It also makes it possible to dynamically change the number of containers at runtime depending on the load to further improve the resource efficiency, something that's impossible in the MR mode.         
 
 ## Architecture
 
+
+
 ### Gobblin ApplicationMaster
 
-
+The `ApplicationMaster` process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services.
 
 ### Gobblin WorkUnit Runner
 
 ## Log Aggregation
 
 
-
 ## Security and Token Management
+
+## Configuration Properties
+
+|Property|Default Value|Description|
+|`gobblin.yarn.app.name`|N/A|The Gobblin Yarn appliation name.|
+|`gobblin.yarn.app.queue`|Default queue as configured for the Yarn cluster.|The Yarn queue the Gobblin Yarn application will run in.|
 
 ## Deployment
