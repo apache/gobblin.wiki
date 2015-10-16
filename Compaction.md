@@ -20,42 +20,50 @@ Gobblin provides two compactors out-of-the-box, a MapReduce compactor and a Hive
 
 The MapReduce compactor can be used to deduplicate on all or certain fields of the records. For duplicate records, one of them will be preserved; there is no guarantee which one will be preserved.
 
-A use case of MapReduce Compactor is for Kafka records deduplication.
+A use case of MapReduce Compactor is for Kafka records deduplication. We will use the following example use case to explain the MapReduce Compactor.
 
-### Basic Usage
-
-`MRCompactor.compact()` is the entry point for MapReduce-based compaction. The input data to be compacted is specified by `compaction.input.dir`. Each subdir under `compaction.input.dir` is considered a _topic_. Each topic may contain multiple _datasets_, each of which is a unit for compaction. It is up to `MRCompactorJobPropCreator` to determine what is a dataset under each topic. If a topic has multiple levels of folders, subsequent levels can be specified using `compaction.input.subdir`.
-
-**Example**: suppose the root folder for your input data is `/data/kafka_topics`. There are three topics: `NewUserEvent`, `PasswordChangeEvent`, `PrivateMessageEvent`. The data for each topic is partitioned by hours, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06/14`. You want to run compaction on each day's 24 hourly folders, and publish a deduplicated daily folder, e.g., `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`.
-
-In this case each dataset contains the 24 hourly folder of a day, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/06`. A MapReduce job will be launched for each such dataset to deduplicate the records and publish output folder `/data/kafka_topics/NewUserEvent/daily_deduped/2015/10/06`. You may use the following config properties:
-
-```
-compaction.input.dir=/data/kafka_topics
-compaction.dest.dir=/data/kafka_topics
-compaction.input.subdir=hourly
-compaction.dest.subdir=daily_deduped
-compaction.folder.pattern=YYYY/MM/dd
-compaction.timebased.max.time.ago=3d
-compaction.timebased.min.time.ago=1d
-compaction.jobprops.creator.class=gobblin.compaction.mapreduce.MRCompactorTimeBasedJobPropCreator
-compaction.job.runner.class=gobblin.compaction.mapreduce.avro.MRCompactorAvroKeyDedupJobRunner (if your data is Avro)
-```
-
-If your data format is not Avro, you can implement a different job runner class for deduplicating your data format. `compaction.timebased.max.time.ago` and `compaction.timebased.min.time.ago` are used to control the earliest and latest folders to be processed, e.g., if there values are 3d and 1d, respectively, and suppose the current time is 10/07 9am, it will not process folders on 10/04 or before (since they are more than 3 days ago) or folders on 10/07 (since they are less than 1 day ago). (■)
-
-### Non-deduping Compaction via Map-only Jobs
-
-If deduplication is not needed, for example you simply want to consolidate files in 24 hourly folders into a single daily folder, you may set `compaction.deduplicate=false`.
-
-### Handling Late Records
-
-Late records are records that arrived at a folder after compaction on this folder has started. We explain how Gobblin handles late records using the following example.
+### Example Use Case
 
 Suppose we ingest data from a Kafka broker, and we would like to publish the data by hour and by day, both of which are deduplicated:
 - Data in the Kafka broker is first ingested into an `hourly_staging` folder, e.g., `/data/kafka_topics/NewUserEvent/hourly_staging/2015/10/29/08...`
 - A compaction with deduplication runs hourly, consumes data in `hourly_staging` and publish data into `hourly`, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/29/08...`
 - A non-deduping compaction runs daily, consumes data in `hourly` and publish data into `daily`, e.g., `/data/kafka_topics/NewUserEvent/daily/2015/10/29...`
+
+### Basic Usage
+
+`MRCompactor.compact()` is the entry point for MapReduce-based compaction. The input data to be compacted is specified by `compaction.input.dir`. Each subdir under `compaction.input.dir` is considered a _topic_. Each topic may contain multiple _datasets_, each of which is a unit for compaction. It is up to `MRCompactorJobPropCreator` to determine what is a dataset under each topic. If a topic has multiple levels of folders, subsequent levels can be specified using `compaction.input.subdir`.
+
+In the above example use case, for hourly compaction, each dataset contains an hour's data in the `hourly_staging` folder, e.g., `/data/kafka_topics/NewUserEvent/hourly_staging/2015/10/29/08`; for daily compaction, each dataset contains 24 hourly folder of a day, e.g., `/data/kafka_topics/NewUserEvent/hourly/2015/10/29`. In hourly compaction, you may use the following config properties:
+
+```
+compaction.input.dir=/data/kafka_topics
+compaction.dest.dir=/data/kafka_topics
+compaction.input.subdir=hourly_staging
+compaction.dest.subdir=hourly
+compaction.folder.pattern=YYYY/MM/dd
+compaction.timebased.max.time.ago=3h
+compaction.timebased.min.time.ago=1h
+compaction.jobprops.creator.class=gobblin.compaction.mapreduce.MRCompactorTimeBasedJobPropCreator
+compaction.job.runner.class=gobblin.compaction.mapreduce.avro.MRCompactorAvroKeyDedupJobRunner (if your data is Avro)
+```
+
+If your data format is not Avro, you can implement a different job runner class for deduplicating your data format. `compaction.timebased.max.time.ago` and `compaction.timebased.min.time.ago` are used to control the earliest and latest folders to be processed, e.g., if there values are 3h and 1h, respectively, and suppose the current time is 10/07 9:20am, it will not process folders on 10/07/06 or before (since they are more than 3 hours ago) or folders on 10/07/09 (since they are less than 1 hour ago).
+
+### Non-deduping Compaction via Map-only Jobs
+
+There are two types of Non-deduping compaction.
+- **Type 1**: deduplication is not needed, for example you simply want to consolidate files in 24 hourly folders into a single daily folder.
+- **Type 2**: deduplication is needed, i.e., the published data should not contain duplicates, but the input data are already deduplicated. The daily compaction in the above example use case is of this type.
+
+Property `compaction.input.deduplicated` specifies whether the input data are deduplicated (default is false), and property `compaction.output.deduplicated` specifies whether the output data should be deduplicated (default is true). For type 1 deduplication, set both to false. For type 2 deduplication, set both to true.
+
+The reason these two types of compaction need to be separated is because of late data handling, which we will explain next.
+
+### Handling Late Records
+
+Late records are records that arrived at a folder after compaction on this folder has started. We explain how Gobblin handles late records using the following example.
+
+
 
 In this use case, both hourly compaction and daily compaction need a mechanism to handle late records. For hourly compaction, late records are records that arrived at an `hourly_staging` folder after the hourly compaction of that folder has started. It is similar for daily compaction.
 
