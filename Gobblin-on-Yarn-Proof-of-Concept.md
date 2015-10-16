@@ -24,6 +24,7 @@ The `ApplicationMaster` process runs the `GobblinApplicationMaster`, which uses 
 
 ## Log Aggregation
 
+Both the Gobblin ApplicationMaster and WorkUnitRunner run a `LogCopier` that periodically copies new entries of both `stdout` and `stderr` logs of the corresponding processes from the containers to a central location on HDFS under the directory `${gobblin.yarn.work.dir}/_applogs`. The Gobblin YarnApplicationLauncher also runs a `LogCopier` that periodically copies new log entries from log files under `${gobblin.yarn.work.dir}/_applogs` on HDFS to the local filesystem under the directory configured by the property `gobblin.yarn.logs.sink.root.dir`. 
 
 ## Security and Delegation Token Management
 
@@ -60,7 +61,7 @@ In additional to the common Gobblin configuration properties, documented in [`Co
 |`gobblin.yarn.job.conf.package.path`||The path to the package containing Gobblin job configuration files. The following package archive file types are supported: `zip`, `tar`, `tar.gz`, and `jar`.|
 |`gobblin.yarn.logs.sink.root.dir`||The directory on local filesystem on the driver/client side where the aggregated container logs of both the ApplicationMaster and WorkUnitRunner are stored.|
 |`gobblin.yarn.keytab.file.path`||The path to the Kerberos keytab file used for keytab-based authentication/login.|
-|`gobblin.yarn.keytab.principal.name`|`<login-user>/localhost@LOCALHOST`|The principal name of the keytab.|
+|`gobblin.yarn.keytab.principal.name`||The principal name of the keytab.|
 |`gobblin.yarn.login.interval.minutes`|1440|The interval in minutes between two keytab logins.|
 |`gobblin.yarn.token.renew.interval.minutes`|720|The interval in minutes between two delegation token renews.|
 
