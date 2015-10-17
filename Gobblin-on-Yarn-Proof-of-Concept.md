@@ -22,7 +22,7 @@ The assignment of tasks to existing containers (or participants in Helix's term)
 
 ### Gobblin ApplicationMaster
 
-The ApplicationMaster process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services supporting the operation of the ApplicationMaster process. The services running in `GobblinApplicationMaster` will be discussed later. When it starts, the first thing `GobblinApplicationMaster` does is to connect to ZooKeeper and register itself as a Helix controller. It then starts the `ServiceManager`, which in turn starts the services it manages. 
+The ApplicationMaster process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services supporting the operation of the ApplicationMaster process. The services running in `GobblinApplicationMaster` will be discussed later. When it starts, the first thing `GobblinApplicationMaster` does is to connect to ZooKeeper and register itself as a Helix _controller_. It then starts the `ServiceManager`, which in turn starts the services it manages, as described below. 
 
 #### `YarnService`
 
@@ -47,6 +47,8 @@ The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMas
 
 
 ### Gobblin WorkUnitRunner
+
+The WorkUnitRunner process runs the `GobblinWorkUnitRunner`, which uses a `ServiceManager` to manage the services supporting the operation of the WorkUnitRunner process. The services running in `GobblinWorkUnitRunner` will be discussed later. When it starts, the first thing `GobblinWorkUnitRunner` does is to connect to ZooKeeper and register itself as a Helix _participant_. It then starts the `ServiceManager`, which in turn starts the services it manages, as discussed below. 
 
 #### `TaskExecutor`
 
