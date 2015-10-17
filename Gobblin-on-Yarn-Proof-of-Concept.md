@@ -16,7 +16,7 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 
 ### The Role of Apache Helix
 
-[`Apache Helix`](http://helix.apache.org/) is mainly used for managing the cluster of containers and running the `WorkUnit`s through its [`Distributed Task Execution Framework`](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
+[Apache Helix](http://helix.apache.org/) is mainly used for managing the cluster of containers and running the `WorkUnit`s through its [Distributed Task Execution Framework](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
 
 The assignment of tasks to existing containers (or participants in Helix's term) is handled by Helix through a finite state model named the `TaskStateModel`. Using this `TaskStateModel`, Helix is also able to do task rebalancing in case new containers get added or some existing containers die. Helix also supports a way of doing messaging between different components of a cluster, e.g., between the controller to the participants, or between the client and the controller. The Gobblin Yarn application uses this messaging mechanism to implement graceful shutdown initiated by the client delegation token renew notifications from the client to the ApplicationMaster and the WorkUnitRunner containers.
 
@@ -36,11 +36,11 @@ This design makes it switch to a different resource manager, e.g., Mesos, by rep
 
 #### `GobblinHelixJobScheduler`
 
-`GobblinApplicationMaster` runs the `GobblinHelixJobScheduler` that schedules jobs to run through the Helix [`Distributed Task Execution Framework`](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
+`GobblinApplicationMaster` runs the `GobblinHelixJobScheduler` that schedules jobs to run through the Helix [Distributed Task Execution Framework](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
 
 #### `LogCopier`
 
-The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMaster logs in near real-time from the machine running the ApplicationMaster container to a central location on HDFS so the logs can be accessed at runtime.   
+The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMaster logs in near real-time from the machine running the ApplicationMaster container to a central location on HDFS so the logs can be accessed at runtime. More details on this can be found in [Log Aggregation](https://github.com/linkedin/gobblin/wiki/Gobblin-on-Yarn-Proof-of-Concept#log-aggregation).
 
 #### `YarnContainerSecurityManager`
 
@@ -53,6 +53,8 @@ The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMas
 #### `GobblinHelixTaskStateTracker`
 
 #### `LogCopier`
+
+The service `LogCopier` in `GobblinWorkUnitRunner` streams the WorkUnitRunner logs in near real-time from the machine running the WorkUnitRunner container to a central location on HDFS so the logs can be accessed at runtime. More details on this can be found in [Log Aggregation](https://github.com/linkedin/gobblin/wiki/Gobblin-on-Yarn-Proof-of-Concept#log-aggregation).
 
 #### `YarnContainerSecurityManager`
 
