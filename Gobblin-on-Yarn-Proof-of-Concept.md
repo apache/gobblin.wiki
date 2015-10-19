@@ -1,11 +1,11 @@
 Table of Contents
 --------------------
-[Introduction](#introduction)
-[Architecture](#architecture)
-[Log Aggregation](#log-aggregation)
-[Security and Delegation Token Management](#security-and-delegation-token-management)
-[Configuration Properties](#configuration-properties)
-[Deployment](#deployment)
+* [Introduction](#introduction)
+* [Architecture](#architecture)
+* [Log Aggregation](#log-aggregation)
+* [Security and Delegation Token Management](#security-and-delegation-token-management)
+* [Configuration Properties](#configuration-properties)
+* [Deployment](#deployment)
 
 ## Introduction
 
