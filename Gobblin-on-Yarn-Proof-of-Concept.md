@@ -22,6 +22,19 @@ The assignment of tasks to available containers (or participants in Helix's term
 
 Heiix relies on ZooKeeper for its operations, and particularly for maintaining the state of the cluster and the resources (tasks in this case). Both the Helix controller and participants connect to ZooKeeper during their entire lifetime. The ApplicationMaster serves as the Helix controller and the worker containers serve as the Helix participants, respectively, as discussed in details below.  
 
+### Gobblin Yarn Application Launcher
+
+The Gobblin Yarn Application Launcher (implemented by class `GobblinYarnAppLauncher`) is the client/driver of a Gobblin Yarn application. The first thing the `GobblinYarnAppLauncher` does when it starts is to register itself with Helix as a _spectator_ and creates a new Helix cluster with name specified through the configuration property `gobblin.yarn.helix.cluster.name`, if no cluster with the name exists. 
+
+The `GobblinYarnAppLauncher` then sets up the Gobblin Yarn application and submits it to run on Yarn. Once the Yarn application successfully starts running, it starts an application state monitor that periodically checks the state of the Gobblin Yarn application. If the state is one of the exit states (`FINISHED`, `FAILED`, or `KILLED`), the `GobblinYarnAppLauncher` shuts down itself. 
+
+Upon successfully submitting the application to run on Yarn, the `GobblinYarnAppLauncher` also starts a `ServiceManager` that manages the following services that auxiliate the running of the application:
+
+#### `YarnAppSecurityManager`
+
+#### `LogCopier`
+
+
 ### Gobblin ApplicationMaster
 
 The ApplicationMaster process runs the `GobblinApplicationMaster`, which uses a `ServiceManager` to manage the services supporting the operation of the ApplicationMaster process. The services running in `GobblinApplicationMaster` will be discussed later. When it starts, the first thing `GobblinApplicationMaster` does is to connect to ZooKeeper and register itself as a Helix _controller_. It then starts the `ServiceManager`, which in turn starts the services it manages, as described below. 
@@ -48,7 +61,7 @@ The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMas
 
 #### `YarnContainerSecurityManager`
 
-The `YarnContainerSecurityManager` runs in both the ApplicationMaster and the WorkUnitRunner. When it starts, it registers a message handler with the `HelixManager` for handling messages indicating that the delegation token has been updated. Once such a message is received, the `YarnContainerSecurityManager` gets the path to the file storing the token on HDFS, reads the token, and refreshes the the current login user with the token.
+The `YarnContainerSecurityManager` runs in both the ApplicationMaster and the WorkUnitRunner. When it starts, it registers a message handler with the `HelixManager` for handling messages on refreshes of the delegation token. Once such a message is received, the `YarnContainerSecurityManager` gets the path to the token file on HDFS from the message, and refreshes the the current login user with the token read from the file.
 
 ### Gobblin WorkUnitRunner
 
@@ -63,6 +76,8 @@ The WorkUnitRunner process runs the `GobblinWorkUnitRunner`, which uses a `Servi
 The service `LogCopier` in `GobblinWorkUnitRunner` streams the WorkUnitRunner logs in near real-time from the machine running the WorkUnitRunner container to a central location on HDFS so the logs can be accessed at runtime. More details on this can be found in [Log Aggregation](https://github.com/linkedin/gobblin/wiki/Gobblin-on-Yarn-Proof-of-Concept#log-aggregation).
 
 #### `YarnContainerSecurityManager`
+
+The `YarnContainerSecurityManager` in `GobblinWorkUnitRunner` works in the same way as it in `GobblinApplicationMaster`. 
 
 ## Log Aggregation
 
