@@ -1,4 +1,11 @@
-
+Table of Contents
+--------------------
+[Introduction](#introduction)
+[Architecture](#architecture)
+[Log Aggregation](#log-aggregation)
+[Security and Delegation Token Management](#security-and-delegation-token-management)
+[Configuration Properties](#configuration-properties)
+[Deployment](#deployment)
 
 ## Introduction
 
@@ -132,6 +139,8 @@ In additional to the common Gobblin configuration properties, documented in [`Co
 ## Deployment
 
 A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 2.x (`2.3.0` and above recommended) and a ZooKeeper cluster. Make sure the client machine (typically the gateway of the Yarn cluster) is able to access the ZooKeeper instance. 
+
+### Supporting Existing Gobblin Jobs
 
 ```
 
