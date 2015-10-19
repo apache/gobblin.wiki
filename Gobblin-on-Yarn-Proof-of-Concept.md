@@ -1,11 +1,15 @@
 Table of Contents
 --------------------
-* [Introduction](#introduction)
-* [Architecture](#architecture)
-* [Log Aggregation](#log-aggregation)
-* [Security and Delegation Token Management](#security-and-delegation-token-management)
-* [Configuration Properties](#configuration-properties)
-* [Deployment](#deployment)
+* [1. Introduction](#introduction)
+* [2. Architecture](#architecture)
+* [1.1 Overview](#overview)
+* [1.2 Gobblin Yarn Application Launcher](#gobblin-yarn-application-launcher)
+* [1.3 Gobblin ApplicationMaster](#gobblin-applicationmaster)
+* [1.4 Gobblin WorkUnitRunner](#gobblin-workunitrunner)
+* [3. Log Aggregation](#log-aggregation)
+* [4. Security and Delegation Token Management](#security-and-delegation-token-management)
+* [5. Configuration Properties](#configuration-properties)
+* [6. Deployment](#deployment)
 
 ## Introduction
 
@@ -20,6 +24,8 @@ On another aspect, for high data volume data sources such as Kafka, Gobblin typi
 Those deficiencies motivated the work on making Gobblin run on Yarn as a native Yarn application. Running Gobblin as a native Yarn application allows much more control over container provisioning and lifecycle management so it's possible to keep the containers running continuously. It also makes it possible to dynamically change the number of containers at runtime depending on the load to further improve the resource efficiency, something that's impossible in the MR mode.         
 
 ## Architecture
+
+### Overview
 
 ### The Role of Apache Helix
 
