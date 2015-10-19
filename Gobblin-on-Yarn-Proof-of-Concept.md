@@ -39,8 +39,11 @@ Upon successfully submitting the application to run on Yarn, the `GobblinYarnApp
 
 #### `YarnAppSecurityManager`
 
+The `YarnAppSecurityManager` works with the `YarnContainerSecurityManager` running in the ApplicationMaster and the WorkUnitRunner for a complete solution for security and delegation token management. The `YarnAppSecurityManager` is responsible for periodically logging in through a Kerberos keytab and getting the delegation token refreshed regularly after each login. Each time the delegation token is refreshed, the `YarnContainerSecurityManager` writes the refreshed token to a file on HDFS and sends a message to the ApplicationMaster and each WorkUnitRunner, notifying them the refresh of the delegation token. Checkout [`YarnContainerSecurityManager`](#yarncontainersecuritymanager) on how the other side of this system works.
+
 #### `LogCopier`
 
+The service `LogCopier` in `GobblinYarnAppLauncher` streams the ApplicationMaster and WorkUnitRunner logs in near real-time from the central location on HDFS where the logs are streamed to from the ApplicationMaster and WorkUnitRunner containers, to the local directory specified through the configuration property `gobblin.yarn.logs.sink.root.dir` on the machine where the `GobblinYarnAppLauncher` runs. More details on this can be found in [Log Aggregation](https://github.com/linkedin/gobblin/wiki/Gobblin-on-Yarn-Proof-of-Concept#log-aggregation).
 
 ### Gobblin ApplicationMaster
 
