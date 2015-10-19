@@ -11,6 +11,8 @@ Table of Contents
 * [4. Security and Delegation Token Management](#security-and-delegation-token-management)
 * [5. Configuration Properties](#configuration-properties)
 * [6. Deployment](#deployment)
+  * [6.1 Supporting Existing Gobblin Jobs](#supporting-existing-gobblin-jobs)
+* [7. Monitoring](#monitoring)
 
 ## Introduction
 
@@ -160,6 +162,60 @@ In additional to the common Gobblin configuration properties, documented in [`Co
 |`gobblin.yarn.login.interval.minutes`|1440|The interval in minutes between two keytab logins.|
 |`gobblin.yarn.token.renew.interval.minutes`|720|The interval in minutes between two delegation token renews.|
 
+The Gobblin Yarn application uses the [Typesafe Config](https://github.com/typesafehub/config) library to handle the application configuration. Following [Typesafe Config](https://github.com/typesafehub/config)'s model, the Gobblin Yarn application uses a single file named `application.conf` for all configuration properties and another file named `reference.conf` for default values. A sample `application.conf` is shown below: 
+```
+# Yarn/Helix configuration properties
+gobblin.yarn.helix.cluster.name=GobblinYarnTest
+gobblin.yarn.app.name=GobblinYarnTest
+gobblin.yarn.app.master.memory.mbs=256
+gobblin.yarn.app.report.interval.minutes=5
+gobblin.yarn.initial.containers=1
+gobblin.yarn.container.memory.mbs=512
+gobblin.yarn.lib.jars.dir="/home/gobblin/gobblin-dist/lib/"
+gobblin.yarn.app.master.files.local="/home/gobblin/gobblin-dist/conf/log4j-yarn.properties,/home/gobblin/gobblin-dist/conf/application.conf,/home/gobblin/gobblin-dist/conf/reference.conf"
+gobblin.yarn.container.files.local=${gobblin.yarn.app.master.files.local}
+gobblin.yarn.job.conf.package.path="/home/gobblin/gobblin-dist/job-conf.tar"
+gobblin.yarn.zk.connection.string="localhost:2181"
+gobblin.yarn.login.interval.minutes=720
+gobblin.yarn.token.renew.interval.minutes=360
+gobblin.yarn.keytab.file.path="/home/gobblin/gobblin.headless.keytab"
+gobblin.yarn.keytab.principal.name=user
+gobblin.yarn.app.master.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m -Dconfig.trace=loads"
+gobblin.yarn.container.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m -Dconfig.trace=loads"
+gobblin.yarn.logs.sink.root.dir=/home/gobblin/gobblin-dist/applogs
+
+# File system URIs
+fs.uri="hdfs://localhost:9000"
+writer.fs.uri=${fs.uri}
+state.store.fs.uri=${fs.uri}
+
+# Writer related configuration properties
+writer.destination.type=HDFS
+writer.output.format=AVRO
+writer.staging.dir=/user/gobblin/gobblin-yarn/task-staging
+writer.output.dir=/user/gobblin/gobblin-yarn/task-output
+
+# Data publisher related configuration properties
+data.publisher.type=gobblin.publisher.BaseDataPublisher
+data.publisher.final.dir=/user/gobblin/gobblin-yarn/job-output
+data.publisher.replace.final.dir=false
+
+# Directory where job/task state files are stored
+state.store.dir=/user/gobblin/gobblin-yarn/state-store
+
+# Directory where error files from the quality checkers are stored
+qualitychecker.row.err.file=/user/gobblin/gobblin-yarn/err
+
+# Disable job locking for now
+job.lock.enabled=false
+
+# Directory where job locks are stored
+job.lock.dir=/user/gobblin/gobblin-yarn/locks
+
+# Directory where metrics log files are stored
+metrics.log.dir=/user/gobblin/gobblin-yarn/metrics
+```
+
 ## Deployment
 
 A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 2.x (`2.3.0` and above recommended) and a ZooKeeper cluster. Make sure the client machine (typically the gateway of the Yarn cluster) is able to access the ZooKeeper instance. 
@@ -168,6 +224,6 @@ A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 
 
 Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes. To run existing Gobblin jobs, simply put the job configuration files into a `zip`, `tar`, or `tar.gz` file and setting the configuration property `gobblin.yarn.job.conf.package.path` to point to the archive file on the local file system on the client. When the Gobblin Yarn application starts, Yarn will make sure the file gets copied to the ApplicationMaster and properly uncompressed. The `GobblinHelixJobScheduler` then loads the job configuration files and schedule the jobs to run.
 
-```
+## Monitoring
 
-```
+TBA.
