@@ -27,6 +27,14 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 
 ### Overview
 
+The architecture of Gobblin on Yarn is illustrated in the following diagram. A Gobblin Yarn application consists of three components: the Yarn Application Launcher, the Yarn ApplicationMaster (serving as the Helix _controller_), and the Yarn WorkUnitRunner (serving as the Helix _participant_).
+
+<p align="center">
+  <figure>
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Yarn-with-Helix.png alt="Gobblin Image" width="800">
+  </figure>
+</p>
+
 ### The Role of Apache Helix
 
 [Apache Helix](http://helix.apache.org/) is mainly used for managing the cluster of containers and running the `WorkUnit`s through its [Distributed Task Execution Framework](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
@@ -155,7 +163,7 @@ A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 
 
 ### Supporting Existing Gobblin Jobs
 
-Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes.
+Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes. To run existing Gobblin jobs, simply put the job configuration files into a `zip`, `tar`, or `tar.gz` file and setting the configuration property `gobblin.yarn.job.conf.package.path` to point to the archive file on the local file system on the client. When the Gobblin Yarn application starts, Yarn will make sure the file gets copied to the ApplicationMaster and properly uncompressed. The `GobblinHelixJobScheduler` then loads the job configuration files and schedule the jobs to run.
 
 ```
 
