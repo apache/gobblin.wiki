@@ -79,7 +79,11 @@ The WorkUnitRunner process runs the `GobblinWorkUnitRunner`, which uses a `Servi
 
 #### `TaskExecutor`
 
+The `TaskExecutor` remains the same as in the standalone and MR modes, and is purely responsible for running tasks assigned to a WorkUnitRunner. 
+
 #### `GobblinHelixTaskStateTracker`
+
+The `GobblinHelixTaskStateTracker` has a similar responsibility as the `LocalTaskStateTracker` and `MRTaskStateTracker`: keeping track of the state of running tasks including operational metrics, e.g., total records pulled, records pulled per second, total bytes pulled, bytes pulled per second, etc.
 
 #### `LogCopier`
 
