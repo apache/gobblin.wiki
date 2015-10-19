@@ -18,7 +18,9 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 
 [Apache Helix](http://helix.apache.org/) is mainly used for managing the cluster of containers and running the `WorkUnit`s through its [Distributed Task Execution Framework](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
 
-The assignment of tasks to existing containers (or participants in Helix's term) is handled by Helix through a finite state model named the `TaskStateModel`. Using this `TaskStateModel`, Helix is also able to do task rebalancing in case new containers get added or some existing containers die. Helix also supports a way of doing messaging between different components of a cluster, e.g., between the controller to the participants, or between the client and the controller. The Gobblin Yarn application uses this messaging mechanism to implement graceful shutdown initiated by the client delegation token renew notifications from the client to the ApplicationMaster and the WorkUnitRunner containers.
+The assignment of tasks to available containers (or participants in Helix's term) is handled by Helix through a finite state model named the `TaskStateModel`. Using this `TaskStateModel`, Helix is also able to do task rebalancing in case new containers get added or some existing containers die. Helix also supports a way of doing messaging between different components of a cluster, e.g., between the controller to the participants, or between the client and the controller. The Gobblin Yarn application uses this messaging mechanism to implement graceful shutdown initiated by the client as well as delegation token renew notifications from the client to the ApplicationMaster and the WorkUnitRunner containers.
+
+Heiix relies on ZooKeeper for its operations, and particularly for maintaining the state of the cluster and the resources (tasks in this case). Both the Helix controller and participants connect to ZooKeeper during their entire lifetime. The ApplicationMaster serves as the Helix controller and the worker containers serve as the Helix participants, respectively, as discussed in details below.  
 
 ### Gobblin ApplicationMaster
 
@@ -36,7 +38,9 @@ This design makes it switch to a different resource manager, e.g., Mesos, by rep
 
 #### `GobblinHelixJobScheduler`
 
-`GobblinApplicationMaster` runs the `GobblinHelixJobScheduler` that schedules jobs to run through the Helix [Distributed Task Execution Framework](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). 
+`GobblinApplicationMaster` runs the `GobblinHelixJobScheduler` that schedules jobs to run through the Helix [Distributed Task Execution Framework](http://helix.apache.org/0.7.1-docs/recipes/task_dag_execution.html). For each Gobblin job run, the `GobblinHelixJobScheduler` starts a `GobblinHelixJobLauncher` that wraps the Gobblin job into a Helix job and each Gobblin `Task` into a `GobblinHelixTask`, which implements the Helix's `Task` interface so Helix knows how to execute it. The `GobblinHelixJobLauncher` then submits the job to a Helix job queue named after the Gobblin job name, from which the Helix Distributed Task Execution Framework picks up the job and runs its tasks through the live participants (available containers).
+
+Like the `LocalJobLauncher` and `MRJobLauncher`, the `GobblinHelixJobLauncher` handles output data commit and job state persistence.   
 
 #### `LogCopier`
 
@@ -44,7 +48,7 @@ The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMas
 
 #### `YarnContainerSecurityManager`
 
-
+The `YarnContainerSecurityManager` runs in both the ApplicationMaster and the WorkUnitRunner. When it starts, it registers a message handler with the `HelixManager` for handling messages indicating that the delegation token has been updated. Once such a message is received, the `YarnContainerSecurityManager` gets the path to the file storing the token on HDFS, reads the token, and refreshes the the current login user with the token.
 
 ### Gobblin WorkUnitRunner
 
@@ -117,4 +121,3 @@ A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 
 ```
 
 ```
-
