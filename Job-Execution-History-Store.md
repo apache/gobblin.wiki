@@ -158,6 +158,8 @@ For each query type, there are also some option fields that can be used to contr
 }
 ```
 
+The API is built with [rest.li](http://www.rest.li), which generates documentation on compilation and can be found at `http://<hostname:port>/restli/docs`.
+
 ### Example Queries
 *Fetch the 10 most recent job executions with a job name `TestJobName`*
 ```bash
