@@ -167,55 +167,67 @@ The Gobblin Yarn application uses the [Typesafe Config](https://github.com/types
 # Yarn/Helix configuration properties
 gobblin.yarn.helix.cluster.name=GobblinYarnTest
 gobblin.yarn.app.name=GobblinYarnTest
-gobblin.yarn.app.master.memory.mbs=256
-gobblin.yarn.app.report.interval.minutes=5
-gobblin.yarn.initial.containers=1
-gobblin.yarn.container.memory.mbs=512
 gobblin.yarn.lib.jars.dir="/home/gobblin/gobblin-dist/lib/"
 gobblin.yarn.app.master.files.local="/home/gobblin/gobblin-dist/conf/log4j-yarn.properties,/home/gobblin/gobblin-dist/conf/application.conf,/home/gobblin/gobblin-dist/conf/reference.conf"
 gobblin.yarn.container.files.local=${gobblin.yarn.app.master.files.local}
 gobblin.yarn.job.conf.package.path="/home/gobblin/gobblin-dist/job-conf.tar"
-gobblin.yarn.zk.connection.string="localhost:2181"
-gobblin.yarn.login.interval.minutes=720
-gobblin.yarn.token.renew.interval.minutes=360
 gobblin.yarn.keytab.file.path="/home/gobblin/gobblin.headless.keytab"
-gobblin.yarn.keytab.principal.name=user
-gobblin.yarn.app.master.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m -Dconfig.trace=loads"
-gobblin.yarn.container.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m -Dconfig.trace=loads"
+gobblin.yarn.keytab.principal.name=gobblin
+gobblin.yarn.app.master.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m"
+gobblin.yarn.container.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m"
 gobblin.yarn.logs.sink.root.dir=/home/gobblin/gobblin-dist/applogs
 
 # File system URIs
-fs.uri="hdfs://localhost:9000"
 writer.fs.uri=${fs.uri}
 state.store.fs.uri=${fs.uri}
 
 # Writer related configuration properties
 writer.destination.type=HDFS
 writer.output.format=AVRO
-writer.staging.dir=/user/gobblin/gobblin-yarn/task-staging
-writer.output.dir=/user/gobblin/gobblin-yarn/task-output
+writer.staging.dir=${gobblin.yarn.work.dir}/task-staging
+writer.output.dir=${gobblin.yarn.work.dir}/task-output
 
 # Data publisher related configuration properties
 data.publisher.type=gobblin.publisher.BaseDataPublisher
-data.publisher.final.dir=/user/gobblin/gobblin-yarn/job-output
+data.publisher.final.dir=${gobblin.yarn.work.dir}/job-output
 data.publisher.replace.final.dir=false
 
 # Directory where job/task state files are stored
-state.store.dir=/user/gobblin/gobblin-yarn/state-store
+state.store.dir=${gobblin.yarn.work.dir}/state-store
 
 # Directory where error files from the quality checkers are stored
-qualitychecker.row.err.file=/user/gobblin/gobblin-yarn/err
+qualitychecker.row.err.file=${gobblin.yarn.work.dir}/err
 
 # Disable job locking for now
 job.lock.enabled=false
 
 # Directory where job locks are stored
-job.lock.dir=/user/gobblin/gobblin-yarn/locks
+job.lock.dir=${gobblin.yarn.work.dir}/locks
 
 # Directory where metrics log files are stored
-metrics.log.dir=/user/gobblin/gobblin-yarn/metrics
+metrics.log.dir=${gobblin.yarn.work.dir}/metrics
 ```
 
+A sample `reference.conf` is shown below:
+
+```
+# Yarn/Helix configuration properties
+gobblin.yarn.app.queue=default
+gobblin.yarn.helix.cluster.name=GobblinYarn
+gobblin.yarn.app.name=GobblinYarn
+gobblin.yarn.app.master.memory.mbs=512
+gobblin.yarn.app.master.cores=1
+gobblin.yarn.app.report.interval.minutes=5
+gobblin.yarn.initial.containers=1
+gobblin.yarn.container.memory.mbs=512
+gobblin.yarn.container.cores=1
+gobblin.yarn.keytab.login.interval.minutes=1440
+gobblin.yarn.token.renew.interval.minutes=720
+gobblin.yarn.work.dir=/user/gobblin/gobblin-yarn
+gobblin.yarn.zk.connection.string="localhost:2181"
+
+fs.uri="hdfs://localhost:9000"
+```
 ## Deployment
 
 A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 2.x (`2.3.0` and above recommended) and a ZooKeeper cluster. Make sure the client machine (typically the gateway of the Yarn cluster) is able to access the ZooKeeper instance. 
