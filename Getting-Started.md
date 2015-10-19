@@ -4,11 +4,13 @@ This page will guide you to set up Gobblin, and run a quick and simple first job
 
 * Checkout Gobblin:
 
-`git clone https://github.com/linkedin/gobblin.git`
+```bash
+git clone https://github.com/linkedin/gobblin.git
+```
 
 * Build Gobblin: Gobblin is built using Gradle.
 
-```
+```bash
 cd gobblin
 ./gradlew clean build
 ```
@@ -40,13 +42,16 @@ A list of commonly used configuration properties can be found here: [Configurati
 * Create a folder as Gobblin's working directory. Gobblin will write job output as well as other information there, such as locks and state-store (for more information, see the [Standalone Deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment) page). Set environment variable `GOBBLIN_WORK_DIR` to point to that folder.  
 <!---stakiar can we list all the folders under gobblin-dist and explain what each folder means -->
 * Unpack Gobblin distribution:
-```
+
+```bash
 tar -zxvf gobblin-dist.tar.gz
 cd gobblin-dist
 ```
 * Launch Gobblin:
 
-`bin/gobblin-standalone.sh start`
+```bash
+bin/gobblin-standalone.sh start
+```
 
 This script will launch Gobblin and pass the Gobblin configuration file ([gobblin-standalone.properties](https://github.com/linkedin/gobblin/blob/master/conf/gobblin-standalone.properties)) as an argument.
 
@@ -79,18 +84,23 @@ INFO  AbstractJobLauncher - Persisting job/task states of job job_PullFromWikipe
 
 * After the job is done, stop Gobblin by running
 
-`bin/gobblin-standalone.sh stop`
+```bash
+bin/gobblin-standalone.sh stop
+```
 
 The job output is written in `GOBBLIN_WORK_DIR/job-output` folder as an Avro file.
 
 To see the content of the job output, use the Avro tools to convert Avro to JSON. Download the latest version of Avro tools (e.g. avro-tools-1.7.7.jar):
 
-`curl -O http://central.maven.org/maven2/org/apache/avro/avro-tools/1.7.7/avro-tools-1.7.7.jar`
+```bash
+curl -O http://central.maven.org/maven2/org/apache/avro/avro-tools/1.7.7/avro-tools-1.7.7.jar
+```
 
 and run 
 
-`java -jar avro-tools-1.7.7.jar tojson --pretty [job_output].avro > output.json`
-`
+```bash
+java -jar avro-tools-1.7.7.jar tojson --pretty [job_output].avro > output.json
+```
 
 `output.json` will contain all retrieved records in JSON format.
 

@@ -1,9 +1,16 @@
-Job Execution History Store
+Table of Contents
 --------------------
+* [Overview] (#overview)
+* [Information Recorded] (#information-recorded)
+ * [Job Execution Information] (#job-execution-information)
+ * [Task Execution Information] (#task-execution-information)
+* [Default Implementation] (#default-implementation)
+* [Rest Query API] (#rest-query-api)
+* [Job Execution History Server] (#job-execution-history-server)
 
 Overview
 --------------------
-Gobblin provides the users a way of keeping tracking of executions of their jobs through the Job Execution History Store, which can be queried either directly if the implementation supports queries directly or through a Rest API. Note that using the Rest API needs the Job Execution History Server to be up and running. In the standalone deployment mode, the server will be started if the configuration property `job.execinfo.server.enabled` is set to `true`.  
+Gobblin provides the users a way of keeping tracking of executions of their jobs through the Job Execution History Store, which can be queried either directly if the implementation supports queries directly or through a Rest API. Note that using the Rest API needs the Job Execution History Server to be up and running. The Job Execution History Server will be discussed later. By default, writing to the Job Execution History Store is not enabled. To enable it, set configuration property `job.history.store.enabled` to `true`.
 
 Information Recorded
 --------------------------------
@@ -52,7 +59,7 @@ The following table summarizes task-level execution information the Job Executio
 
 Default Implementation
 --------------------------------
-The default implementation of the Job Execution History Store stores job execution information into a MySQL database in a few different tables. Specifically, the following tables are used and should be created before writing to the store is enabled. Checkout the MySQL [DDLs](https://github.com/linkedin/gobblin/wiki/files/gobblin_job_history_store_ddlwq.sql) of the tables for detailed columns of each table.
+The default implementation of the Job Execution History Store stores job execution information into a MySQL database in a few different tables. Specifically, the following tables are used and should be created before writing to the store is enabled. Checkout the MySQL [DDLs](https://github.com/linkedin/gobblin/blob/master/gobblin-metastore/src/main/resources/gobblin_job_history_store.sql) of the tables for detailed columns of each table.
 
 * Table `gobblin_job_executions` stores basic information about a job execution including the start and end times, job running state, number of launched and completed tasks, etc. 
 * Table `gobblin_task_executions` stores basic information on task executions of a job, including the start and end times, task running state, task failure message if any, etc, of each task. 
@@ -63,7 +70,7 @@ The default implementation of the Job Execution History Store stores job executi
 
 To enable writing to the MySQL-backed Job Execution History Store, the following configuration properties (with sample values) need to be set:
 
-```
+```properties
 job.history.store.url=jdbc:mysql://localhost/gobblin
 job.history.store.jdbc.driver=com.mysql.jdbc.Driver
 job.history.store.user=gobblin
@@ -71,7 +78,7 @@ job.history.store.password=gobblin
 ``` 
 
 
-Rest API for Queries
+Rest Query API
 --------------------------------
 
 The Job Execution History Store Rest API supports three types of queries: query by job name, query by job ID, or query by extract name. The query type can be specified using the field `idType` in the query json object and can have one of the values `JOB_NAME`, `JOB_ID`, or `TABLE`. All three query types require the field `id` in the query json object, which should have a proper value as documented in the following table. 
@@ -82,7 +89,7 @@ The Job Execution History Store Rest API supports three types of queries: query 
 |JOB_ID|Gobblin job ID.|
 |TABLE|A json object following the `TABLE` schema shown below.|
 
-```
+```json
 {
     "type": "record",
     "name": "Table",
@@ -123,7 +130,7 @@ For each query type, there are also some option fields that can be used to contr
 |`jobProperties`|`boolean`|This controls whether the returned record should include the job configuration properties.|
 |`taskProperties`|`boolean`|This controls whether the returned record should include the task configuration properties.|
 
-```
+```json
 {
     "type": "record",
     "name": "TimeRange",
@@ -150,3 +157,21 @@ For each query type, there are also some option fields that can be used to contr
     ]
 }
 ```
+
+The API is built with [rest.li](http://www.rest.li), which generates documentation on compilation and can be found at `http://<hostname:port>/restli/docs`.
+
+### Example Queries
+*Fetch the 10 most recent job executions with a job name `TestJobName`*
+```bash
+curl "http://<hostname:port>/jobExecutions/idType=JOB_NAME&id.string=TestJobName&limit=10"
+```
+
+Job Execution History Server
+--------------------------------
+The Job Execution History Server is a Rest server for serving queries on the Job Execution History Store through the Rest API described above. The Rest endpoint URL is configurable through the following configuration properties (with their default values):
+```properties
+rest.server.host=localhost
+rest.server.port=8080
+```
+
+**Note:** This server is started in the standalone deployment if configuration property `job.execinfo.server.enabled` is set to `true`.
