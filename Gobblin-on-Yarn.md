@@ -2,14 +2,19 @@ Table of Contents
 --------------------
 * [1. Introduction](#introduction)
 * [2. Architecture](#architecture)
-  * [1.1 Overview](#overview)
-  * [1.2 Gobblin Yarn Application Launcher](#gobblin-yarn-application-launcher)
-  * [1.3 Gobblin ApplicationMaster](#gobblin-applicationmaster)
-  * [1.4 Gobblin WorkUnitRunner](#gobblin-workunitrunner)
+  * [1.1. Overview](#overview)
+  * [1.2. The Role of Apache Helix](#the-role-of-apache-helix)
+  * [1.3. Gobblin Yarn Application Launcher](#gobblin-yarn-application-launcher)
+  * [1.4. Gobblin ApplicationMaster](#gobblin-applicationmaster)
+  * [1.5. Gobblin WorkUnitRunner](#gobblin-workunitrunner)
 * [3. Log Aggregation](#log-aggregation)
 * [4. Security and Delegation Token Management](#security-and-delegation-token-management)
-* [5. Configuration Properties](#configuration-properties)
+* [5. Configuration](#configuration)
+  * [5.1. Configuration Properties](#configuration-properties)
+  * [5.2. Configuration System](#configuration-system)
 * [6. Deployment](#deployment)
+  * [6.1. Supporting Existing Gobblin Jobs](#supporting-existing-gobblin-jobs)
+* [7. Monitoring](#monitoring)
 
 ## Introduction
 
@@ -26,6 +31,14 @@ Those deficiencies motivated the work on making Gobblin run on Yarn as a native 
 ## Architecture
 
 ### Overview
+
+The architecture of Gobblin on Yarn is illustrated in the following diagram. In addition to Yarn, Gobblin on Yarn also leverages [Apache Helix](http://helix.apache.org/), whose role is discussed in [The Role of Apache Helix](#the-role-of-apache-helix). A Gobblin Yarn application consists of three components: the Yarn Application Launcher, the Yarn ApplicationMaster (serving as the Helix _controller_), and the Yarn WorkUnitRunner (serving as the Helix _participant_). The following sections describe each component in details.
+
+<p align="center">
+  <figure>
+    <img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-on-Yarn-with-Helix.png alt="Gobblin Image" width="800">
+  </figure>
+</p>
 
 ### The Role of Apache Helix
 
@@ -45,7 +58,7 @@ Upon successfully submitting the application to run on Yarn, the `GobblinYarnApp
 
 #### `YarnAppSecurityManager`
 
-The `YarnAppSecurityManager` works with the `YarnContainerSecurityManager` running in the ApplicationMaster and the WorkUnitRunner for a complete solution for security and delegation token management. The `YarnAppSecurityManager` is responsible for periodically logging in through a Kerberos keytab and getting the delegation token refreshed regularly after each login. Each time the delegation token is refreshed, the `YarnContainerSecurityManager` writes the refreshed token to a file on HDFS and sends a message to the ApplicationMaster and each WorkUnitRunner, notifying them the refresh of the delegation token. Checkout [`YarnContainerSecurityManager`](#yarncontainersecuritymanager) on how the other side of this system works.
+The `YarnAppSecurityManager` works with the `YarnContainerSecurityManager` running in the ApplicationMaster and the WorkUnitRunner for a complete solution for security and delegation token management. The `YarnAppSecurityManager` is responsible for periodically logging in through a Kerberos keytab and getting the delegation token refreshed regularly after each login. Each time the delegation token is refreshed, the `YarnContainerSecurityManager` writes the new token to a file on HDFS and sends a message to the ApplicationMaster and each WorkUnitRunner, notifying them the refresh of the delegation token. Checkout [`YarnContainerSecurityManager`](#yarncontainersecuritymanager) on how the other side of this system works.
 
 #### `LogCopier`
 
@@ -77,7 +90,7 @@ The service `LogCopier` in `GobblinApplicationMaster` streams the ApplicationMas
 
 #### `YarnContainerSecurityManager`
 
-The `YarnContainerSecurityManager` runs in both the ApplicationMaster and the WorkUnitRunner. When it starts, it registers a message handler with the `HelixManager` for handling messages on refreshes of the delegation token. Once such a message is received, the `YarnContainerSecurityManager` gets the path to the token file on HDFS from the message, and refreshes the the current login user with the token read from the file.
+The `YarnContainerSecurityManager` runs in both the ApplicationMaster and the WorkUnitRunner. When it starts, it registers a message handler with the `HelixManager` for handling messages on refreshes of the delegation token. Once such a message is received, the `YarnContainerSecurityManager` gets the path to the token file on HDFS from the message, and updated the the current login user with the new token read from the file.
 
 ### Gobblin WorkUnitRunner
 
@@ -114,9 +127,13 @@ Both the Gobblin ApplicationMaster and WorkUnitRunner run a `LogCopier` that per
 
 On a Yarn cluster with security enabled (e.g., Kerberos authentication is required to access HDFS), security and delegation token management is necessary to allow Gobblin run as a long-running Yarn application. Specifically, Gobblin running on a secured Yarn cluster needs to get its delegation token for accessing HDFS renewed periodically, which also requires periodic keytab re-logins because a delegation token can only be renewed up to a limited number of times in one login.
 
- 
+The Gobblin Yarn application supports Kerberos-based authentication and login through a keytab file. The `YarnAppSecurityManager` running in the Yarn Application Launcher and the `YarnContainerSecurityManager` running in the ApplicationMaster and WorkUnitRunner work together to get every Yarn containers updated whenever the delegation token gets updated on the client side by the `YarnAppSecurityManager`. More specifically, the `YarnAppSecurityManager` periodically logins through the keytab and gets the delegation token refreshed regularly after each successful login. Every time the `YarnAppSecurityManager` refreshes the delegation token, the `YarnContainerSecurityManager` writes the new token to a file on HDFS and sends a `TOKEN_FILE_UPDATED` message to the ApplicationMaster and each WorkUnitRunner, notifying them the refresh of the delegation token. Upon receiving such a message, the `YarnContainerSecurityManager` running in the ApplicationMaster or WorkUnitRunner gets the path to the token file on HDFS from the message, and updated the the current login user with the new token read from the file.
 
-## Configuration Properties
+Both the interval between two Kerberos keytab logins and the interval between two delegation token refreshes are configurable, through the configuration properties `gobblin.yarn.login.interval.minutes` and `gobblin.yarn.token.renew.interval.minutes`, respectively.    
+
+## Configuration
+
+### Configuration Properties
 
 In additional to the common Gobblin configuration properties, documented in [`Configuration Properties Glossary`](https://github.com/linkedin/gobblin/wiki/Configuration%20Properties%20Glossary), Gobblin on Yarn uses the following configuration properties. 
 
@@ -149,14 +166,82 @@ In additional to the common Gobblin configuration properties, documented in [`Co
 |`gobblin.yarn.login.interval.minutes`|1440|The interval in minutes between two keytab logins.|
 |`gobblin.yarn.token.renew.interval.minutes`|720|The interval in minutes between two delegation token renews.|
 
+### Configuration System
+
+The Gobblin Yarn application uses the [Typesafe Config](https://github.com/typesafehub/config) library to handle the application configuration. Following [Typesafe Config](https://github.com/typesafehub/config)'s model, the Gobblin Yarn application uses a single file named `application.conf` for all configuration properties and another file named `reference.conf` for default values. A sample `application.conf` is shown below: 
+```
+# Yarn/Helix configuration properties
+gobblin.yarn.helix.cluster.name=GobblinYarnTest
+gobblin.yarn.app.name=GobblinYarnTest
+gobblin.yarn.lib.jars.dir="/home/gobblin/gobblin-dist/lib/"
+gobblin.yarn.app.master.files.local="/home/gobblin/gobblin-dist/conf/log4j-yarn.properties,/home/gobblin/gobblin-dist/conf/application.conf,/home/gobblin/gobblin-dist/conf/reference.conf"
+gobblin.yarn.container.files.local=${gobblin.yarn.app.master.files.local}
+gobblin.yarn.job.conf.package.path="/home/gobblin/gobblin-dist/job-conf.tar"
+gobblin.yarn.keytab.file.path="/home/gobblin/gobblin.headless.keytab"
+gobblin.yarn.keytab.principal.name=gobblin
+gobblin.yarn.app.master.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m"
+gobblin.yarn.container.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m"
+gobblin.yarn.logs.sink.root.dir=/home/gobblin/gobblin-dist/applogs
+
+# File system URIs
+writer.fs.uri=${fs.uri}
+state.store.fs.uri=${fs.uri}
+
+# Writer related configuration properties
+writer.destination.type=HDFS
+writer.output.format=AVRO
+writer.staging.dir=${gobblin.yarn.work.dir}/task-staging
+writer.output.dir=${gobblin.yarn.work.dir}/task-output
+
+# Data publisher related configuration properties
+data.publisher.type=gobblin.publisher.BaseDataPublisher
+data.publisher.final.dir=${gobblin.yarn.work.dir}/job-output
+data.publisher.replace.final.dir=false
+
+# Directory where job/task state files are stored
+state.store.dir=${gobblin.yarn.work.dir}/state-store
+
+# Directory where error files from the quality checkers are stored
+qualitychecker.row.err.file=${gobblin.yarn.work.dir}/err
+
+# Disable job locking for now
+job.lock.enabled=false
+
+# Directory where job locks are stored
+job.lock.dir=${gobblin.yarn.work.dir}/locks
+
+# Directory where metrics log files are stored
+metrics.log.dir=${gobblin.yarn.work.dir}/metrics
+```
+
+A sample `reference.conf` is shown below:
+
+```
+# Yarn/Helix configuration properties
+gobblin.yarn.app.queue=default
+gobblin.yarn.helix.cluster.name=GobblinYarn
+gobblin.yarn.app.name=GobblinYarn
+gobblin.yarn.app.master.memory.mbs=512
+gobblin.yarn.app.master.cores=1
+gobblin.yarn.app.report.interval.minutes=5
+gobblin.yarn.initial.containers=1
+gobblin.yarn.container.memory.mbs=512
+gobblin.yarn.container.cores=1
+gobblin.yarn.keytab.login.interval.minutes=1440
+gobblin.yarn.token.renew.interval.minutes=720
+gobblin.yarn.work.dir=/user/gobblin/gobblin-yarn
+gobblin.yarn.zk.connection.string="localhost:2181"
+
+fs.uri="hdfs://localhost:9000"
+```
 ## Deployment
 
 A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 2.x (`2.3.0` and above recommended) and a ZooKeeper cluster. Make sure the client machine (typically the gateway of the Yarn cluster) is able to access the ZooKeeper instance. 
 
 ### Supporting Existing Gobblin Jobs
 
-Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes.
+Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes. To run existing Gobblin jobs, simply put the job configuration files into a `zip`, `tar`, or `tar.gz` file and setting the configuration property `gobblin.yarn.job.conf.package.path` to point to the archive file on the local file system on the client. When the Gobblin Yarn application starts, Yarn will make sure the file gets copied to the ApplicationMaster and properly uncompressed. The `GobblinHelixJobScheduler` then loads the job configuration files and schedule the jobs to run.
 
-```
+## Monitoring
 
-```
+TBA.
