@@ -13,7 +13,9 @@ Table of Contents
   * [5.1. Configuration Properties](#configuration-properties)
   * [5.2. Configuration System](#configuration-system)
 * [6. Deployment](#deployment)
-  * [6.1. Supporting Existing Gobblin Jobs](#supporting-existing-gobblin-jobs)
+  * [6.1. Deployment on a Nonsecured Yarn Cluster](#deployment-on-a-nonsecured-yarn-cluster)
+  * [6.2. Deployment on a Secured Yarn Cluster](#deployment-on-a-secured-yarn-cluster)
+  * [6.3. Supporting Existing Gobblin Jobs](#supporting-existing-gobblin-jobs)
 * [7. Monitoring](#monitoring)
 
 ## Introduction
@@ -121,7 +123,9 @@ Yarn provides both a Web UI and a command-line tool to access the logs of an app
 
 Because Gobblin runs on Yarn as a long-running native Yarn application, getting access to the logs at runtime is critical to know what's going on in the application and to detect any issues in the application as early as possible. Unfortunately we cannot use the log facility provided by Yarn here due to the above limitations. Alternatively, Gobblin on Yarn has its own mechanism for doing log aggregation and providing access to the logs at runtime, described as follows.
 
-Both the Gobblin ApplicationMaster and WorkUnitRunner run a `LogCopier` that periodically copies new entries of both `stdout` and `stderr` logs of the corresponding processes from the containers to a central location on HDFS under the directory `${gobblin.yarn.work.dir}/_applogs`. The names of the log files on HDFS combine the container IDs and the original log file names so it's easy to tell which container generates which log file. The Gobblin YarnApplicationLauncher also runs a `LogCopier` that periodically copies new log entries from log files under `${gobblin.yarn.work.dir}/_applogs` on HDFS to the local filesystem under the directory configured by the property `gobblin.yarn.logs.sink.root.dir`. By default, the `LogCopier` checks for new log entries every 60 seconds and will keep reading new log entries until it reaches the end of the log file. This setup enables the Gobblin Yarn application to stream container process logs near real-time all the way to the client/driver. 
+Both the Gobblin ApplicationMaster and WorkUnitRunner run a `LogCopier` that periodically copies new entries of both `stdout` and `stderr` logs of the corresponding processes from the containers to a central location on HDFS under the directory `${gobblin.yarn.work.dir}/_applogs` in the subdirectories named after the container IDs, one per container. The names of the log files on HDFS combine the container IDs and the original log file names so it's easy to tell which container generates which log file. More specifically, the log files produced by the ApplicationMaster are named `<container id>.GobblinApplicationMaster.{stdout,stderr}`, and the log files produced by the WorkUnitRunner are named `<container id>.GobblinWorkUnitRunner.{stdout,stderr}`.
+
+The Gobblin YarnApplicationLauncher also runs a `LogCopier` that periodically copies new log entries from log files under `${gobblin.yarn.work.dir}/_applogs` on HDFS to the local filesystem under the directory configured by the property `gobblin.yarn.logs.sink.root.dir`. By default, the `LogCopier` checks for new log entries every 60 seconds and will keep reading new log entries until it reaches the end of the log file. This setup enables the Gobblin Yarn application to stream container process logs near real-time all the way to the client/driver. 
 
 ## Security and Delegation Token Management
 
@@ -237,6 +241,42 @@ fs.uri="hdfs://localhost:9000"
 ## Deployment
 
 A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 2.x (`2.3.0` and above recommended) and a ZooKeeper cluster. Make sure the client machine (typically the gateway of the Yarn cluster) is able to access the ZooKeeper instance. 
+
+### Deployment on a Nonsecured Yarn Cluster
+
+To do a deployment of the Gobblin Yarn application, first build Gobblin using the following command from the root directory of the Gobblin project. Gobblin on Yarn requires Hadoop 2.x, so make sure `-PuseHadoop2` is used.
+
+```
+./gradlew clean build -PuseHadoop2
+```
+
+To build Gobblin against a specific version of Hadoop 2.x, e.g., `2.7.0`, run the following command instead:
+
+```
+./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.7.0
+```
+ 
+After Gobblin is successfully built, a tarball named `gobblin-dist.tar.gz` should have been created under the root directory of the project. To deploy the Gobblin Yarn application on a nonsecured Yarn cluster, uncompress the tarball somewhere and run the following commands:  
+
+```
+cd gobblin-dist
+bin/gobblin-yarn.sh
+```
+
+Note that for the above commands to work, the Hadoop/Yarn configuration directory must be on the classpath and the configuration must be pointing to the right Yarn cluster, or specifically the right ResourceManager and NameNode URLs. This is defined like the following in `gobblin-yarn.sh`:
+
+```
+CLASSPATH=${FWDIR_CONF}:${GOBBLIN_JARS}:${YARN_CONF_DIR}:${HADOOP_YARN_HOME}/lib
+```
+
+### Deployment on a Secured Yarn Cluster
+
+When deploying the Gobblin Yarn application on a secured Yarn cluster, make sure the keytab file path is correctly specified in `application.conf` and the correct principal for the keytab is used as follows. The rest of the deployment is the same as that on a nonsecured Yarn cluster.
+
+```
+gobblin.yarn.keytab.file.path="/home/gobblin/gobblin.headless.keytab"
+gobblin.yarn.keytab.principal.name=gobblin
+```
 
 ### Supporting Existing Gobblin Jobs
 
