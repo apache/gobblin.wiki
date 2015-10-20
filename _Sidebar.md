@@ -4,6 +4,7 @@
 * User Guide
   * [Working with Job Configuration Files](Working-with-Job-Configuration-Files)
   * [Deployment](Gobblin Deployment)
+  * [Gobblin on Yarn](Gobblin-on-Yarn)
   * [Compaction](Compaction)
   * [State Management and Watermarks] (State-Management-and-Watermarks)
   * [Configuration Glossary](Configuration Properties Glossary)
