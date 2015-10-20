@@ -13,7 +13,7 @@ Table of Contents
   * [5.1. Configuration Properties](#configuration-properties)
   * [5.2. Configuration System](#configuration-system)
 * [6. Deployment](#deployment)
-  * [6.1. Deployment on a Nonsecured Yarn Cluster](#deployment-on-a-nonsecured-yarn-cluster)
+  * [6.1. Deployment on a Unsecured Yarn Cluster](#deployment-on-a-unsecured-yarn-cluster)
   * [6.2. Deployment on a Secured Yarn Cluster](#deployment-on-a-secured-yarn-cluster)
   * [6.3. Supporting Existing Gobblin Jobs](#supporting-existing-gobblin-jobs)
 * [7. Monitoring](#monitoring)
@@ -29,6 +29,8 @@ On another aspect, for high data volume data sources such as Kafka, Gobblin typi
 * A MR job can only hold its containers for a limited of time, beyond which the job may get killed. Real-time data ingestion, however, requires the ingestion tasks to be running all the time or alternatively dividing a continuous data stream into well-defined mini-batches (as in Spark Streaming) that can be promptly executed once created. Both require long-running containers, which are not supported in the MR mode. 
 
 Those deficiencies motivated the work on making Gobblin run on Yarn as a native Yarn application. Running Gobblin as a native Yarn application allows much more control over container provisioning and lifecycle management so it's possible to keep the containers running continuously. It also makes it possible to dynamically change the number of containers at runtime depending on the load to further improve the resource efficiency, something that's impossible in the MR mode.         
+
+This wiki page documents the design and architecture of the native Gobblin Yarn application and some implementation details. It also covers the configuration system and properties for the application, as well as deployment settings on both unsecured and secured Yarn clusters. 
 
 ## Architecture
 
@@ -242,7 +244,7 @@ fs.uri="hdfs://localhost:9000"
 
 A standard deployment of Gobblin on Yarn requires a Yarn cluster running Hadoop 2.x (`2.3.0` and above recommended) and a ZooKeeper cluster. Make sure the client machine (typically the gateway of the Yarn cluster) is able to access the ZooKeeper instance. 
 
-### Deployment on a Nonsecured Yarn Cluster
+### Deployment on a Unsecured Yarn Cluster
 
 To do a deployment of the Gobblin Yarn application, first build Gobblin using the following command from the root directory of the Gobblin project. Gobblin on Yarn requires Hadoop 2.x, so make sure `-PuseHadoop2` is used.
 
@@ -256,7 +258,7 @@ To build Gobblin against a specific version of Hadoop 2.x, e.g., `2.7.0`, run th
 ./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.7.0
 ```
  
-After Gobblin is successfully built, a tarball named `gobblin-dist.tar.gz` should have been created under the root directory of the project. To deploy the Gobblin Yarn application on a nonsecured Yarn cluster, uncompress the tarball somewhere and run the following commands:  
+After Gobblin is successfully built, a tarball named `gobblin-dist.tar.gz` should have been created under the root directory of the project. To deploy the Gobblin Yarn application on a unsecured Yarn cluster, uncompress the tarball somewhere and run the following commands:  
 
 ```
 cd gobblin-dist
@@ -271,7 +273,7 @@ CLASSPATH=${FWDIR_CONF}:${GOBBLIN_JARS}:${YARN_CONF_DIR}:${HADOOP_YARN_HOME}/lib
 
 ### Deployment on a Secured Yarn Cluster
 
-When deploying the Gobblin Yarn application on a secured Yarn cluster, make sure the keytab file path is correctly specified in `application.conf` and the correct principal for the keytab is used as follows. The rest of the deployment is the same as that on a nonsecured Yarn cluster.
+When deploying the Gobblin Yarn application on a secured Yarn cluster, make sure the keytab file path is correctly specified in `application.conf` and the correct principal for the keytab is used as follows. The rest of the deployment is the same as that on a unsecured Yarn cluster.
 
 ```
 gobblin.yarn.keytab.file.path="/home/gobblin/gobblin.headless.keytab"
