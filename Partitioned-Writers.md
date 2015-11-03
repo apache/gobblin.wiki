@@ -12,6 +12,10 @@ Existing Partition Aware Writers
 --------------------------------
 * `gobblin.writer.AvroDataWriterBuilder`: If partition is present, creates directory structure based on partition. For example, if partition is `{name="foo", type="bar"}`, the record will be written to a file in directory `/path/to/data/name=foo/type=bar/file.avro`.  
 
+Existing Partitioners
+---------------------
+* `gobblin.example.wikipedia.WikipediaPartitioner`: Sample partitioner for the Wikipedia example. Partitions record by article title.
+
 Design
 ------
 ![Partitioned Writer Logic](https://raw.githubusercontent.com/wiki/linkedin/gobblin/images/Gobblin-Partitioned-Writer.png)
