@@ -982,11 +982,11 @@ part
 Yes
 
 #### writer.partitioner.class
-##### Description
+###### Description
 Partitioner used for distributing records into multiple output files. `writer.builder.class` must be a subclass of `PartitionAwareDataWriterBuilder`, otherwise Gobblin will throw an error. 
-##### Default Value
+###### Default Value
 None (will not use partitioner)
-##### Required
+###### Required
 No
 
 #### writer.buffer.size 
