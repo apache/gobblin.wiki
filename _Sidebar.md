@@ -8,6 +8,7 @@
   * [Compaction](Compaction)
   * [State Management and Watermarks] (State-Management-and-Watermarks)
   * [Configuration Glossary](Configuration Properties Glossary)
+  * [Partitioned Writers](Partitioned Writers)
   * [Monitoring](Monitoring)
   * [Job Execution History Store](Job Execution History Store)
   * [Troubleshooting](Troubleshooting)
