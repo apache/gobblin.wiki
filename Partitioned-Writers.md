@@ -8,8 +8,13 @@ If `writer.partitioner.class` is set but `writer.builder.class` is not a `Partit
 
 `WriterPartitioner`s compute a partition key for each record. Some `PartitionAwareDataWriterBuilder` are unable to handle certain partition keys (for example, a writer that can only partition by date would expect a partition schema that only contains date information). If the writer cannot handle the partitioner key, Gobblin will throw an error. The Javadoc of partitioners should always include the schema it emits and the writer Javadoc should contain which schemas it accepts for ease of use.
 
+Existing Partition Aware Writers
+--------------------------------
+* `gobblin.writer.AvroDataWriterBuilder`: If partition is present, creates directory structure based on partition. For example, if partition is `{name="foo", type="bar"}`, the record will be written to a file in directory `/path/to/data/name=foo/type=bar/file.avro`.  
+
 Design
 ------
+![Partitioned Writer Logic](https://raw.githubusercontent.com/wiki/linkedin/gobblin/images/Gobblin-Partitioned-Writer.png)
 
 Gobblin always instantiates a `PartitionedDataWriter` for each fork. On construction, the partitioned writer:
  1. checks whether a partitioner is present in the configuration. If no partitioner is present, then the instance of `PartitionedDataWriter` is simply a thin wrapper around a normal writer. 
