@@ -980,6 +980,15 @@ The name of the file the writer writes to.
 part 
 ###### Required
 Yes
+
+#### writer.partitioner.class
+##### Description
+Partitioner used for distributing records into multiple output files. `writer.builder.class` must be a subclass of `PartitionAwareDataWriterBuilder`, otherwise Gobblin will throw an error. 
+##### Default Value
+None (will not use partitioner)
+##### Required
+No
+
 #### writer.buffer.size 
 ###### Description
 Writer buffer size in bytes. This parameter is only applicable for the AvroHdfsDataWriter.
