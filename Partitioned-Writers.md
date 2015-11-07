@@ -57,6 +57,8 @@ public interface WriterPartitioner<D> {
 
 For an example of a partitioner implementation see `gobblin.example.wikipedia.WikipediaPartitioner`.
 
+Each class that implements `WriterPartitioner` is required to have a public constructor with signature `(State state, int numBranches, int branchId)`.
+
 Implementing a Partition Aware Writer Builder
 ---------------------------------------------
 
