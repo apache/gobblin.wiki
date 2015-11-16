@@ -1,3 +1,18 @@
+Table of Contents
+--------------------
+* [Getting Started](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#getting-started)
+ * [Standalone](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#standalone)
+ * [MapReduce](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#mapreduce)
+* [Setting up Kafka-HDFS Ingestion Jobs](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#setting-up-kafka-hdfs-ingestion-jobs)
+ * [Job Constructs](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#job-constructs)
+ * [Job Config Properties](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#job-config-properties)
+ * [Metrics And Events](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#metrics-and-events)
+ * [Merging and Grouping Workunits in `KafkaSource`](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#merging-and-grouping-workunits-in-kafkasource)
+   * [Single-Level Packing](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#single-level-packing)
+    * [Bi-Level Packing](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#bi-level-packing)
+    * [Average Record Size-Based Workunit Size Estimator](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#average-record-size-based-workunit-size-estimator)
+    * [Average Record Time-Based Workunit Size Estimator](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion#average-record-time-based-workunit-size-estimator)
+
 # Getting Started
 
 This section helps you set up a quick-start job for ingesting Kafka topics on a single machine. We provide quick start examples in both standalone and MapReduce mode.
