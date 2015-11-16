@@ -4,7 +4,7 @@ This section helps you set up a quick-start job for ingesting Kafka topics on a 
 
 ## Standalone
 
-* Setup a single node Kafka broker by following the [Kafka quick start guide](http://kafka.apache.org/documentation.html#quickstart). Suppose your broker URI is localhost:9092, and you've created a topic "test" with two events "This is a message" and "This is a another message".
+* Setup a single node Kafka broker by following the [Kafka quick start guide](http://kafka.apache.org/documentation.html#quickstart). Suppose your broker URI is `localhost:9092`, and you've created a topic "test" with two events "This is a message" and "This is a another message".
 
 * The remaining steps are the same as the [Wikipedia example](https://github.com/linkedin/gobblin/wiki/Getting%20Started), except using the following job config properties:
 
@@ -50,6 +50,53 @@ Task <task_id> completed in 31212ms with state SUCCESSFUL
 The output file will be in `GOBBLIN_WORK_DIR/job-output/test`, with the two messages you've just created in the Kafka broker. `GOBBLIN_WORK_DIR/metrics` will contain metrics collected from this run.
 
 ## MapReduce
+
+* Setup a single node Kafka broker same as in standalone mode.
+* Setup a single node Hadoop cluster by following the steps in [Hadoop: Setting up a Single Node Cluster](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/SingleCluster.html) (link). Suppose your HDFS URI is `hdfs://localhost:9000`.
+* Create a job config file with the following properties:
+
+```
+job.name=GobblinKafkaQuickStart
+job.group=GobblinKafka
+job.description=Gobblin quick start job for Kafka
+job.lock.enabled=false
+
+kafka.brokers=localhost:9092
+
+source.class=gobblin.source.extractor.extract.kafka.KafkaSimpleSource
+extract.namespace=gobblin.extract.kafka
+
+writer.builder.class=gobblin.writer.SimpleDataWriterBuilder
+writer.file.path.type=tablename
+writer.destination.type=HDFS
+writer.output.format=txt
+
+data.publisher.type=gobblin.publisher.BaseDataPublisher
+
+mr.job.max.mappers=1
+
+metrics.reporting.file.enabled=true
+metrics.log.dir=/gobblin-kafka/metrics
+metrics.reporting.file.suffix=txt
+
+bootstrap.with.offset=earliest
+
+fs.uri=hdfs://localhost:9000
+writer.fs.uri=hdfs://localhost:9000
+state.store.fs.uri=hdfs://localhost:9000
+
+mr.job.root.dir=/gobblin-kafka/working
+state.store.dir=/gobblin-kafka/state-store
+task.data.root.dir=/jobs/kafkaetl/gobblin/gobblin-kafka/task-data
+data.publisher.final.dir=/gobblintest/job-output
+```
+
+* Run `gobblin-mapreduce.sh`:
+
+`gobblin-mapreduce.sh --conf <path-to-job-config-file>`
+
+After the job finishes, the job output file will be in `/gobblintest/job-output/test`, and the metrics will be in `/gobblin-kafka/metrics`.
+
 
 # Setting up Kafka-HDFS Ingestion Jobs
 ## Job Constructs
