@@ -1,3 +1,57 @@
+# Getting Started
+
+This section helps you set up a quick-start job for ingesting Kafka topics on a single machine. We provide quick start examples in both standalone and MapReduce mode.
+
+## Standalone
+
+* Setup a single node Kafka broker by following the [Kafka quick start guide](http://kafka.apache.org/documentation.html#quickstart). Suppose your broker URI is localhost:9092, and you've created a topic "test" with two events "This is a message" and "This is a another message".
+
+* The remaining steps are the same as the [Wikipedia example](https://github.com/linkedin/gobblin/wiki/Getting%20Started), except using the following job config properties:
+
+```
+job.name=GobblinKafkaQuickStart
+job.group=GobblinKafka
+job.description=Gobblin quick start job for Kafka
+job.lock.enabled=false
+
+kafka.brokers=localhost:9092
+
+source.class=gobblin.source.extractor.extract.kafka.KafkaSimpleSource
+extract.namespace=gobblin.extract.kafka
+
+writer.builder.class=gobblin.writer.SimpleDataWriterBuilder
+writer.file.path.type=tablename
+writer.destination.type=HDFS
+writer.output.format=txt
+
+data.publisher.type=gobblin.publisher.BaseDataPublisher
+
+mr.job.max.mappers=1
+
+metrics.reporting.file.enabled=true
+metrics.log.dir=${env:GOBBLIN_WORK_DIR}/metrics
+metrics.reporting.file.suffix=txt
+
+bootstrap.with.offset=earliest
+```
+
+After the job finishes, the following messages should be in the job log:
+
+```
+INFO Pulling topic test
+INFO Pulling partition test:0 from offset 0 to 2, range=2
+INFO Finished pulling partition test:0
+INFO Finished pulling topic test
+INFO Extracted 2 data records
+INFO Actual high watermark for partition test:0=2, expected=2
+Task <task_id> completed in 31212ms with state SUCCESSFUL
+```
+
+The output file will be in `GOBBLIN_WORK_DIR/job-output/test`, with the two messages you've just created in the Kafka broker. `GOBBLIN_WORK_DIR/metrics` will contain metrics collected from this run.
+
+## MapReduce
+
+# Setting up Kafka-HDFS Ingestion Jobs
 ## Job Constructs
 **Source and Extractor**
 
