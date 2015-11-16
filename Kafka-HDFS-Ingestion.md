@@ -52,7 +52,7 @@ The output file will be in `GOBBLIN_WORK_DIR/job-output/test`, with the two mess
 ## MapReduce
 
 * Setup a single node Kafka broker same as in standalone mode.
-* Setup a single node Hadoop cluster by following the steps in [Hadoop: Setting up a Single Node Cluster](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/SingleCluster.html) (link). Suppose your HDFS URI is `hdfs://localhost:9000`.
+* Setup a single node Hadoop cluster by following the steps in [Hadoop: Setting up a Single Node Cluster](https://hadoop.apache.org/docs/current/hadoop-project-dist/hadoop-common/SingleCluster.html). Suppose your HDFS URI is `hdfs://localhost:9000`.
 * Create a job config file with the following properties:
 
 ```
@@ -203,3 +203,20 @@ The reason behind `3n` is that if this number is too small (i.e., too close to `
 The second step uses the same worst-fit-decreasing method as the first-level packer.
 
 This approach reduces the number of small files and the number of tasks, but it may have more mapper skew for two reasons: (1) in the worst-fit-decreasing approach, the less number of items to be packed, the more skew there will be; (2) when multiple partitions of a topic are assigned to the same mapper, if we underestimate the size of this topic, this mapper may take a much longer time than other mappers and the entire MR job has to wait for this mapper.
+
+### Average Record Size-Based Workunit Size Estimator
+
+This size estimator uses the average record size of each partition to estimate the sizes of workunits. When using this size estimator, each job run will record the average record size of each partition it pulled. In the next run, for each partition the average record size pulled in the previous run is considered the average record size
+to be pulled in this run.
+
+If a partition was not pulled in a run, a default value of 1024 will be used in the next run.
+
+### Average Record Time-Based Workunit Size Estimator
+
+This size estimator uses the average time to pull a record in each run to estimate the sizes of the workunits in the next run.
+
+When using this size estimator, each job run will record the average time per record of each partition. In the next run, the estimated average time per record for each topic is the geometric mean of the avg time per record of all partitions. For example if a topic has two partitions whose average time per record in the previous run are 2 and 8, the next run will use 4 as the estimated average time per record.
+
+If a topic was not pulled in the previous run, its estimated average time per record is the geometric mean of the estimated average time per record of all topics that were pulled in the previous run. If no topic was pulled in the previous run, a default value of 1.0 is used.
+
+The time-based estimator is more accurate than the size-based estimator when the time to pull a record is not proportional to the size of the record. However, the time-based estimator may lose accuracy when there are fluctuations in the Hadoop cluster which causes the average time for a partition to vary between different runs.
