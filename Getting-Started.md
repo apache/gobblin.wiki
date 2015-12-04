@@ -1,4 +1,4 @@
-This page will guide you to set up Gobblin, and run a quick and simple first job.
+This page will guide you to set up Gobblin, and run a quick and simple first job. Currently, Gobblin requires JDK 7 and later to compile and run.
 
 # Download and Build
 
