@@ -3,6 +3,10 @@ Table of Contents
 
 * [Overview of the ForkOperator](#overview-of-the-forkoperator)
 * [Using the ForkOperator](#using-the-forkoperator)
+ * [Basics of Usage](#basics-of-usage)
+ * [Per-Fork Configuration](#per-fork-configuration)
+ * [Failure Semantics](#failure-semantics)
+ * [Performance Tuning](#performance-tuning)
 * [Writing your Own ForkOperator](#writing-your-own-forkoperator)
 * [Best Practices](#best-practices)
 
@@ -45,7 +49,11 @@ Since each forked branch may have it's own converters, quality checkers, and wri
 
 ### Failure Semantics
 
+In a normal task flow where the default `IdentityForkOperator` with a single branch is used, the failure of the single branch also means the failure of the task flow. When there are more than one forked branch, however, the failure semantics are more involved. Gobblin uses the following failure semantics in this case: 
 
+* The failure of any forked branch means the failure of the whole task flow, i.e., the task succeeds if and only if all the forked branches succeed.
+* A forked branch stops processing any outstanding incoming data records in the queue if it fails in the middle of processing the data.   
+* The failure and subsequent stop/completion of any forked branch does not prevent other branches from processing their copies of the ingested data records. The task will wait until all the branches to finish, regardless if they succeed or fail.   
 
 ### Performance Tuning
 
