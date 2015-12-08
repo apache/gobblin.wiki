@@ -7,6 +7,7 @@
   * [Gobblin on Yarn](Gobblin-on-Yarn)
   * [Compaction](Compaction)
   * [State Management and Watermarks] (State-Management-and-Watermarks)
+  * [Working with the ForkOperator](Working-with-the-ForkOperator)
   * [Configuration Glossary](Configuration Properties Glossary)
   * [Partitioned Writers](Partitioned Writers)
   * [Monitoring](Monitoring)
