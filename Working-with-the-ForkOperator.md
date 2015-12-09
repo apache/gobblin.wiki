@@ -7,6 +7,7 @@ Table of Contents
  * [Per-Fork Configuration](#per-fork-configuration)
  * [Failure Semantics](#failure-semantics)
  * [Performance Tuning](#performance-tuning)
+ * [Comparison with PartitionedDataWriter](#comparison-with-partitioneddatawriter)
 * [Writing your Own ForkOperator](#writing-your-own-forkoperator)
 * [Best Practices](#best-practices)
 * [Example](#example)
