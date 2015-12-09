@@ -76,6 +76,16 @@ The [`BoundedBlockingRecordQueue`](https://github.com/linkedin/gobblin/blob/mast
 * Get attempt rate (per second).
 * Total get attempt count. 
 
+### Comparison with PartitionedDataWriter
+
+Gobblin ships with a special type of `DataWriter`s called [`PartitionedDataWriter`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/writer/PartitionedDataWriter.java) that allow ingested records to be written in a partitioned fashion using a `WriterPartitioner` into different locations in the same sink. The `WriterPartitioner` determines the specific partition for each data record. So there's certain overlap in terms of functionality between the `ForkOperator` and `PartitionedDataWriter`. The question is which one should be used under which circumstances? Below is a summary of the major differences between the two operators.
+
+* The `ForkOperator` requires the number of forked branches to be known and returned through `getBranches` before the task starts, whereas the `PartitionedDataWriter` does not have this requirement.
+* The `PartitionedDataWriter` writes each data record to a single partition, whereas the `ForkOperator` allows data records to be forwarded to any number of forked branches.
+* The `ForkOperator` allows the use of additional converters and quality checkers in any forked branches before data gets written out. The `PartitionedDataWriter` is the last operator in a task flow.
+* Use of the `ForkOperator` allows data records to be written to different sinks, whereas the `PartitionedDataWriter` is not capable of doing this.
+* The `PartitionedDataWriter` writes data records sequentially in a single thread, whereas use of the `ForkOperator` allows forked branches to write independently in parallel since `Fork`s are executed in a thread pool.  
+
 Writing your Own ForkOperator
 --------------------
 
@@ -142,7 +152,7 @@ To make the example more concrete, let's assume that the job uses some converter
 ```
 fork.operator.class=gobblin.example.fork.SensitiveDataAwareForkOperator
 
-# Pre-fork configuration properties
+# Pre-fork or non-fork-specific configuration properties
 converter.classes=<Converter classes used in the task flow prior to OutlierAwareForkOperator>
 qualitychecker.task.policies=gobblin.policies.count.RowCountPolicy,gobblin.policies.schema.SchemaCompatibilityPolicy
 qualitychecker.task.policy.types=OPTIONAL,OPTIONAL
