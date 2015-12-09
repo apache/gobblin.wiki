@@ -9,6 +9,7 @@ Table of Contents
  * [Performance Tuning](#performance-tuning)
 * [Writing your Own ForkOperator](#writing-your-own-forkoperator)
 * [Best Practices](#best-practices)
+* [Example](#example)
 
 Overview of the ForkOperator
 --------------------
@@ -33,9 +34,9 @@ The [`ForkOperator`](https://github.com/linkedin/gobblin/blob/master/gobblin-api
 fork.operator.class=gobblin.fork.IdentityForkOperator
 ```
 
-By default, if no `ForkOperator` class is specified, internally Gobblin uses the default implementation [`IdentityForkOperator`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/fork/IdentityForkOperator.java) with a single forked branch (although it does supports multiple forked branches). The `IdentityForkOperator` simply unconditionally forwards the schema and ingested data records to all the forked branches, the number of which is specified through the configuration property `fork.branches` with a default value of 1.  
+By default, if no `ForkOperator` class is specified, internally Gobblin uses the default implementation [`IdentityForkOperator`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/fork/IdentityForkOperator.java) with a single forked branch (although it does supports multiple forked branches). The `IdentityForkOperator` simply unconditionally forwards the schema and ingested data records to all the forked branches, the number of which is specified through the configuration property `fork.branches` with a default value of 1. When an `IdentityForkOperator` instance is initialized, it will read the value of `fork.branches` and use that as the return value of `getBranches`.   
 
-The _expected_ number of forked branches is given by the method `getBranches` of the `ForkOperator`. If the number of forked branches for the input schema or data records does not match the expected number, a `ForkBranchMismatchException` will be thrown. Note that the `ForkOperator` itself _is not making and returning a copy_ for the input schema and data records, but rather just providing a boolean for each forked branch telling if the schema or data records should be in each particular branch. Each forked branch has a branch index starting at 0. So if there are three forked branches, the branches will have indices 0, 1, and 2, respectively. Branch indices are useful to tell which branch the Gobblin task flow is in. Each branch also has a name associated with it that can be specified using the configuration property `fork.branch.name.<branch index>`. Note that the branch index is added as a suffix to the property name in this case. More on this later. If the user does not specify a name for the branches, the names in the form `fork_<branch index>` will be used.   
+The _expected_ number of forked branches is given by the method `getBranches` of the `ForkOperator`. This number must match the size of the list of `Boolean`s returned by `forkSchema` as well as the size of the list of `Boolean`s returned by `forkDataRecords`. Otherwise, `ForkBranchMismatchException` will be thrown. Note that the `ForkOperator` itself _is not making and returning a copy_ for the input schema and data records, but rather just providing a `Boolean` for each forked branch telling if the schema or data records should be in each particular branch. Each forked branch has a branch index starting at 0. So if there are three forked branches, the branches will have indices 0, 1, and 2, respectively. Branch indices are useful to tell which branch the Gobblin task flow is in. Each branch also has a name associated with it that can be specified using the configuration property `fork.branch.name.<branch index>`. Note that the branch index is added as a suffix to the property name in this case. More on this later. If the user does not specify a name for the branches, the names in the form `fork_<branch index>` will be used.   
 
 The use of the `ForkOperator` with _the possibility that the schema and/or data records may be forwarded to more than one forked branches_ has some special requirement on the input schema and data records to the `ForkOperator`. Specifically, because the same schema or data records may be forwarded to more than branches that may alter the schema or data records in place, it is necessary for the Gobblin task flow to make a copy of the input schema or data records for each forked branch so any modification within one branch won't affect any other branches. 
 
@@ -58,7 +59,7 @@ In a normal task flow where the default `IdentityForkOperator` with a single bra
 * The failure of any forked branch means the failure of the whole task flow, i.e., the task succeeds if and only if all the forked branches succeed.
 * A forked branch stops processing any outstanding incoming data records in the queue if it fails in the middle of processing the data.   
 * The failure and subsequent stop/completion of any forked branch does not prevent other branches from processing their copies of the ingested data records. The task will wait until all the branches to finish, regardless if they succeed or fail.   
-* The commit of output data of forks is determined by the job commit policy (see [`JobCommitPolicy`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/source/extractor/JobCommitPolicy.java)) specified. If `JobCommitPolicy.COMMIT_ON_FULL_SUCCESS` (or `full` in short) is used, the output data of the entire job will be discarded if any forked branch fails, which will fail the task and consequently the job. If instead `JobCommitPolicy.COMMIT_SUCCESSFUL_TASKS` (or `successful` in short) is used, output data of tasks whose forked branches all succeed will be committed. Output data of any task that has at least one failed forked branch will be be committed since the the task is considered failed in this case. This also means output data of the successful forked branches of the task won't be committed either.
+* The commit of output data of forks is determined by the job commit policy (see [`JobCommitPolicy`](https://github.com/linkedin/gobblin/blob/master/gobblin-core/src/main/java/gobblin/source/extractor/JobCommitPolicy.java)) specified. If `JobCommitPolicy.COMMIT_ON_FULL_SUCCESS` (or `full` in short) is used, the output data of the entire job will be discarded if any forked branch fails, which will fail the task and consequently the job. If instead `JobCommitPolicy.COMMIT_SUCCESSFUL_TASKS` (or `successful` in short) is used, output data of tasks whose forked branches all succeed will be committed. Output data of any task that has _at least one failed forked branch_ will not be committed since the the task is considered failed in this case. This also means output data of the successful forked branches of the task won't be committed either.
   
 ### Performance Tuning
 
@@ -89,11 +90,77 @@ The `ForkOperator` can have many potential use cases and we have seen the follow
 * Using a `ForkOperator` to process ingested data records in different ways conditionally. For example, a `ForkOperator` may be used to classify and write ingested data records to different places on HDFS depending on some field in the data that serves as a classifier.
 * Using a `ForkOperator` to group ingested data records of a certain schema type in case the incoming stream mixes data records of different schema types. For example, we have seen a use case in which a single Kafka topic is used for records of various schema types and when data gets ingested to HDFS, the records need to be written to different paths according to their schema types.
 
-Generally, we recommend using the `ForkOperator` as a way to route ingested data records so they can be written to different output locations in the same sink conditionally. We DO NOT recommend using the `ForkOperator` for "dual writes" for the reason explained above, with one exception: if job commit policy `JobCommitPolicy.COMMIT_SUCCESSFUL_TASKS` (or `successful` in short) is used, in which case output of successful forked branches of a task won't be committed if any forked branch fails in the task. 
+Generally, we recommend using the `ForkOperator` as a way to route ingested data records so they can be written to different output locations in the same sink _conditionally_. We DO NOT recommend using the `ForkOperator` for "dual writes" for the reason explained above, with _one exception_: if job commit policy `JobCommitPolicy.COMMIT_SUCCESSFUL_TASKS` (or `successful` in short) is used, in which case output of successful forked branches of a task won't be committed if any forked branch fails in the task. 
 
 Example
 --------------------
 
+Let's take a look at one example that shows how to work with the `ForkOperator` for a real use case. Say you have a Gobblin job that ingests Avro data from a data source that has a field is expected to be in a certain range. A real world source like this may see data records whose values of the field are out of range, for instance due to bugs in the producer or unavoidable inaccuracy of the data recording process. To guarantee a certain degree of data quality, such an ingestion job often treats such data records as outliers and writes them to a separate location in the sink, which we will assume to be HDFS. So essentially the tasks of the job need a mechanism to conditionally write ingested data records to different locations depending if they are outliers. The `ForkOperator` offers a way of implementing this mechanism. 
+
+In this particular use case, we need a `ForkOperator` implementation of two branches that forwards the schema to both branches but each data record to only one of the two branches depending on if it is an outlier. The default `IdentityForkOperator` cannot be used since it simply forwards every data records to every branches. So we need a custom implementation of the `ForkOperator` and let's simply call it `OutlierAwareForkOperator` under the package `gobblin.example.fork`. Let's also assume that branch 0 is for normal data records, whereas branch 1 is for outliers. Below is a brief sketch of how the implementation looks like:
+
+```
+public class OutlierAwareForkOperator implements ForkOperator<Schema, GenericRecord> {
+  
+  private static final int NUM_BRANCHES = 2;
+
+  @Override
+  public void init(WorkUnitState workUnitState) {
+  }
+
+  @Override
+  public int getBranches(WorkUnitState workUnitState) {
+    return NUM_BRANCHES;
+  }
+
+  @Override
+  public List<Boolean> forkSchema(WorkUnitState workUnitState, Schema schema) {
+    // The schema goes to both branches
+    return ImmutableList.of(Boolean.TRUE, Boolean.TRUE);
+  }
+
+  @Override
+  public List<Boolean> forkDataRecord(WorkUnitState workUnitState, GenericRecord record) {
+    // isOutlier checks the record and returns true of the record is an outlier and false otherwise
+    if (isOutlier(record)) {
+      return ImmutableList.of(Boolean.FALSE, Boolean.TRUE)      
+    }
+
+    return ImmutableList.of(Boolean.TRUE, Boolean.FALSE);
+  }
+
+  @Override
+  public void close() throws IOException {
+  }
+}
+```
+
+To make the example more concrete, let's assume that the job uses some converters before the schema and data records reach the `OutlierAwareForkOperator`, and it also uses some converters and a quality checker that makes sure some mandatory fields exist in branch 0 for normal data records. Both normal and outlier data records will be written to the same HDFS but into different locations.
+
+```
+fork.operator.class=gobblin.example.fork.OutlierAwareForkOperator
+
+converter.classes=<Converter classes used in the task flow prior to OutlierAwareForkOperator>
+converter.classes.0=<Converter classes used in branch 0 of the task flow>
+
+qualitychecker.task.policies=gobblin.policies.count.RowCountPolicy,gobblin.policies.schema.SchemaCompatibilityPolicy
+qualitychecker.task.policy.types=OPTIONAL,OPTIONAL
+qualitychecker.task.policies.0=gobblin.example,policies.MandatoryFieldExistencePolicy
+qualitychecker.task.policy.types.0=FAILED
+
+writer.fs.uri=hdfs://<namenode host>:<namenode port>/
+writer.destination.type=HDFS
+writer.output.format=AVRO
+
+writer.staging.dir.0=/gobblin/example/task-staging/normal
+writer.staging.dir.1=/gobblin/example/task-staging/outlier
+writer.output.dir.0=/gobblin/example/task-output/normal
+writer.output.dir.1=/gobblin/example/task-output/outlier
+
+data.publisher.type=gobblin.publisher.BaseDataPublisher
+data.publisher.final.dir.0=/gobblin/example/job-output/normal
+data.publisher.final.dir.0=/gobblin/example/job-output/outlier
+``` 
 
    
 
