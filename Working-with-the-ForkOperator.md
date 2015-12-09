@@ -95,12 +95,12 @@ Generally, we recommend using the `ForkOperator` as a way to route ingested data
 Example
 --------------------
 
-Let's take a look at one example that shows how to work with the `ForkOperator` for a real use case. Say you have a Gobblin job that ingests Avro data from a data source that has a field is expected to be in a certain range. A real world source like this may see data records whose values of the field are out of range, for instance due to bugs in the producer or unavoidable inaccuracy of the data recording process. To guarantee a certain degree of data quality, such an ingestion job often treats such data records as outliers and writes them to a separate location in the sink, which we will assume to be HDFS. So essentially the tasks of the job need a mechanism to conditionally write ingested data records to different locations depending if they are outliers. The `ForkOperator` offers a way of implementing this mechanism. 
+Let's take a look at one example that shows how to work with the `ForkOperator` for a real use case. Say you have a Gobblin job that ingests Avro data from a data source that may have some sensitive data in some of the fields that need to be purged. Depending on if data records have sensitive data, they need to be written to different locations on the same sink, which we assume is HDFS. So essentially the tasks of the job need a mechanism to conditionally write ingested data records to different locations depending if they have sensitive data. The `ForkOperator` offers a way of implementing this mechanism. 
 
-In this particular use case, we need a `ForkOperator` implementation of two branches that forwards the schema to both branches but each data record to only one of the two branches depending on if it is an outlier. The default `IdentityForkOperator` cannot be used since it simply forwards every data records to every branches. So we need a custom implementation of the `ForkOperator` and let's simply call it `OutlierAwareForkOperator` under the package `gobblin.example.fork`. Let's also assume that branch 0 is for normal data records, whereas branch 1 is for outliers. Below is a brief sketch of how the implementation looks like:
+In this particular use case, we need a `ForkOperator` implementation of two branches that forwards the schema to both branches but each data record to only one of the two branches. The default `IdentityForkOperator` cannot be used since it simply forwards every data records to every branches. So we need a custom implementation of the `ForkOperator` and let's simply call it `SensitiveDataAwareForkOperator` under the package `gobblin.example.fork`. Let's also assume that branch 0 is for data records with sensitive data, whereas branch 1 is for data records without. Below is a brief sketch of how the implementation looks like:
 
 ```
-public class OutlierAwareForkOperator implements ForkOperator<Schema, GenericRecord> {
+public class SensitiveDataAwareForkOperator implements ForkOperator<Schema, GenericRecord> {
   
   private static final int NUM_BRANCHES = 2;
 
@@ -115,18 +115,20 @@ public class OutlierAwareForkOperator implements ForkOperator<Schema, GenericRec
 
   @Override
   public List<Boolean> forkSchema(WorkUnitState workUnitState, Schema schema) {
-    // The schema goes to both branches
+    // The schema goes to both branches.
     return ImmutableList.of(Boolean.TRUE, Boolean.TRUE);
   }
 
   @Override
   public List<Boolean> forkDataRecord(WorkUnitState workUnitState, GenericRecord record) {
-    // isOutlier checks the record and returns true of the record is an outlier and false otherwise
-    if (isOutlier(record)) {
-      return ImmutableList.of(Boolean.FALSE, Boolean.TRUE)      
+    // Data records only go to one of the two branches depending on if they have sensitive data.
+    // Branch 0 is for data records with sensitive data and branch 1 is for data records without.
+    // hasSensitiveData checks the record and returns true of the record has sensitive data and false otherwise.
+    if (hasSensitiveData(record)) {
+      return ImmutableList.of(Boolean.TRUE, Boolean.FALSE)      
     }
 
-    return ImmutableList.of(Boolean.TRUE, Boolean.FALSE);
+    return ImmutableList.of(Boolean.FALSE, Boolean.TRUE);
   }
 
   @Override
@@ -135,31 +137,35 @@ public class OutlierAwareForkOperator implements ForkOperator<Schema, GenericRec
 }
 ```
 
-To make the example more concrete, let's assume that the job uses some converters before the schema and data records reach the `OutlierAwareForkOperator`, and it also uses some converters and a quality checker that makes sure some mandatory fields exist in branch 0 for normal data records. Both normal and outlier data records will be written to the same HDFS but into different locations.
+To make the example more concrete, let's assume that the job uses some converters and quality checkers before the schema and data records reach the `SensitiveDataAwareForkOperator`, and it also uses a converter to purge the sensitive fields and a quality checker that makes sure some mandatory fields exist for purged data records in branch 0. Both branches will be written to the same HDFS but into different locations.
 
 ```
-fork.operator.class=gobblin.example.fork.OutlierAwareForkOperator
+fork.operator.class=gobblin.example.fork.SensitiveDataAwareForkOperator
 
+# Pre-fork configuration properties
 converter.classes=<Converter classes used in the task flow prior to OutlierAwareForkOperator>
-converter.classes.0=<Converter classes used in branch 0 of the task flow>
-
 qualitychecker.task.policies=gobblin.policies.count.RowCountPolicy,gobblin.policies.schema.SchemaCompatibilityPolicy
 qualitychecker.task.policy.types=OPTIONAL,OPTIONAL
+data.publisher.type=gobblin.publisher.BaseDataPublisher
+
+# Configuration properties for branch 0
+converter.classes.0=gobblin.example.converter.PurgingConverter
 qualitychecker.task.policies.0=gobblin.example,policies.MandatoryFieldExistencePolicy
 qualitychecker.task.policy.types.0=FAILED
+writer.fs.uri.0=hdfs://<namenode host>:<namenode port>/
+writer.destination.type.0=HDFS
+writer.output.format.0=AVRO
+writer.staging.dir.0=/gobblin/example/task-staging/purged
+writer.output.dir.0=/gobblin/example/task-output/purged
+data.publisher.final.dir.0=/gobblin/example/job-output/purged
 
-writer.fs.uri=hdfs://<namenode host>:<namenode port>/
-writer.destination.type=HDFS
-writer.output.format=AVRO
-
-writer.staging.dir.0=/gobblin/example/task-staging/normal
-writer.staging.dir.1=/gobblin/example/task-staging/outlier
-writer.output.dir.0=/gobblin/example/task-output/normal
-writer.output.dir.1=/gobblin/example/task-output/outlier
-
-data.publisher.type=gobblin.publisher.BaseDataPublisher
-data.publisher.final.dir.0=/gobblin/example/job-output/normal
-data.publisher.final.dir.0=/gobblin/example/job-output/outlier
+# Configuration properties for branch 1
+writer.fs.uri.1=hdfs://<namenode host>:<namenode port>/
+writer.destination.type.1=HDFS
+writer.output.format.1=AVRO
+writer.staging.dir.1=/gobblin/example/task-staging/normal
+writer.output.dir.1=/gobblin/example/task-output/normal
+data.publisher.final.dir.1=/gobblin/example/job-output/normal
 ``` 
 
    
