@@ -7,7 +7,7 @@ These are the main resources used by Gobblin Metrics:
 * I/O for reporting metrics: scales with number of metrics and frequency of emission
 * External resources for metrics emission (e.g. HDFS space, Kafka queue space, etc.): scales with number of metrics and frequency of emission
 
-This page focuses on the CPU time for updating metrics, as these updates are usually in the critical performance path of an application. All metrics are memory bound, and having a few metrics should have no major effect on memory usage. Metrics and Metric Contexts are cleaned when no longer needed to further reduce this impact. Resources related to metric emission can always be reduced by reporting fewer metrics or decreasing the reporting frequency when necessary.
+This page focuses on the CPU time for updating metrics, as these updates are usually in the critical performance path of an application. Each metric requires bounded memory, and having a few metrics should have no major effect on memory usage. Metrics and Metric Contexts are cleaned when no longer needed to further reduce this impact. Resources related to metric emission can always be reduced by reporting fewer metrics or decreasing the reporting frequency when necessary.
 
 How to interpret these numbers
 ==============================
