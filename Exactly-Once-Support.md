@@ -56,4 +56,81 @@ For #1, in addition to the MR job pulling the data, we can launch a separate MR 
 
  #2 can also easily be parallelized where we have each container responsible for a subset of datasets.
 
+## APIs
 
+**CommitStep**:
+``` java
+/**
+ * A step during committing in a Gobblin job that should be atomically executed with other steps.
+ */
+public abstract class CommitStep implements Writable {
+
+  protected CommitStep() {
+  }
+
+  /**
+   * Verify whether the CommitStep has been done.
+   */
+  public abstract boolean verify() throws IOException;
+
+  /**
+   * Execute a CommitStep.
+   */
+  public abstract boolean execute() throws IOException;
+
+  public static CommitStep get(DataInput in, Class<? extends CommitStep> clazz) throws IOException {
+    try {
+      CommitStep step = clazz.newInstance();
+      step.readFields(in);
+      return step;
+    } catch (InstantiationException | IllegalAccessException e) {
+      throw Throwables.propagate(e);
+    }
+  }
+}
+```
+
+**CommitStepStore**:
+``` java
+/**
+ * A store for {@link CommitStep}s.
+ */
+public interface CommitStepStore {
+
+  /**
+   * Create a store with the given name.
+   */
+  public boolean create(String storeName) throws IOException;
+
+  /**
+   * Create a new dataset URN in a store.
+   */
+  public boolean create(String storeName, String datasetUrn) throws IOException;
+
+  /**
+   * Whether a dataset URN exists in a store.
+   */
+  public boolean exists(String storeName, String datasetUrn) throws IOException;
+
+  /**
+   * Remove a given store.
+   */
+  public boolean remove(String storeName) throws IOException;
+
+  /**
+   * Remove all {@link CommitStep}s for the given dataset URN from the store.
+   */
+  public boolean remove(String storeName, String datasetUrn) throws IOException;
+
+  /**
+   * Put a {@link CommitStep} with the given dataset URN into the store.
+   */
+  public boolean put(String storeName, String datasetUrn, CommitStep step) throws IOException;
+
+  /**
+   * Get all {@link CommitSteps} associated with the given dataset URN in the store.
+   */
+  public Collection<byte[]> get(String storeName, String datasetUrn) throws IOException;
+
+}
+```
