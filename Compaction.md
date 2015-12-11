@@ -1,7 +1,9 @@
 Table of Contents
 --------------------
+
 * [MapReduce Compactor](https://github.com/linkedin/gobblin/wiki/Compaction#mapreduce-compactor)
 * [Hive Compactor](https://github.com/linkedin/gobblin/wiki/Compaction#hive-compactor)
+   - [Handling Late Records](https://github.com/linkedin/gobblin/wiki/Compaction#handling-late-records) 
 
 Compaction can be used to post-process files pulled by Gobblin with certain semantics. Deduplication is one of the common reasons to do compaction, e.g., you may want to
 
