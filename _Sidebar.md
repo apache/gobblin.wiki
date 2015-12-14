@@ -22,6 +22,7 @@
   * [Metrics for Gobblin ETL](Metrics for Gobblin ETL)
   * [Gobblin Metrics Architecture](Gobblin Metrics Architecture)
   * [Implementing New Reporters](Implementing New Reporters)
+  * [Gobblin Metrics Performance](Gobblin Metrics Performance)
 * Developer Guide
   * [Customization: New Source](Customization for New Source)
   * [Customization: Converter/Operator](Customization for Converter and Operator)
