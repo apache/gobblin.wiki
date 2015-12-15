@@ -50,9 +50,9 @@ The above approach potentially affects scalability for two reasons:
 1. The driver needs to write all `CommitStep`s to the `CommitStepStore` for each dataset, once it determines that all tasks for the dataset have finished. This may cause scalability issues if there are too many `CommitStep`s, too many datasets, or too many tasks.
 2. Upon the start of the next run, the driver needs to verify all `CommitStep`s and redo the `CommitStep`s that the previous run failed to do. This may also cause scalability issues if there are too many `CommitStep`s.
 
-Both issues can be resolved by moving the majority of the work to an MR job, rather than doing it in the driver. 
+Both issues can be resolved by moving the majority of the work to containers, rather than doing it in the driver. 
 
-For #1, in addition to the MR job pulling the data, we can launch a separate MR job, in which each container is responsible for writing `CommitStep`s for a subset of the datasets. Each container will keep polling the `TaskStateStore` to determine whether all tasks for each dataset that it is responsible for have finished, and if so, it writes `CommitStep`s for this dataset to the `CommitStepStore`.
+For #1, we can make each container responsible for writing `CommitStep`s for a subset of the datasets. Each container will keep polling the `TaskStateStore` to determine whether all tasks for each dataset that it is responsible for have finished, and if so, it writes `CommitStep`s for this dataset to the `CommitStepStore`.
 
  #2 can also easily be parallelized where we have each container responsible for a subset of datasets.
 
@@ -63,9 +63,14 @@ For #1, in addition to the MR job pulling the data, we can launch a separate MR 
 /**
  * A step during committing in a Gobblin job that should be atomically executed with other steps.
  */
-public abstract class CommitStep implements Writable {
+public abstract class CommitStep {
 
-  protected CommitStep() {
+  private static final Gson GSON = new Gson();
+
+  public static abstract class Builder<T extends Builder<?>> {
+  }
+
+  protected CommitStep(Builder<?> builder) {
   }
 
   /**
@@ -78,13 +83,40 @@ public abstract class CommitStep implements Writable {
    */
   public abstract boolean execute() throws IOException;
 
-  public static CommitStep get(DataInput in, Class<? extends CommitStep> clazz) throws IOException {
+  public static CommitStep get(String json, Class<? extends CommitStep> clazz) throws IOException {
+    return GSON.fromJson(json, clazz);
+  }
+}
+```
+
+**CommitSequence**:
+``` java
+@Slf4j
+public class CommitSequence {
+  private final String storeName;
+  private final String datasetUrn;
+  private final List<CommitStep> steps;
+  private final CommitStepStore commitStepStore;
+
+  public CommitSequence(String storeName, String datasetUrn, List<CommitStep> steps, CommitStepStore commitStepStore) {
+    this.storeName = storeName;
+    this.datasetUrn = datasetUrn;
+    this.steps = steps;
+    this.commitStepStore = commitStepStore;
+  }
+
+  public boolean commit() {
     try {
-      CommitStep step = clazz.newInstance();
-      step.readFields(in);
-      return step;
-    } catch (InstantiationException | IllegalAccessException e) {
-      throw Throwables.propagate(e);
+      for (CommitStep step : this.steps) {
+        if (!step.verify()) {
+          step.execute();
+        }
+      }
+      this.commitStepStore.remove(this.storeName, this.datasetUrn);
+      return true;
+    } catch (Throwable t) {
+      log.error("Commit failed for dataset " + this.datasetUrn, t);
+      return false;
     }
   }
 }
@@ -128,9 +160,9 @@ public interface CommitStepStore {
   public boolean put(String storeName, String datasetUrn, CommitStep step) throws IOException;
 
   /**
-   * Get all {@link CommitSteps} associated with the given dataset URN in the store.
+   * Get the {@link CommitSequence} associated with the given dataset URN in the store.
    */
-  public Collection<byte[]> get(String storeName, String datasetUrn) throws IOException;
+  public CommitSequence getCommitSequence(String storeName, String datasetUrn) throws IOException;
 
 }
 ```
