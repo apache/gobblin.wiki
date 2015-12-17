@@ -7,6 +7,7 @@ Table of Contents
   * [1.3. Gobblin Yarn Application Launcher](#gobblin-yarn-application-launcher)
   * [1.4. Gobblin ApplicationMaster](#gobblin-applicationmaster)
   * [1.5. Gobblin WorkUnitRunner](#gobblin-workunitrunner)
+  * [1.6. Container Management](#container-management)
 * [3. Log Aggregation](#log-aggregation)
 * [4. Security and Delegation Token Management](#security-and-delegation-token-management)
 * [5. Configuration](#configuration)
@@ -119,6 +120,10 @@ The service [`LogCopier`](https://github.com/linkedin/gobblin/blob/master/gobbli
 
 The [`YarnContainerSecurityManager`](https://github.com/linkedin/gobblin/blob/master/gobblin-yarn/src/main/java/gobblin/yarn/YarnContainerSecurityManager.java) in `GobblinWorkUnitRunner` works in the same way as it in `GobblinApplicationMaster`. 
 
+### Container Management
+
+
+
 ## Log Aggregation
 
 Yarn provides both a Web UI and a command-line tool to access the logs of an application, and also does log aggregation so the logs of all the containers become available on the client side upon requested. However, there are a few limitations that make it hard to access the logs of an application at runtime:
@@ -165,10 +170,12 @@ In additional to the common Gobblin configuration properties, documented in [`Co
 |`gobblin.yarn.container.files.local`||A comma-separated list of files on the local filesystem the Gobblin WorkUnitRunner depends on.|
 |`gobblin.yarn.container.files.remote`||A comma-separated list of files on a remote filesystem (typically HDFS) the Gobblin WorkUnitRunner depends on.|
 |`gobblin.yarn.container.jvm.args`||Additional JVM arguments for the JVM process running the Gobblin WorkUnitRunner, e.g., `-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m -Dconfig.trace=loads`.|
+|`gobblin.yarn.container.affinity.enabled`|`true`|Whether the same host should be used as the preferred host when requesting a replacement container for the one that exits.|
 |`gobblin.yarn.helix.cluster.name`|`GobblinYarn`|The name of the Helix cluster that will be registered with ZooKeeper.|
 |`gobblin.yarn.zk.connection.string`|`localhost:2181`|The ZooKeeper connection string used by Helix.|
+|`helix.instance.max.retries`|2|Maximum number of times the application tries to restart a failed Helix instance (corresponding to a Yarn container).|
 |`gobblin.yarn.lib.jars.dir`||The directory where library jars are stored, typically `gobblin-dist/lib`.|
-|`gobblin.yarn.job.conf.package.path`||The path to the package containing Gobblin job configuration files. The following package archive file types are supported: `zip`, `tar`, `tar.gz`, and `jar`.|
+|`gobblin.yarn.job.conf.path`||The path to either a directory where Gobblin job configuration files are stored or a single job configuration file. Internally Gobblin Yarn will package the configuration files as a tarball so you don't need to.|
 |`gobblin.yarn.logs.sink.root.dir`||The directory on local filesystem on the driver/client side where the aggregated container logs of both the ApplicationMaster and WorkUnitRunner are stored.|
 |`gobblin.yarn.keytab.file.path`||The path to the Kerberos keytab file used for keytab-based authentication/login.|
 |`gobblin.yarn.keytab.principal.name`||The principal name of the keytab.|
@@ -185,7 +192,7 @@ gobblin.yarn.app.name=GobblinYarnTest
 gobblin.yarn.lib.jars.dir="/home/gobblin/gobblin-dist/lib/"
 gobblin.yarn.app.master.files.local="/home/gobblin/gobblin-dist/conf/log4j-yarn.properties,/home/gobblin/gobblin-dist/conf/application.conf,/home/gobblin/gobblin-dist/conf/reference.conf"
 gobblin.yarn.container.files.local=${gobblin.yarn.app.master.files.local}
-gobblin.yarn.job.conf.package.path="/home/gobblin/gobblin-dist/job-conf.tar"
+gobblin.yarn.job.conf.path="/home/gobblin/gobblin-dist/job-conf"
 gobblin.yarn.keytab.file.path="/home/gobblin/gobblin.headless.keytab"
 gobblin.yarn.keytab.principal.name=gobblin
 gobblin.yarn.app.master.jvm.args="-XX:ReservedCodeCacheSize=100M -XX:MaxMetaspaceSize=256m -XX:CompressedClassSpaceSize=256m"
@@ -236,6 +243,8 @@ gobblin.yarn.app.report.interval.minutes=5
 gobblin.yarn.initial.containers=1
 gobblin.yarn.container.memory.mbs=512
 gobblin.yarn.container.cores=1
+gobblin.yarn.container.affinity.enabled=true
+gobblin.yarn.helix.instance.max.retries=2
 gobblin.yarn.keytab.login.interval.minutes=1440
 gobblin.yarn.token.renew.interval.minutes=720
 gobblin.yarn.work.dir=/user/gobblin/gobblin-yarn
@@ -285,7 +294,7 @@ gobblin.yarn.keytab.principal.name=gobblin
 
 ### Supporting Existing Gobblin Jobs
 
-Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes. To run existing Gobblin jobs, simply put the job configuration files into a `zip`, `tar`, or `tar.gz` file and setting the configuration property `gobblin.yarn.job.conf.package.path` to point to the archive file on the local file system on the client. When the Gobblin Yarn application starts, Yarn will make sure the file gets copied to the ApplicationMaster and properly uncompressed. The `GobblinHelixJobScheduler` then loads the job configuration files and schedule the jobs to run.
+Gobblin on Yarn is backward compatible and supports existing Gobblin jobs running in the standalone and MR modes. To run existing Gobblin jobs, simply put the job configuration files into a directory on the local file system of the driver and setting the configuration property `gobblin.yarn.job.conf.path` to point to the directory. When the Gobblin Yarn application starts, Yarn will package the configuration files as a tarball and make sure the tarball gets copied to the ApplicationMaster and properly uncompressed. The `GobblinHelixJobScheduler` then loads the job configuration files and schedule the jobs to run.
 
 ## Monitoring
 
