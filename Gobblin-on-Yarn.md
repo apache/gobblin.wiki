@@ -7,7 +7,7 @@ Table of Contents
   * [1.3. Gobblin Yarn Application Launcher](#gobblin-yarn-application-launcher)
   * [1.4. Gobblin ApplicationMaster](#gobblin-applicationmaster)
   * [1.5. Gobblin WorkUnitRunner](#gobblin-workunitrunner)
-  * [1.6. Container Management](#container-management)
+  * [1.6. Failure Handling](#failure-handling)
 * [3. Log Aggregation](#log-aggregation)
 * [4. Security and Delegation Token Management](#security-and-delegation-token-management)
 * [5. Configuration](#configuration)
