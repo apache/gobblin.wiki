@@ -37,3 +37,4 @@
   * [Posts](Posts)
 * Miscellaneous
   * [Camus → Gobblin Migration](https://github.com/linkedin/gobblin/wiki/Camus-%E2%86%92-Gobblin-Migration)
+  * [Exactly Once Support](https://github.com/linkedin/gobblin/wiki/Exactly-Once-Support)
