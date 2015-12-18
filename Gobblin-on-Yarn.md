@@ -306,4 +306,4 @@ Gobblin on Yarn is backward compatible and supports existing Gobblin jobs runnin
 
 ## Monitoring
 
-TBA.
+Gobblin Yarn uses the [Gobblin Metrics](https://github.com/linkedin/gobblin/wiki/Gobblin%20Metrics) library for collecting and reporting metrics at the container, job, and task levels. Each `GobblinWorkUnitRunner` maintains a [`ContainerMetrics`](https://github.com/linkedin/gobblin/blob/master/gobblin-yarn/src/main/java/gobblin/yarn/ContainerMetrics.java) that is the parent of the [`JobMetrics`](https://github.com/linkedin/gobblin/blob/master/gobblin-runtime/src/main/java/gobblin/runtime/util/JobMetrics.java) of each job run the container is involved, which is further the [`TaskMetrics`](https://github.com/linkedin/gobblin/blob/master/gobblin-runtime/src/main/java/gobblin/runtime/util/TaskMetrics.java) of each task of the job run. This hierarchical structure allows us to do pre-aggregation in the containers before reporting the metrics to the backend. 
