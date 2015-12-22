@@ -2,6 +2,7 @@ Table of Contents
 --------------------
 * [Introduction](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#introduction)
 * [Hadoop and S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#hadoop-and-33)
+
 # Introduction
 While Gobblin is not tied to any specific cloud provider, [Amazon Web Services](https://aws.amazon.com/) is clearly a popular choice. This document will outline how Gobblin can publish data to [S3](https://aws.amazon.com/s3/). Specifically, it will provide a step by step guide to help setup Gobblin on Amazon [EC2](https://aws.amazon.com/ec2/), run Gobblin on EC2, and publish data from EC2 to S3.
 
