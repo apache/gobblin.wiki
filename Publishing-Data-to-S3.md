@@ -29,6 +29,6 @@ Thus, when using the `s3a` file system with Gobblin it is recommended that one c
 
 ## The `s3` File System
 
-The `s3` file system stores file as blocks, similar to how HDFS stores files. This makes renaming of files more efficient, but data written using this file system is not interoperable with other S3 tools. (TODO: doing more investigation about this File System).
+The `s3` file system stores file as blocks, similar to how HDFS stores files. This makes renaming of files more efficient, but data written using this file system is not interoperable with other S3 tools. This limitation may make using this file system less desirable, so the majority of this document focuses on the `s3a` file system.
 
-# Gobblin S3A Configuration
+# Gobblin S3 Configuration
