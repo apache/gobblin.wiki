@@ -1,4 +1,4 @@
-# Table of Contents
+Table of Contents
 --------------------
 * [Introduction](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#introduction)
 * [Hadoop and S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#hadoop-and-33)
