@@ -14,7 +14,7 @@ This document will also provide a step by step guide for launching and configuri
 
 # Hadoop and S3
 
-A majority of Gobblin's code base uses Hadoop's [FileSystem](https://hadoop.apache.org/docs/r2.4.1/api/org/apache/hadoop/fs/FileSystem.html) object to read and write data. Typically, this data is stored on HDFS. However, the `FileSystem` object is an abstract class, and typical implementations either write to the local file system, or write to HDFS. There has been significant work in the Hadoop project to create an implementation of the `FileSystem` object that reads and writes to S3. The best guide to read about the different S3 `FileSystem` implementations is [here](https://wiki.apache.org/hadoop/AmazonS3).
+A majority of Gobblin's code base uses Hadoop's [FileSystem](https://hadoop.apache.org/docs/r2.4.1/api/org/apache/hadoop/fs/FileSystem.html) object to read and write data. The `FileSystem` object is an abstract class, and typical implementations either write to the local file system, or write to HDFS. There has been significant work to create an implementation of the `FileSystem` object that reads and writes to S3. The best guide to read about the different S3 `FileSystem` implementations is [here](https://wiki.apache.org/hadoop/AmazonS3).
 
 There are a few different S3 `FileSystem` implementations, the two of note are the `s3a` and the `s3` file systems. The `s3a` file system is relatively new and is only available in Hadoop 2.6.0 (see the original [JIRA](https://issues.apache.org/jira/browse/HADOOP-10400) for more information). The `s3` filesystem has been around for a while.
 
@@ -25,10 +25,28 @@ The `s3a` file system uploads files to a specified bucket. The data uploaded to 
 * Since S3 does not support renaming of files in a bucket, the `S3AFileSystem.rename(Path, Path)` operation will actually copy data from the source `Path` to the destination `Path`, and then delete the source `Path` (see the [source code](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.hadoop/hadoop-aws/2.6.0/org/apache/hadoop/fs/s3a/S3AFileSystem.java) for more information).
 * When creating a file using `S3AFileSystem.create(...)` data will be first written to a staging file on the local file system, and when the file is closed, the staging file will be uploaded to S3 (see the [source code](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.hadoop/hadoop-aws/2.6.0/org/apache/hadoop/fs/s3a/S3AOutputStream.java) for more information).
 
-Thus, when using the `s3a` file system with Gobblin it is recommended that one configures Gobblin to first write its staging data on the local filesystem, and then to publish the data to S3. For more information on how to exactly do this, see the [Gobblin S3 Configuration](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#gobblin-s3-configuration) section.
+Thus, when using the `s3a` file system with Gobblin it is recommended that one configures Gobblin to first write its staging data on the local filesystem, and then to publish the data to S3. The reason this is the recommended approach is that each Gobblin `Task` will write data to a staging file, and once the file has been completely written it publishes the file to a output directory (it does this by using a rename function). Finally, the `DataPublisher` moves the files from the staging directory to its final directory (again done using a rename function). This requires two renames operations and would be very inefficient if a `Task` wrote directly to S3. Furthermore, writing directly to S3 requires creating a staging file on the local file system, and then creating a `PutObjectRequest` to upload the data to S3. This is logically equivalent to just configuring Gobblin to write to a local file and then publishing it on S3.
+
+For more information on how configure Gobblin to publish data to S3, see the [Gobblin S3 Configuration](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#gobblin-s3-configuration) section.
 
 ## The `s3` File System
 
 The `s3` file system stores file as blocks, similar to how HDFS stores files. This makes renaming of files more efficient, but data written using this file system is not interoperable with other S3 tools. This limitation may make using this file system less desirable, so the majority of this document focuses on the `s3a` file system.
 
 # Gobblin S3 Configuration
+
+This section will outline the different configuration parameters required to get Gobblin to publish to S3.
+
+# Getting Gobblin to Publish to S3
+
+This section will provide a step by step guide to setting up to first setting up an EC2 instance and a S3 bucket, and then installing and configuring Gobblin to run on EC2 and publish data to S3.
+
+This guide will use the free-tier provided by AWS to setup EC2 and S3.
+
+## Setting Up EC2
+
+## Setting Up S3
+
+## Setting Up Gobblin on EC2
+
+## Running Gobblin on EC2
