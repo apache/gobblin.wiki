@@ -132,6 +132,10 @@ Under normal operation, a Gobblin Yarn container stays alive unless being releas
 
 When requesting a new container to replace the one that completes and exits abnormally, the application has a choice of specifying the same host that runs the completed container as the preferred host, depending on the boolean value of configuration key `gobblin.yarn.container.affinity.enabled`. Note that for certain exit codes that indicate something wrong with the host, the value of `gobblin.yarn.container.affinity.enabled` is ignored and no preferred host gets specified, leaving Yarn to figure out a good candidate node for the new container.     
 
+#### Handling Failures to get `ApplicationReport`
+
+As mentioned above, once the Gobblin Yarn application successfully starts running, the `GobblinYarnAppLauncher` starts an application state monitor that periodically checks the state of the Yarn application by getting an `ApplicationReport`. It may fail to do so and throw an exception, however, if the Yarn client is having some problem connecting and communicating with the Yarn cluster. For example, if the Yarn cluster is down for maintenance, the Yarn client will not be able to get an `ApplicationReport`. The `GobblinYarnAppLauncher` keeps track of the number of consecutive failures to get an `ApplicationReport` and initiates a shutdown if this number exceeds the threshold as specified through the configuration key `gobblin.yarn.max.get.app.report.failures`. The shutdown will trigger an email notification if the configuration key `gobblin.yarn.email.notification.on.shutdown` is set to `true`.
+
 ## Log Aggregation
 
 Yarn provides both a Web UI and a command-line tool to access the logs of an application, and also does log aggregation so the logs of all the containers become available on the client side upon requested. However, there are a few limitations that make it hard to access the logs of an application at runtime:
@@ -165,6 +169,8 @@ In additional to the common Gobblin configuration properties, documented in [`Co
 |`gobblin.yarn.app.queue`|`default`|The Yarn queue the Gobblin Yarn application will run in.|
 |`gobblin.yarn.work.dir`|`/gobblin`|The working directory (typically on HDFS) for the Gobblin Yarn application.|
 |`gobblin.yarn.app.report.interval.minutes`|5|The interval in minutes between two Gobblin Yarn application status reports.|
+|`gobblin.yarn.max.get.app.report.failures`|4|Maximum allowed number of consecutive failures to get a Yarn `ApplicationReport`.|
+|`gobblin.yarn.email.notification.on.shutdown`|`false`|Whether email notification is enabled or not on shutdown of the `GobblinYarnAppLauncher`.|
 |`gobblin.yarn.app.master.memory.mbs`|512|How much memory in MBs to request for the container running the Gobblin ApplicationMaster.|
 |`gobblin.yarn.app.master.cores`|1|The number of vcores to request for the container running the Gobblin ApplicationMaster.|
 |`gobblin.yarn.app.master.jars`||A comma-separated list of jars the Gobblin ApplicationMaster depends on but not in the `lib` directory.|
