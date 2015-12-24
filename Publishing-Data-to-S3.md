@@ -62,8 +62,8 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
     * This instance provides us with 1 vCPU and 1 GiB of RAM
     * For more information on other instance types, check out the [docs](https://aws.amazon.com/ec2/instance-types/)
 3. We will use the defaults for all other settings options.
-    * You will most likely get a warning saying access to your EC2 instance is open to the world.
-    * If you want to fix this you have to edit the [Security Groups](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html); how to do that is out of the scope of this document.
+    * You will most likely get a warning saying access to your EC2 instance is open to the world
+    * If you want to fix this you have to edit the [Security Groups](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html); how to do that is out of the scope of this document
 4. 
 
 ## Setting Up S3
