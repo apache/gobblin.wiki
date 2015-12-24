@@ -65,7 +65,11 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
     * We will use the defaults for all other settings options.
     * When reviewing your instance, you will most likely get a warning saying access to your EC2 instance is open to the world
     * If you want to fix this you have to edit the [Security Groups](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html); how to do that is out of the scope of this document
-4. 
+4. Setting up SSH Keys
+    * After reviewing your instance, click "Launch"
+    * You should be prompted to setup [SSH](https://en.wikipedia.org/wiki/Secure_Shell) keys
+    * Use an existing key pair if you have one, otherwise create a new one and download it
+ 
 
 ## Setting Up S3
 
