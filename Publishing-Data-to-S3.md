@@ -25,7 +25,9 @@ The `s3a` file system uploads files to a specified bucket. The data uploaded to 
 * Since S3 does not support renaming of files in a bucket, the `S3AFileSystem.rename(Path, Path)` operation will actually copy data from the source `Path` to the destination `Path`, and then delete the source `Path` (see the [source code](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.hadoop/hadoop-aws/2.6.0/org/apache/hadoop/fs/s3a/S3AFileSystem.java) for more information).
 * When creating a file using `S3AFileSystem.create(...)` data will be first written to a staging file on the local file system, and when the file is closed, the staging file will be uploaded to S3 (see the [source code](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.hadoop/hadoop-aws/2.6.0/org/apache/hadoop/fs/s3a/S3AOutputStream.java) for more information).
 
-Thus, when using the `s3a` file system with Gobblin it is recommended that one configures Gobblin to first write its staging data on the local filesystem, and then to publish the data to S3. The reason this is the recommended approach is that each Gobblin `Task` will write data to a staging file, and once the file has been completely written it publishes the file to a output directory (it does this by using a rename function). Finally, the `DataPublisher` moves the files from the staging directory to its final directory (again done using a rename function). This requires two renames operations and would be very inefficient if a `Task` wrote directly to S3. Furthermore, writing directly to S3 requires creating a staging file on the local file system, and then creating a `PutObjectRequest` to upload the data to S3. This is logically equivalent to just configuring Gobblin to write to a local file and then publishing it on S3.
+Thus, when using the `s3a` file system with Gobblin it is recommended that one configures Gobblin to first write its staging data to the local filesystem, and then to publish the data to S3. The reason this is the recommended approach is that each Gobblin `Task` will write data to a staging file, and once the file has been completely written it publishes the file to a output directory (it does this by using a rename function). Finally, the `DataPublisher` moves the files from the staging directory to its final directory (again done using a rename function). This requires two renames operations and would be very inefficient if a `Task` wrote directly to S3.
+
+Furthermore, writing directly to S3 requires creating a staging file on the local file system, and then creating a `PutObjectRequest` to upload the data to S3. This is logically equivalent to just configuring Gobblin to write to a local file and then publishing it to S3.
 
 For more information on how configure Gobblin to publish data to S3, see the [Gobblin S3 Configuration](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#gobblin-s3-configuration) section.
 
@@ -43,7 +45,23 @@ This section will provide a step by step guide to setting up to first setting up
 
 This guide will use the free-tier provided by AWS to setup EC2 and S3.
 
+## Signing Up for AWS
+
+In order to use EC2 and S3, one first needs to sign up for an AWS account. The easiest way to get started with AWS is to use their [free tier](https://aws.amazon.com/free/).
+
 ## Setting Up EC2
+
+Once you have an AWS account, login to the AWS [console](https://console.aws.amazon.com/console/home). Select the EC2 link, which will bring you to the [EC2 dashboard](https://console.aws.amazon.com/ec2/).
+
+Click on "Launch Instance" to create a new EC2 instance. Before the instance actually starts to run, there area a few more configuration steps necessary:
+
+1. Choose an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
+    * For this walkthrough we will pick Red Hat Enterprise Linux ([RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux))
+2. Choose Instance Type
+    * Since this walkthrough using the Amazon Free Tier, we will pick the General Purpose t2.micro instance
+    * This instance provides us with 1 vCPU and 1 GiB of RAM
+    * For more information on other instance types, check out the [docs](https://aws.amazon.com/ec2/instance-types/)
+3.  
 
 ## Setting Up S3
 
