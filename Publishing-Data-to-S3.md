@@ -69,6 +69,8 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
     * After reviewing your instance, click "Launch"
     * You should be prompted to setup [SSH](https://en.wikipedia.org/wiki/Secure_Shell) keys
     * Use an existing key pair if you have one, otherwise create a new one and download it
+    * You should be taken to a page called "Launch Status" that indicates your instance has been launched
+    * You click on "View Instances" to monitor your launched EC2 instances
  
 
 ## Setting Up S3
