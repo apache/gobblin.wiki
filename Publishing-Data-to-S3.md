@@ -57,12 +57,13 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
 
 1. Choose an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
     * For this walkthrough we will pick Red Hat Enterprise Linux ([RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux))
-2. Choose Instance Type
+2. Choose an Instance Type
     * Since this walkthrough using the Amazon Free Tier, we will pick the General Purpose t2.micro instance
     * This instance provides us with 1 vCPU and 1 GiB of RAM
     * For more information on other instance types, check out the [docs](https://aws.amazon.com/ec2/instance-types/)
-3. We will use the defaults for all other settings options.
-    * You will most likely get a warning saying access to your EC2 instance is open to the world
+3. Click Review and Launch
+    * We will use the defaults for all other settings options.
+    * When reviewing your instance, you will most likely get a warning saying access to your EC2 instance is open to the world
     * If you want to fix this you have to edit the [Security Groups](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html); how to do that is out of the scope of this document
 4. 
 
@@ -71,3 +72,8 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
 ## Setting Up Gobblin on EC2
 
 ## Running Gobblin on EC2
+
+# Other AWS Integration Points
+
+## IAM Roles
+
