@@ -73,7 +73,4 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
 
 ## Running Gobblin on EC2
 
-# Other AWS Integration Points
-
-## IAM Roles
-
+# AWS IAM Roles
