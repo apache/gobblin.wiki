@@ -55,7 +55,7 @@ In order to use EC2 and S3, one first needs to sign up for an AWS account. The e
 
 Once you have an AWS account, login to the AWS [console](https://console.aws.amazon.com/console/home). Select the EC2 link, which will bring you to the [EC2 dashboard](https://console.aws.amazon.com/ec2/).
 
-Click on "Launch Instance" to create a new EC2 instance. Before the instance actually starts to run, there area a few more configuration steps necessary:
+Click on `Launch Instance` to create a new EC2 instance. Before the instance actually starts to run, there area a few more configuration steps necessary:
 
 1. Choosing an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
     * For this walkthrough we will pick Red Hat Enterprise Linux ([RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux))
@@ -68,10 +68,10 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
     * When reviewing your instance, you will most likely get a warning saying access to your EC2 instance is open to the world
     * If you want to fix this you have to edit the [Security Groups](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html); how to do that is out of the scope of this document
 4. Setting up SSH Keys
-    * After reviewing your instance, click "Launch"
+    * After reviewing your instance, click `Launch`
     * You should be prompted to setup [SSH](https://en.wikipedia.org/wiki/Secure_Shell) keys
     * Use an existing key pair if you have one, otherwise create a new one and download it
-    * You should be taken to a page called "Launch Status" that indicates your instance has been launched
+    * You should be taken to a page called `Launch Status` that indicates your instance has been launched
     * You click on "View Instances" to monitor your launched EC2 instances
 5. SSH to Launched Instance
     * SSH using the following command: `ssh -i my-private-key-file.pem ec2-user@instance-name`
@@ -88,17 +88,22 @@ Before setting up Gobblin, you need to install [Java](https://en.wikipedia.org/w
 
 #### Installing Java
 
-* Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
-* Confirm the installation was successful by executing `java -version`
-* Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
+1. Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
+2. Confirm the installation was successful by executing `java -version`
+3. Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
     * The value for `JAVA_HOME` can be found by executing `` readlink -f `which java` ``
 
 ### Installing Git
 
-* Execute `sudo yum install git`
-* Confirm the installation was successful by executing `git --version`
+1. Execute `sudo yum install git`
+2. Confirm the installation was successful by executing `git --version`
 
 ## Setting Up S3
+
+Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
+
+1. Click on `Create Bucket`
+    * Enter a name for the bucket (e.g. `gobblin-demo-bucket`)
 
 ## Setting Up Gobblin on EC2
 
