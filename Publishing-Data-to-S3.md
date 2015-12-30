@@ -1,5 +1,3 @@
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
 Table of Contents
 --------------------
 
@@ -106,6 +104,7 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
 1. Click on `Create Bucket`
     * Enter a name for the bucket (e.g. `gobblin-demo-bucket`)
+    * Enter a `Region` for the bucket
 
 ## Setting Up Gobblin on EC2
 
