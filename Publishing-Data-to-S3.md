@@ -81,7 +81,7 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
     * Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
     * Confirm the installation was successful by executing `java -version`
     * Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
-        * The value for `JAVA_HOME` can be found by executing `readlink -f `` `which java` ``
+        * The value for `JAVA_HOME` can be found by executing `readlink -f `` \`which java\` ``
 
 ## Setting Up S3
 
