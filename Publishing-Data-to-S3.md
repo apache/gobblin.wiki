@@ -55,9 +55,9 @@ Once you have an AWS account, login to the AWS [console](https://console.aws.ama
 
 Click on "Launch Instance" to create a new EC2 instance. Before the instance actually starts to run, there area a few more configuration steps necessary:
 
-1. Choose an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
+1. Choosing an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
     * For this walkthrough we will pick Red Hat Enterprise Linux ([RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux))
-2. Choose an Instance Type
+2. Choosing an Instance Type
     * Since this walkthrough using the Amazon Free Tier, we will pick the General Purpose t2.micro instance
     * This instance provides us with 1 vCPU and 1 GiB of RAM
     * For more information on other instance types, check out the [docs](https://aws.amazon.com/ec2/instance-types/)
@@ -71,7 +71,12 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
     * Use an existing key pair if you have one, otherwise create a new one and download it
     * You should be taken to a page called "Launch Status" that indicates your instance has been launched
     * You click on "View Instances" to monitor your launched EC2 instances
- 
+5. SSH to Launched Instance
+    * SSH using the following command: `ssh -i my-private-key-file.pem ec2-user@instance-name`
+        * The `instance-name` can be taken from the "Public DNS" field from the instance information
+        * SSH may complain that the private key file has insufficient permissions
+            * Execute `chmod 600 my-private-key-file.pem` to fix this
+        * Alternatively, one can modify the `~/.ssh/config/` file instead of specifying the `-i` option
 
 ## Setting Up S3
 
