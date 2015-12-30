@@ -77,6 +77,11 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
         * SSH may complain that the private key file has insufficient permissions
             * Execute `chmod 600 my-private-key-file.pem` to fix this
         * Alternatively, one can modify the `~/.ssh/config/` file instead of specifying the `-i` option
+6. Install Java
+    * Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
+    * Confirm the installation was successful by executing `java -version`
+    * Set the `JAVA_HOME` environment variable
+        * Follow the symlink for Java by executing `readlink -f `which java``
 
 ## Setting Up S3
 
