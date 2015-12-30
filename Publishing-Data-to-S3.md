@@ -45,11 +45,13 @@ This section will provide a step by step guide to setting up to first setting up
 
 This guide will use the free-tier provided by AWS to setup EC2 and S3.
 
-## Signing Up for AWS
+## Signing Up For AWS
 
 In order to use EC2 and S3, one first needs to sign up for an AWS account. The easiest way to get started with AWS is to use their [free tier](https://aws.amazon.com/free/).
 
 ## Setting Up EC2
+
+### Launching an EC2 Instance
 
 Once you have an AWS account, login to the AWS [console](https://console.aws.amazon.com/console/home). Select the EC2 link, which will bring you to the [EC2 dashboard](https://console.aws.amazon.com/ec2/).
 
@@ -80,16 +82,21 @@ Click on "Launch Instance" to create a new EC2 instance. Before the instance act
 
 After following the above steps, you should be able to freely SSH into the launched EC2 instance, and monitor / control the instance from the [EC2 dashboard](https://console.aws.amazon.com/ec2/).
 
+### EC2 Package Installations
+
 Before setting up Gobblin, you need to install [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) and [Git](https://en.wikipedia.org/wiki/Git_(software)) first.
 
-1. Installing Java
-    * Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
-    * Confirm the installation was successful by executing `java -version`
-    * Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
-        * The value for `JAVA_HOME` can be found by executing `` readlink -f `which java` ``
-2. Installing Git
-    * Execute `sudo yum install git`
-    * Confirm the installation was successful by executing `git --version`
+#### Installing Java
+
+* Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
+* Confirm the installation was successful by executing `java -version`
+* Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
+    * The value for `JAVA_HOME` can be found by executing `` readlink -f `which java` ``
+
+### Installing Git
+
+* Execute `sudo yum install git`
+* Confirm the installation was successful by executing `git --version`
 
 ## Setting Up S3
 
