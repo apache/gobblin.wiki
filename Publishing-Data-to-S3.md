@@ -140,6 +140,12 @@ Assuming we are running [Gobblin standalone mode](https://github.com/linkedin/go
 
 1. Add the key `data.publisher.fs.uri` and set it to `s3a://gobblin-demo-bucket/`
     * This configures the job to publish data to the S3 bucket named `gobblin-demo-bucket`
+2. Add the AWS Access Key Id and Secret Access Key
+    * Set the keys `fs.s3a.access.key` and `fs.s3a.secret.key` to the appropriate values
+    * These keys correspond to [AWS security credentials](http://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)
+    * For information on how to get these credentials, check out the documentation [here](http://docs.aws.amazon.com/general/latest/gr/getting-aws-sec-creds.html)
+    * The AWS documentation recommend using [IAM roles](http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html); how to set this up is out of the scope of this document
+    * For this walkthrough we will use root access credentials
 
 ## Launching Gobblin on EC2
 
@@ -153,5 +159,3 @@ sh bin/gobblin-standalone.sh start --workdir /home/ec2-user/gobblin-dist/work --
 If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JRE. To fix this add `--jvmflags "-Xmx512m -Xms256m"` to the `start` command.
 
 Data should be written to S3 during the publishing phase of Gobblin. One can confirm data was successfully written to S3 by looking at the [S3 dashboard](https://console.aws.amazon.com/s3).
-
-# AWS IAM Roles
