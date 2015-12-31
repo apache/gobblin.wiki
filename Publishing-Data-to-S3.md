@@ -5,7 +5,6 @@ Table of Contents
 - [Hadoop and S3](#hadoop-and-s3)
   - [The `s3a` File System](#the-s3a-file-system)
   - [The `s3` File System](#the-s3-file-system)
-- [Gobblin S3 Configuration](#gobblin-s3-configuration)
 - [Getting Gobblin to Publish to S3](#getting-gobblin-to-publish-to-s3)
   - [Signing Up For AWS](#signing-up-for-aws)
   - [Setting Up EC2](#setting-up-ec2)
@@ -48,10 +47,6 @@ For more information on how configure Gobblin to publish data to S3, see the [Go
 ## The `s3` File System
 
 The `s3` file system stores file as blocks, similar to how HDFS stores files. This makes renaming of files more efficient, but data written using this file system is not interoperable with other S3 tools. This limitation may make using this file system less desirable, so the majority of this document focuses on the `s3a` file system.
-
-# Gobblin S3 Configuration
-
-This section will outline the different configuration parameters required to get Gobblin to publish to S3.
 
 # Getting Gobblin to Publish to S3
 
