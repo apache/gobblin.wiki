@@ -103,9 +103,15 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
 ## Setting Up Gobblin on EC2
 
-1. Download Gobblin Locally
+1. Download and Build Gobblin Locally
     * On your local machine, clone the [Gobblin repository](https://github.com/linkedin/gobblin): `git clone git@github.com:linkedin/gobblin.git` (this assumes you have [Git](https://en.wikipedia.org/wiki/Git_(software)) installed locally)
-    * Build Gobblin using the following commands: `cd gobblin`, `./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.6.0`
+    * Build Gobblin using the following commands: `cd gobblin`, `./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.6.0 -x test`
+        * It is important to use Hadoop version 2.6.0 as it includes the `s3a` file system implementation
+2. Upload the Gobblin Tar to EC2
+    * Execute the command: `scp -i my-private-key-file.pem gobblin-dist.tar.gz ec2-user@instance-name:`
+3. Un-tar the Gobblin Distribution
+    * SSH to the EC2 Instance
+    * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist.tar.gz`
 
 ## Running Gobblin on EC2
 
