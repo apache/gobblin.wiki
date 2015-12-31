@@ -116,6 +116,8 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
     * A few JARs need to be downloaded using some cURL commands:
          * `curl http://central.maven.org/maven2/com/amazonaws/aws-java-sdk/1.7.4/aws-java-sdk-1.7.4.jar > gobblin-dist/lib/aws-java-sdk-1.7.4.jar`
 
-## Running Gobblin on EC2
+## Configuring Gobblin on EC2
+
+The following 
 
 # AWS IAM Roles
