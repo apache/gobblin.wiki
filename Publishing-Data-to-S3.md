@@ -1,8 +1,22 @@
 Table of Contents
 --------------------
 
-* [Introduction](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#introduction)
-* [Hadoop and S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#hadoop-and-s3)
+- [Introduction](#introduction)
+- [Hadoop and S3](#hadoop-and-s3)
+  - [The `s3a` File System](#the-s3a-file-system)
+  - [The `s3` File System](#the-s3-file-system)
+- [Gobblin S3 Configuration](#gobblin-s3-configuration)
+- [Getting Gobblin to Publish to S3](#getting-gobblin-to-publish-to-s3)
+  - [Signing Up For AWS](#signing-up-for-aws)
+  - [Setting Up EC2](#setting-up-ec2)
+    - [Launching an EC2 Instance](#launching-an-ec2-instance)
+    - [EC2 Package Installations](#ec2-package-installations)
+      - [Installing Java](#installing-java)
+  - [Setting Up S3](#setting-up-s3)
+  - [Setting Up Gobblin on EC2](#setting-up-gobblin-on-ec2)
+  - [Configuring Gobblin on EC2](#configuring-gobblin-on-ec2)
+  - [Launching Gobblin on EC2](#launching-gobblin-on-ec2)
+- [AWS IAM Roles](#aws-iam-roles)
 
 # Introduction
 
