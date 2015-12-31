@@ -118,6 +118,14 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
 ## Configuring Gobblin on EC2
 
-The following 
+Assuming we are running [Gobblin standalone mode](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment), the following configuration options need to be modified in the file `gobblin-dist/conf/gobblin-standalone.properties`.
+
+1. Add the key `data.publisher.fs.uri` and set it to `s3a://gobblin-demo-bucket/`
+
+## Launching Gobblin on EC2
+
+Assuming we want Gobblin to run in standalone mode, follow the usual steps for [standalone deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment).
+
+Data should be written to S3 during the publishing phase of Gobblin. One can confirm data was successfully written to S3 by looking at the [S3 dashboard](https://console.aws.amazon.com/s3).
 
 # AWS IAM Roles
