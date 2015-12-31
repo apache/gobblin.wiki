@@ -123,21 +123,28 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
     * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist.tar.gz`
 4. Download AWS Libraries
     * A few JARs need to be downloaded using some cURL commands:
-         * `curl http://central.maven.org/maven2/com/amazonaws/aws-java-sdk/1.7.4/aws-java-sdk-1.7.4.jar > gobblin-dist/lib/aws-java-sdk-1.7.4.jar`
+```
+curl http://central.maven.org/maven2/com/amazonaws/aws-java-sdk/1.7.4/aws-java-sdk-1.7.4.jar > gobblin-dist/lib/aws-java-sdk-1.7.4.jar
+curl http://central.maven.org/maven2/org/apache/hadoop/hadoop-aws/2.6.0/hadoop-aws-2.6.0.jar > gobblin-dist/lib/hadoop-aws-2.6.0.jar
+```
 
 ## Configuring Gobblin on EC2
 
 Assuming we are running [Gobblin standalone mode](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment), the following configuration options need to be modified in the file `gobblin-dist/conf/gobblin-standalone.properties`.
 
 1. Add the key `data.publisher.fs.uri` and set it to `s3a://gobblin-demo-bucket/`
+    * This configures the job to publish data to the S3 bucket named `gobblin-demo-bucket`
 
 ## Launching Gobblin on EC2
 
 Assuming we want Gobblin to run in standalone mode, follow the usual steps for [standalone deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment).
 
-For the sake this walkthrough, we will launch the Gobblin [wikipedia example](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull). Directions on how to run this example can be found [here](https://github.com/linkedin/gobblin/wiki/Getting%20Started).
+For the sake this walkthrough, we will launch the Gobblin [wikipedia example](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull). Directions on how to run this example can be found [here](https://github.com/linkedin/gobblin/wiki/Getting%20Started). The command to launch Gobblin should look similar to:
+```
+sh bin/gobblin-standalone.sh start --workdir /home/ec2-user/gobblin-dist/work --logdir /home/ec2-user/gobblin-dist/logs --conf /home/ec2-user/gobblin-dist/config
+```
 
-If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JRE. To fix this
+If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JRE. To fix this execute: `export GOBBLIN_JVM_FLAGS="-Xmx512m -Xms256m"` to set lower memory requirements when launching Gobblin.
 
 Data should be written to S3 during the publishing phase of Gobblin. One can confirm data was successfully written to S3 by looking at the [S3 dashboard](https://console.aws.amazon.com/s3).
 
