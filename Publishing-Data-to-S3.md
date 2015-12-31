@@ -84,7 +84,7 @@ After following the above steps, you should be able to freely SSH into the launc
 
 ### EC2 Package Installations
 
-Before setting up Gobblin, you need to install [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) and [Git](https://en.wikipedia.org/wiki/Git_(software)) first.
+Before setting up Gobblin, you need to install [Java](https://en.wikipedia.org/wiki/Java_(programming_language)) first. Depending on the AMI instance you are running Java may or may not already be installed (you can check if Java is already installed by executing `java -version`.
 
 #### Installing Java
 
@@ -93,20 +93,19 @@ Before setting up Gobblin, you need to install [Java](https://en.wikipedia.org/w
 3. Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
     * The value for `JAVA_HOME` can be found by executing `` readlink -f `which java` ``
 
-### Installing Git
-
-1. Execute `sudo yum install git`
-2. Confirm the installation was successful by executing `git --version`
-
 ## Setting Up S3
 
 Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
 1. Click on `Create Bucket`
     * Enter a name for the bucket (e.g. `gobblin-demo-bucket`)
-    * Enter a `Region` for the bucket
+    * Enter a `[Region](http://docs.aws.amazon.com/general/latest/gr/rande.html)` for the bucket (e.g. `US Standard`)
 
 ## Setting Up Gobblin on EC2
+
+1. Download Gobblin Locally
+    * On your local machine, clone the [Gobblin repository](https://github.com/linkedin/gobblin): `git clone git@github.com:linkedin/gobblin.git` (this assumes you have [Git](https://en.wikipedia.org/wiki/Git_(software)) installed locally)
+    * 
 
 ## Running Gobblin on EC2
 
