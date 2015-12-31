@@ -105,7 +105,7 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
 1. Download Gobblin Locally
     * On your local machine, clone the [Gobblin repository](https://github.com/linkedin/gobblin): `git clone git@github.com:linkedin/gobblin.git` (this assumes you have [Git](https://en.wikipedia.org/wiki/Git_(software)) installed locally)
-    * 
+    * Build Gobblin using the following commands: `cd gobblin`, `./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.6.0`
 
 ## Running Gobblin on EC2
 
