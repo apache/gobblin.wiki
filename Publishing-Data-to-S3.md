@@ -108,16 +108,23 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
 1. Click on `Create Bucket`
     * Enter a name for the bucket (e.g. `gobblin-demo-bucket`)
-    * Enter a `[Region](http://docs.aws.amazon.com/general/latest/gr/rande.html)` for the bucket (e.g. `US Standard`)
+    * Enter a [Region](http://docs.aws.amazon.com/general/latest/gr/rande.html) for the bucket (e.g. `US Standard`)
 
 ## Setting Up Gobblin on EC2
 
 1. Download and Build Gobblin Locally
     * On your local machine, clone the [Gobblin repository](https://github.com/linkedin/gobblin): `git clone git@github.com:linkedin/gobblin.git` (this assumes you have [Git](https://en.wikipedia.org/wiki/Git_(software)) installed locally)
-    * Build Gobblin using the following commands: `cd gobblin`, `./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.6.0 -x test`
+    * Build Gobblin using the following commands:
+```
+cd gobblin
+./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.6.0 -x test
+```
         * It is important to use Hadoop version 2.6.0 as it includes the `s3a` file system implementation
 2. Upload the Gobblin Tar to EC2
-    * Execute the command: `scp -i my-private-key-file.pem gobblin-dist.tar.gz ec2-user@instance-name:`
+    * Execute the command: 
+```
+scp -i my-private-key-file.pem gobblin-dist.tar.gz ec2-user@instance-name:
+```
 3. Un-tar the Gobblin Distribution
     * SSH to the EC2 Instance
     * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist.tar.gz`
@@ -144,7 +151,7 @@ For the sake this walkthrough, we will launch the Gobblin [wikipedia example](ht
 sh bin/gobblin-standalone.sh start --workdir /home/ec2-user/gobblin-dist/work --logdir /home/ec2-user/gobblin-dist/logs --conf /home/ec2-user/gobblin-dist/config
 ```
 
-If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JRE. To fix this execute: `export GOBBLIN_JVM_FLAGS="-Xmx512m -Xms256m"` to set lower memory requirements when launching Gobblin.
+If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JRE. To fix this add `--jvmflags "-Xmx512m -Xms256m"` to the `start` command.
 
 Data should be written to S3 during the publishing phase of Gobblin. One can confirm data was successfully written to S3 by looking at the [S3 dashboard](https://console.aws.amazon.com/s3).
 
