@@ -72,10 +72,10 @@ Click on `Launch Instance` to create a new EC2 instance. Before the instance act
     * You should be prompted to setup [SSH](https://en.wikipedia.org/wiki/Secure_Shell) keys
     * Use an existing key pair if you have one, otherwise create a new one and download it
     * You should be taken to a page called `Launch Status` that indicates your instance has been launched
-    * You click on "View Instances" to monitor your launched EC2 instances
+    * You click on `View Instances` to monitor your launched EC2 instances
 5. SSH to Launched Instance
     * SSH using the following command: `ssh -i my-private-key-file.pem ec2-user@instance-name`
-        * The `instance-name` can be taken from the "Public DNS" field from the instance information
+        * The `instance-name` can be taken from the `Public DNS` field from the instance information
         * SSH may complain that the private key file has insufficient permissions
             * Execute `chmod 600 my-private-key-file.pem` to fix this
         * Alternatively, one can modify the `~/.ssh/config/` file instead of specifying the `-i` option
@@ -112,6 +112,9 @@ Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 3. Un-tar the Gobblin Distribution
     * SSH to the EC2 Instance
     * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist.tar.gz`
+4. Download AWS Libraries
+    * A few JARs need to be downloaded using some cURL commands:
+         * `curl http://central.maven.org/maven2/com/amazonaws/aws-java-sdk/1.7.4/aws-java-sdk-1.7.4.jar > gobblin-dist/lib/aws-java-sdk-1.7.4.jar`
 
 ## Running Gobblin on EC2
 
