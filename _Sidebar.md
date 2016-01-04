@@ -14,7 +14,7 @@
   * [Job Execution History Store](Job Execution History Store)
   * [Troubleshooting](Troubleshooting)
   * [FAQs] (FAQs)
-* Case Study
+* Case Studies
   * [Kafka-HDFS Ingestion](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion)
   * [Publishing Data to S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3)
 * Gobblin Metrics
