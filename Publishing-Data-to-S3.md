@@ -22,7 +22,7 @@ While Gobblin is not tied to any specific cloud provider, [Amazon Web Services](
 
 It is recommended to configure Gobblin to first write data to [EBS](https://aws.amazon.com/ebs/), and then publish the data to S3. This is the recommended approach because there are a few caveats when working with with S3. See the [Hadoop and S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3#hadoop-and-s3) section for more details.
 
-This document will also provide a step by step guide for launching and configuring an EC2 instance and creating a S3 bucket. However, it is my no means a source of truth guide to working with AWS, it will only provide high level steps. The best place to learn about how to use AWS is through the [Amazon documentation](https://aws.amazon.com/documentation/).
+This document will also provide a step by step guide for launching and configuring an EC2 instance and creating a S3 bucket. However, it is by no means a source of truth guide to working with AWS, it will only provide high level steps. The best place to learn about how to use AWS is through the [Amazon documentation](https://aws.amazon.com/documentation/).
 
 # Hadoop and S3
 
@@ -43,7 +43,7 @@ Furthermore, writing directly to S3 requires creating a staging file on the loca
 
 ## The `s3` File System
 
-The `s3` file system stores file as blocks, similar to how HDFS stores blocks. This makes renaming of files more efficient, but data written using this file system is not interoperable with other S3 tools. This limitation may make using this file system less desirable, so the majority of this document focuses on the `s3a` file system. Although the majority of the walkthrough should apply for the `s3a` file system also.
+The `s3` file system stores file as blocks, similar to how HDFS stores blocks. This makes renaming of files more efficient, but data written using this file system is not interoperable with other S3 tools. This limitation may make using this file system less desirable, so the majority of this document focuses on the `s3a` file system. Although the majority of the walkthrough should apply for the `s3` file system also.
 
 # Getting Gobblin to Publish to S3
 
@@ -63,26 +63,26 @@ Once you have an AWS account, login to the AWS [console](https://console.aws.ama
 
 Click on `Launch Instance` to create a new EC2 instance. Before the instance actually starts to run, there area a few more configuration steps necessary:
 
-1. Choosing an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
+* Choose an Amazon Machine Image ([AMI](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html))
     * For this walkthrough we will pick Red Hat Enterprise Linux ([RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux)) AMI
-2. Choosing an Instance Type
+* Choose an Instance Type
     * Since this walkthrough uses the Amazon Free Tier, we will pick the General Purpose `t2.micro` instance
-    * This instance provides us with 1 vCPU and 1 GiB of RAM
+        * This instance provides us with 1 vCPU and 1 GiB of RAM
     * For more information on other instance types, check out the AWS [docs](https://aws.amazon.com/ec2/instance-types/)
-3. Click Review and Launch
-    * We will use the defaults for all other settings options
+* Click Review and Launch
+    * We will use the defaults for all other setting options
     * When reviewing your instance, you will most likely get a warning saying access to your EC2 instance is open to the world
     * If you want to fix this you have to edit the [Security Groups](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html); how to do that is out of the scope of this document
-4. Setting up SSH Keys
+* Set Up SSH Keys
     * After reviewing your instance, click `Launch`
     * You should be prompted to setup [SSH](https://en.wikipedia.org/wiki/Secure_Shell) keys
     * Use an existing key pair if you have one, otherwise create a new one and download it
-5. SSH to Launched Instance
+* SSH to Launched Instance
     * SSH using the following command: `ssh -i my-private-key-file.pem ec2-user@instance-name`
         * The `instance-name` can be taken from the `Public DNS` field from the instance information
         * SSH may complain that the private key file has insufficient permissions
             * Execute `chmod 600 my-private-key-file.pem` to fix this
-        * Alternatively, one can modify the `~/.ssh/config/` file instead of specifying the `-i` option
+        * Alternatively, one can modify the `~/.ssh/config` file instead of specifying the `-i` option
 
 After following the above steps, you should be able to freely SSH into the launched EC2 instance, and monitor / control the instance from the [EC2 dashboard](https://console.aws.amazon.com/ec2/).
 
@@ -92,37 +92,37 @@ Before setting up Gobblin, you need to install [Java](https://en.wikipedia.org/w
 
 #### Installing Java
 
-1. Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
-2. Confirm the installation was successful by executing `java -version`
-3. Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
-    * The value for `JAVA_HOME` can be found by executing `` readlink -f `which java` ``
+* Execute `sudo yum install java-1.8.0-openjdk*` to install Open JDK 8
+* Confirm the installation was successful by executing `java -version`
+* Set the `JAVA_HOME` environment variable in the `~/.bashrc/` file
+    * The value for `JAVA_HOME` can be found by executing `` readlink `which java` ``
 
 ## Setting Up S3
 
 Go to the [S3 dashboard](https://console.aws.amazon.com/s3)
 
-1. Click on `Create Bucket`
+* Click on `Create Bucket`
     * Enter a name for the bucket (e.g. `gobblin-demo-bucket`)
     * Enter a [Region](http://docs.aws.amazon.com/general/latest/gr/rande.html) for the bucket (e.g. `US Standard`)
 
 ## Setting Up Gobblin on EC2
 
-1. Download and Build Gobblin Locally
+* Download and Build Gobblin Locally
     * On your local machine, clone the [Gobblin repository](https://github.com/linkedin/gobblin): `git clone git@github.com:linkedin/gobblin.git` (this assumes you have [Git](https://en.wikipedia.org/wiki/Git_(software)) installed locally)
     * Build Gobblin using the following commands (it is important to use Hadoop version 2.6.0 as it includes the `s3a` file system implementation):
 ```
 cd gobblin
 ./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.6.0 -x test
 ```
-2. Upload the Gobblin Tar to EC2
+* Upload the Gobblin Tar to EC2
     * Execute the command: 
 ```
 scp -i my-private-key-file.pem gobblin-dist.tar.gz ec2-user@instance-name:
 ```
-3. Un-tar the Gobblin Distribution
+* Un-tar the Gobblin Distribution
     * SSH to the EC2 Instance
     * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist.tar.gz`
-4. Download AWS Libraries
+* Download AWS Libraries
     * A few JARs need to be downloaded using some cURL commands:
 ```
 curl http://central.maven.org/maven2/com/amazonaws/aws-java-sdk/1.7.4/aws-java-sdk-1.7.4.jar > gobblin-dist/lib/aws-java-sdk-1.7.4.jar
@@ -133,9 +133,9 @@ curl http://central.maven.org/maven2/org/apache/hadoop/hadoop-aws/2.6.0/hadoop-a
 
 Assuming we are running Gobblin in [standalone mode](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment), the following configuration options need to be modified in the file `gobblin-dist/conf/gobblin-standalone.properties`.
 
-1. Add the key `data.publisher.fs.uri` and set it to `s3a://gobblin-demo-bucket/`
+* Add the key `data.publisher.fs.uri` and set it to `s3a://gobblin-demo-bucket/`
     * This configures the job to publish data to the S3 bucket named `gobblin-demo-bucket`
-2. Add the AWS Access Key Id and Secret Access Key
+* Add the AWS Access Key Id and Secret Access Key
     * Set the keys `fs.s3a.access.key` and `fs.s3a.secret.key` to the appropriate values
     * These keys correspond to [AWS security credentials](http://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)
     * For information on how to get these credentials, check out the AWS documentation [here](http://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)
