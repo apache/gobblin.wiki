@@ -145,11 +145,11 @@ Assuming we are running Gobblin in [standalone mode](https://github.com/linkedin
 
 Assuming we want Gobblin to run in standalone mode, follow the usual steps for [standalone deployment](https://github.com/linkedin/gobblin/wiki/Gobblin%20Deployment#Standalone-Deployment).
 
-For the sake this walkthrough, we will launch the Gobblin [wikipedia example](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull). Directions on how to run this example can be found [here](https://github.com/linkedin/gobblin/wiki/Getting%20Started). The command to launch Gobblin should look similar to:
+For the sake of this walkthrough, we will launch the Gobblin [wikipedia example](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull). Directions on how to run this example can be found [here](https://github.com/linkedin/gobblin/wiki/Getting%20Started). The command to launch Gobblin should look similar to:
 ```
 sh bin/gobblin-standalone.sh start --workdir /home/ec2-user/gobblin-dist/work --logdir /home/ec2-user/gobblin-dist/logs --conf /home/ec2-user/gobblin-dist/config
 ```
 
-If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JVM. To fix this add `--jvmflags "-Xmx512m -Xms256m"` to the `start` command.
+If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JVM. To fix this add `--jvmflags "-Xms256m -Xmx512m"` to the `start` command.
 
 Data should be written to S3 during the publishing phase of Gobblin. One can confirm data was successfully written to S3 by looking at the [S3 dashboard](https://console.aws.amazon.com/s3).
