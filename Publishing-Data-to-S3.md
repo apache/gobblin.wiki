@@ -15,7 +15,6 @@ Table of Contents
   - [Setting Up Gobblin on EC2](#setting-up-gobblin-on-ec2)
   - [Configuring Gobblin on EC2](#configuring-gobblin-on-ec2)
   - [Launching Gobblin on EC2](#launching-gobblin-on-ec2)
-- [AWS IAM Roles](#aws-iam-roles)
 
 # Introduction
 
