@@ -16,7 +16,7 @@
   * [FAQs] (FAQs)
 * Case Study
   * [Kafka-HDFS Ingestion](https://github.com/linkedin/gobblin/wiki/Kafka-HDFS-Ingestion)
-  * [Publishing-Data-to-S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3)
+  * [Publishing Data to S3](https://github.com/linkedin/gobblin/wiki/Publishing-Data-to-S3)
 * Gobblin Metrics
   * [Quick Start](Gobblin Metrics)
   * [Existing Reporters](Existing Reporters)
