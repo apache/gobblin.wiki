@@ -143,9 +143,8 @@ Assuming we are running [Gobblin standalone mode](https://github.com/linkedin/go
 2. Add the AWS Access Key Id and Secret Access Key
     * Set the keys `fs.s3a.access.key` and `fs.s3a.secret.key` to the appropriate values
     * These keys correspond to [AWS security credentials](http://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)
-    * For information on how to get these credentials, check out the documentation [here](http://docs.aws.amazon.com/general/latest/gr/getting-aws-sec-creds.html)
-    * The AWS documentation recommend using [IAM roles](http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html); how to set this up is out of the scope of this document
-    * For this walkthrough we will use root access credentials
+    * For information on how to get these credentials, check out the AWS documentation [here](http://docs.aws.amazon.com/general/latest/gr/aws-security-credentials.html)
+    * The AWS documentation recommends using [IAM roles](http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html); how to set this up is out of the scope of this document; for this walkthrough we will use root access credentials
 
 ## Launching Gobblin on EC2
 
