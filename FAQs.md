@@ -8,7 +8,7 @@ Table of Contents
       - [How do I run and schedule a Gobblin job?](#how-do-i-run-and-schedule-a-gobblin-job)
       - [How is Gobblin different from Sqoop?](#how-is-gobblin-different-from-sqoop)
 - [Technical Questions <a name="Technical-Questions"></a>](#technical-questions-a-nametechnical-questionsa)
-      - [When running on Hadoop, each map task quickly reaches 100% completion, but then stalls for a long time. Why does this happen?](#when-running-on-hadoop-each-map-task-quickly-reaches-100%25-completion-but-then-stalls-for-a-long-time-why-does-this-happen)
+      - [When running on Hadoop, each map task quickly reaches 100 Percent completion, but then stalls for a long time. Why does this happen?](#when-running-on-hadoop-each-map-task-quickly-reaches-100-percent-completion-but-then-stalls-for-a-long-time-why-does-this-happen)
       - [Why does Gobblin on Hadoop stall for a long time between adding files to the DistrbutedCache, and launching the actual job?](#why-does-gobblin-on-hadoop-stall-for-a-long-time-between-adding-files-to-the-distrbutedcache-and-launching-the-actual-job)
       - [How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?](#how-do-i-fix-unsupportedfilesystemexception-no-abstractfilesystem-for-scheme-null)
       - [How do I compile Gobblin against CDH?](#how-do-i-compile-gobblin-against-cdh)
@@ -42,7 +42,7 @@ Sqoop main focus bulk import and export of data from relational databases to HDF
 
 ## Technical Questions <a name="Technical-Questions"></a>
 
-##### When running on Hadoop, each map task quickly reaches 100% completion, but then stalls for a long time. Why does this happen?
+##### When running on Hadoop, each map task quickly reaches 100 Percent completion, but then stalls for a long time. Why does this happen?
 
 Gobblin currently uses Hadoop map tasks as a container for running Gobblin tasks. Each map task runs 1 or more Gobblin workunits, and the progress of each workunit is not hooked into the progress of each map task. Even though the Hadoop job reports 100% completion, Gobblin is still doing work. See the [Gobblin Deployment](Gobblin Deployment) page for more information.
 
