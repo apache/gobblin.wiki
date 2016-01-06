@@ -1,4 +1,5 @@
 _Current team members:_
+* [Abhishek Tiwari](https://www.linkedin.com/in/abhishektiwari23/en)
 * [Chavdar Botev](https://www.linkedin.com/in/chavdarbotev/en)
 * [Henry Cai](https://www.linkedin.com/pub/henry-haiying-cai/0/246/792/en)
 * [Issac Buenrostro](https://www.linkedin.com/in/ibuenros)
@@ -9,6 +10,7 @@ _Current team members:_
 * [Pradhan Cadabam](https://www.linkedin.com/in/pradhancadabam)
 * [Sahil Takiar](https://www.linkedin.com/pub/sahil-takiar/16/862/941/en)
 * [Shirshanka Das](https://www.linkedin.com/in/shirshankadas/en)
+* [Vasanth Rajamani](https://www.linkedin.com/in/vasanth-rajamani-471b84/en)
 * [Yinan Li](https://www.linkedin.com/pub/yinan-li/14/3b2/91a/en)
 * [Ying Dai](https://www.linkedin.com/in/daiying/en)
 * [Ziyang Liu](https://www.linkedin.com/pub/ziyang-liu/37/296/833/en)
