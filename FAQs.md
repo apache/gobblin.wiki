@@ -38,7 +38,7 @@ Gobblin currently uses Hadoop map tasks as a container for running Gobblin tasks
 
 Gobblin takes all WorkUnits created by the Source class and serializes each one into a file on Hadoop. These files are read by each map task, and are deserialized into Gobblin Tasks. These Tasks are then run by the map-task. The reason the job stalls is that Gobblin is writing all these files to HDFS, which can take a while especially if there are a lot of tasks to run. See the [Gobblin Deployment](Gobblin Deployment) page for more information.
 
-#### How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?
+##### How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?
 
 This error typically occurs due to Hadoop version conflict issues. If Gobblin is compiled against a specific Hadoop version, but then deployed on a different Hadoop version or installation, this error may be thrown. For example, if you simply compile Gobblin using `./gradlew clean build -PuseHadoop2`, but deploy Gobblin to a cluster with [CDH](https://www.cloudera.com/content/www/en-us/products/apache-hadoop/key-cdh-components.html) installed, you may hit this error.
 
@@ -49,7 +49,7 @@ To fix this take the following steps:
 * Delete all the Hadoop jars from the Gobblin `lib` folder
 * Ensure that the environment variable `HADOOP_CLASSPATH` is set and points to a directory containing the Hadoop libraries for the cluster
 
-#### How do I compile Gobblin against CDH?
+##### How do I compile Gobblin against CDH?
 
 [Cloudera Distributed Hadoop](https://www.cloudera.com/content/www/en-us/products/apache-hadoop/key-cdh-components.html) (often abbreviated as CDH) is a popular Hadoop distribution. Typically, when running Gobblin on a CDH cluster it is recommended that one also compile Gobblin against the same CDH version. Not doing so may cause unexpected runtime behavior. To compile against a specific CDH version simply use the `hadoopVersion` parameter. For example, to compile against version `2.5.0-cdh5.3.0` run `./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.5.0-cdh5.3.0`.
 
