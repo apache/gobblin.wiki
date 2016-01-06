@@ -12,6 +12,7 @@ Table of Contents
       - [Why does Gobblin on Hadoop stall for a long time between adding files to the DistrbutedCache, and launching the actual job?](#why-does-gobblin-on-hadoop-stall-for-a-long-time-between-adding-files-to-the-distrbutedcache-and-launching-the-actual-job)
       - [How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?](#how-do-i-fix-unsupportedfilesystemexception-no-abstractfilesystem-for-scheme-null)
       - [How do I compile Gobblin against CDH?](#how-do-i-compile-gobblin-against-cdh)
+      - [Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`](#resolve-gobblin-on-mr-exception-ioexception-not-all-tasks-running-in-mapper-attempt_id-completed-successfully`)
 
 ## General Questions <a name="General-Questions"></a>
 
@@ -70,3 +71,7 @@ maven {
   url "https://repository.cloudera.com/artifactory/cloudera-repos/"
 }
 ```
+
+##### Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`
+
+This exception usually just means that a Hadoop Map Task running Gobblin Tasks threw some exception. Unfortunately, the exception isn't truly indicative of the underlying problem, all it is really saying is that something went wrong in the Gobblin Task. Each Hadoop Map Task has its own log file and it is often easiest to look at the logs of the Map Task when debugging this problem. There are multiple ways to do this, but one of the easiest ways is to execute `yarn logs -applicationId <application ID> [OPTIONS]`
