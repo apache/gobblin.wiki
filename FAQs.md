@@ -53,7 +53,7 @@ To fix this take the following steps:
 
 [Cloudera Distributed Hadoop](https://www.cloudera.com/content/www/en-us/products/apache-hadoop/key-cdh-components.html) (often abbreviated as CDH) is a popular Hadoop distribution. Typically, when running Gobblin on a CDH cluster it is recommended that one also compile Gobblin against the same CDH version. Not doing so may cause unexpected runtime behavior. To compile against a specific CDH version simply use the `hadoopVersion` parameter. For example, to compile against version `2.5.0-cdh5.3.0` run `./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.5.0-cdh5.3.0`.
 
-In order for the above command to work, one may also need to add the following Gradle code to the list of repositories in each `build.gradle` file.
+In order for the above command to work, one may also need to add the following Gradle code to the list of [repositories](https://docs.gradle.org/current/userguide/artifact_dependencies_tutorial.html) in each `build.gradle` file.
 ```
 maven {
   url "https://repository.cloudera.com/artifactory/cloudera-repos/"
