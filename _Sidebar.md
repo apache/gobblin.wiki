@@ -12,6 +12,7 @@
   * [Partitioned Writers](Partitioned Writers)
   * [Monitoring](Monitoring)
   * [Job Execution History Store](Job Execution History Store)
+  * [Gobblin Build Options](https://github.com/linkedin/gobblin/wiki/Gobblin-Build-Options)
   * [Troubleshooting](Troubleshooting)
   * [FAQs] (FAQs)
 * Case Studies
