@@ -20,7 +20,7 @@ This page outlines all the options that can be specified when building Gobblin u
 ```
 ./gradlew build
 ```
-However, there are a number of parameters that can be passed into the above command to customize the build process
+However, there are a number of parameters that can be passed into the above command to customize the build process.
 
 # Options
 
@@ -58,7 +58,7 @@ A few custom built Gradle tasks.
 
 ### Print Project Dependencies
 
-Executing this command will print out all the dependencies between the different Gobblin Gradle projects: `./gradlew dotProjectDependencies`.
+Executing this command will print out all the dependencies between the different Gobblin Gradle sub-projects: `./gradlew dotProjectDependencies`.
 
 # Useful Gradle Commands
 
