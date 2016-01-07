@@ -41,7 +41,7 @@ Add the option `-PexcludeHiveDeps` to exclude all Hadoop libraries from `gobblin
 
 # Custom Gradle Tasks
 
-A few custom built Gradle tasks
+A few custom built Gradle tasks.
 
 ### Print Project Dependencies
 
