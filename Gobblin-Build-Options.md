@@ -31,17 +31,25 @@ The Pegasus version can be specified by adding the option `-PpegasusVersion=[my-
 
 The Byteman version can be specified by adding the option `-PbytemanVersion=[my-byteman-version]`.
 
+## Exclude Hadoop Dependencies from `gobblin-dist.tar.gz`
+
+Add the option `-PexcludeHadoopDeps` to exclude all Hadoop libraries from `gobblin-dist.tar.gz`.
+
+## Exclude Hive Dependencies from `gobblin-dist.tar.gz`
+
+Add the option `-PexcludeHiveDeps` to exclude all Hadoop libraries from `gobblin-dist.tar.gz`.
+
 # Custom Gradle Tasks
 
-A few custom build Gradle tasks
+A few custom built Gradle tasks
 
-##
+## Print Project Dependencies
 
-
+Executing this command will print out all the dependencies between the different Gobblin Gradle projects: `./gradlew dotProjectDependencies`.
 
 # Useful Gradle Commands
 
-The commands make working with Gradle a little easier.
+These commands make working with Gradle a little easier.
 
 ## Skipping Tests
 
