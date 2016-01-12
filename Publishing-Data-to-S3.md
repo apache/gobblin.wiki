@@ -15,6 +15,7 @@ Table of Contents
   - [Setting Up Gobblin on EC2](#setting-up-gobblin-on-ec2)
   - [Configuring Gobblin on EC2](#configuring-gobblin-on-ec2)
   - [Launching Gobblin on EC2](#launching-gobblin-on-ec2)
+- [Writing to S3 Outside EC2](#writing-to-s3-outside-ec2)
 
 # Introduction
 
@@ -153,3 +154,7 @@ sh bin/gobblin-standalone.sh start --workdir /home/ec2-user/gobblin-dist/work --
 If you are running on the Amazon free tier, you will probably get an error in the `nohup.out` file saying there is insufficient memory for the JVM. To fix this add `--jvmflags "-Xms256m -Xmx512m"` to the `start` command.
 
 Data should be written to S3 during the publishing phase of Gobblin. One can confirm data was successfully written to S3 by looking at the [S3 dashboard](https://console.aws.amazon.com/s3).
+
+### Writing to S3 Outside EC2
+
+It is possible to write to an S3 bucket outside of an EC2 instance. The setup steps are similar to walkthrough outlined above. For more information on writing to S3 outside of AWS, check out [this article](https://aws.amazon.com/articles/5050).
