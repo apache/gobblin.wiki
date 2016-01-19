@@ -3,3 +3,4 @@
 * [Gobblin: Unifying Data Ingestion for Hadoop](http://www.vldb.org/pvldb/vol8/p1764-qiao.pdf) (VLDB 2015)
 * [Gobblin: Unifying Data Ingestion for Hadoop](http://www.slideshare.net/YinanLi/gobblin-unifying-data-ingestion-for-hadoop) (VLDB 2015 slides)
 * [Gobblin@NerdWallet  External Use Case 1](http://www.slideshare.net/NerdWalletHQ/gobblin-nerdwallet-nov-2015?qid=33ba50e5-8122-4668-89d5-bbf3302adb31&v=default&b=&from_search=2) (Gobblin Meetup November 2015)
+* [Gobblin@Intel  External Use Case 2](http://www.slideshare.net/IntelITCenter/gobblin-for-data-analytics) (Gobblin Meetup November 2015)
