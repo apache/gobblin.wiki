@@ -1,3 +1,7 @@
+
+* [Bigger, Faster, Easier: Building a Real-Time Self Service Data Analytics Ecosystem at LinkedIn](http://www.slideshare.net/Hadoop_Summit/bigger-faster-easier-building-a-realtime-self-service-data-analytics-ecosystem-at-linkedin?qid=9c8f8c33-0083-495b-a6e2-572ac45f7f2c&v=qf1&b=&from_search=9) (Hadoop Summit 2015)
+
+
 * [QCon presentation](http://www.slideshare.net/LinQiao1/gobblin-big-data-with-ease) (Nov 5th, 2014)
 * [Engineering Blog Post](http://engineering.linkedin.com/data-ingestion/gobblin-big-data-ease) (Nov 25th, 2014)
 * [Gobblin: Unifying Data Ingestion for Hadoop](http://www.vldb.org/pvldb/vol8/p1764-qiao.pdf) (VLDB 2015)
