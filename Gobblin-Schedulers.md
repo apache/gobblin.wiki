@@ -19,6 +19,6 @@ Following the template `workflow.xml` and `job.properties` files in [`gobblin-oo
     * The `oozie.wf.application.path` should point to a directory on HDFS containing all workflow files
 * Update the `<arg>` tags for the `<java>` action
     * The `jobconfig` arg should point to a file on HDFS containing all job configuration parameters
-        * An example `jobconfig` file would be the [Gobblin Wikipedia Example](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull)
+        * An example `jobconfig` file can be found [here](https://github.com/linkedin/gobblin/blob/master/gobblin-example/src/main/resources/wikipedia.pull)
     * The `sysconfig` arg should point to a file on HDFS containing all system configuration parameters
         * An example `sysconfig` file for Oozie can be found [here](https://github.com/linkedin/gobblin/blob/master/gobblin-oozie/src/main/resources/local/gobblin-oozie-example-system.properties)
