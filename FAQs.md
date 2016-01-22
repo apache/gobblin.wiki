@@ -17,6 +17,7 @@ Table of Contents
 - [Gradle](#gradle)
   - [Technical Questions](#technical-questions)
       - [How do I add a new external dependency?](#how-do-i-add-a-new-external-dependency)
+      - [How do I add a new Maven Repository to pull artifacts from?](#how-do-i-add-a-new-maven-repository-to-pull-artifacts-from)
 
 # Gobblin
 
@@ -85,7 +86,7 @@ Say I want to add [`oozie-core-4.2.0.jar`](http://mvnrepository.com/artifact/org
 
 Then in the `gobblin-scheduler/build.gradle` file I would add the following line to the dependency block: `compile externalDependency.oozieCore`.
 
-#### How do I add a new Maven library to pull artifacts from?
+#### How do I add a new Maven Repository to pull artifacts from?
 
 Often times, one may have important artifacts stored in a local or private Maven repository. As of 01/21/2016 Gobblin only pulls artifacts from the following Maven Repositories: [Maven Central](http://repo1.maven.org/maven/), [Conjars](http://conjars.org/repo), and [Cloudera](https://repository.cloudera.com/artifactory/cloudera-repos/).
 
