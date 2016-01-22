@@ -1,18 +1,22 @@
 Table of Contents
 ---------------------------------------
-- [General Questions <a name="General-Questions"></a>](#general-questions-a-namegeneral-questionsa)
-      - [What is Gobblin?](#what-is-gobblin)
-      - [What programming languages does Gobblin support?](#what-programming-languages-does-gobblin-support)
-      - [Does Gobblin require any external software to be installed?](#does-gobblin-require-any-external-software-to-be-installed)
-      - [What Hadoop version can Gobblin run on?](#what-hadoop-version-can-gobblin-run-on)
-      - [How do I run and schedule a Gobblin job?](#how-do-i-run-and-schedule-a-gobblin-job)
-      - [How is Gobblin different from Sqoop?](#how-is-gobblin-different-from-sqoop)
-- [Technical Questions <a name="Technical-Questions"></a>](#technical-questions-a-nametechnical-questionsa)
-      - [When running on Hadoop, each map task quickly reaches 100 Percent completion, but then stalls for a long time. Why does this happen?](#when-running-on-hadoop-each-map-task-quickly-reaches-100-percent-completion-but-then-stalls-for-a-long-time-why-does-this-happen)
-      - [Why does Gobblin on Hadoop stall for a long time between adding files to the DistrbutedCache, and launching the actual job?](#why-does-gobblin-on-hadoop-stall-for-a-long-time-between-adding-files-to-the-distrbutedcache-and-launching-the-actual-job)
-      - [How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?](#how-do-i-fix-unsupportedfilesystemexception-no-abstractfilesystem-for-scheme-null)
-      - [How do I compile Gobblin against CDH?](#how-do-i-compile-gobblin-against-cdh)
-      - [Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`](#resolve-gobblin-on-mr-exception-ioexception-not-all-tasks-running-in-mapper-attempt_id-completed-successfully)
+- [Gobblin](#gobblin)
+      - [General Questions <a name="General-Questions"></a>](#general-questions-a-namegeneral-questionsa)
+            - [What is Gobblin?](#what-is-gobblin)
+            - [What programming languages does Gobblin support?](#what-programming-languages-does-gobblin-support)
+            - [Does Gobblin require any external software to be installed?](#does-gobblin-require-any-external-software-to-be-installed)
+            - [What Hadoop version can Gobblin run on?](#what-hadoop-version-can-gobblin-run-on)
+            - [How do I run and schedule a Gobblin job?](#how-do-i-run-and-schedule-a-gobblin-job)
+            - [How is Gobblin different from Sqoop?](#how-is-gobblin-different-from-sqoop)
+      - [Technical Questions <a name="Technical-Questions"></a>](#technical-questions-a-nametechnical-questionsa)
+            - [When running on Hadoop, each map task quickly reaches 100 Percent completion, but then stalls for a long time. Why does this happen?](#when-running-on-hadoop-each-map-task-quickly-reaches-100-percent-completion-but-then-stalls-for-a-long-time-why-does-this-happen)
+            - [Why does Gobblin on Hadoop stall for a long time between adding files to the DistrbutedCache, and launching the actual job?](#why-does-gobblin-on-hadoop-stall-for-a-long-time-between-adding-files-to-the-distrbutedcache-and-launching-the-actual-job)
+            - [How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?](#how-do-i-fix-unsupportedfilesystemexception-no-abstractfilesystem-for-scheme-null)
+            - [How do I compile Gobblin against CDH?](#how-do-i-compile-gobblin-against-cdh)
+            - [Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`](#resolve-gobblin-on-mr-exception-ioexception-not-all-tasks-running-in-mapper-attempt_id-completed-successfully)
+-[Gradle](#gradle)
+
+# Gobblin
 
 ## General Questions <a name="General-Questions"></a>
 
@@ -68,3 +72,5 @@ To fix this take the following steps:
 ##### Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`
 
 This exception usually just means that a Hadoop Map Task running Gobblin Tasks threw some exception. Unfortunately, the exception isn't truly indicative of the underlying problem, all it is really saying is that something went wrong in the Gobblin Task. Each Hadoop Map Task has its own log file and it is often easiest to look at the logs of the Map Task when debugging this problem. There are multiple ways to do this, but one of the easiest ways is to execute `yarn logs -applicationId <application ID> [OPTIONS]`
+
+# Gradle
