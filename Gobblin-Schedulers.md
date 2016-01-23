@@ -26,7 +26,7 @@ This guide focuses on getting Gobblin to run in as a stand alone Java Process. T
 
 #### Uploading Files to HDFS
 
-Oozie only reads a job properties file from the local file system (e.g. `gobblin-oozie-example-workflow.properties`), it expects all other configuration and dependent files to be uploaded to HDFS. Make sure this is the case before trying to launch an Oozie job.
+Oozie only reads a job properties file from the local file system (e.g. `gobblin-oozie-example-workflow.properties`), it expects all other configuration and dependent files to be uploaded to HDFS. Specifically, it looks for these files under the directory specified by `oozie.wf.application.path` Make sure this is the case before trying to launch an Oozie job.
 
 ##### Adding Gobblin `jar` Dependencies
 
