@@ -26,10 +26,16 @@ This guide focuses on getting Gobblin to run in as a stand alone Java Process. T
 
 #### Uploading Files to HDFS
 
-Oozie reads configuration
+Oozie only reads a job properties file from the local file system (e.g. `gobblin-oozie-example-workflow.properties`), it expects all other configuration and dependent files to be uploaded to HDFS. Make sure this is the case before trying to launch an Oozie job.
 
-#### Adding Gobblin `jar` Dependencies
+##### Adding Gobblin `jar` Dependencies
+
+Gobblin has a number of `jar` dependencies that need to be used when launching a Gobblin job. These dependencies can be taken from the `gobblin-dist.tar.gz` file that is created after building Gobblin. The tarball should contain a `lib` folder will the necessary dependencies. This folder should be placed into a `lib` folder under the same same directory specified by `oozie.wf.application.path` in the `gobblin-oozie-example-workflow.properties` file.
 
 #### Launching the Job
 
+Assuming one has the [Oozie CLI](https://oozie.apache.org/docs/3.1.3-incubating/DG_CommandLineTool.html) installed, the job can be launched using the following command: `oozie job -config gobblin-oozie-example-workflow.properties -run`.
+
 #### Debugging Tips
+
+Once the job has been launched, its status can be queried via the following command: `oozie job -info <oozie-job-id>` and the logs can be shown via the following command `oozie job -log <oozie-job-id>`.
