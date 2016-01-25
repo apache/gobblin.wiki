@@ -118,11 +118,11 @@ cd gobblin
 * Upload the Gobblin Tar to EC2
     * Execute the command: 
 ```
-scp -i my-private-key-file.pem gobblin-dist.tar.gz ec2-user@instance-name:
+scp -i my-private-key-file.pem gobblin-dist-[project-version].tar.gz ec2-user@instance-name:
 ```
 * Un-tar the Gobblin Distribution
     * SSH to the EC2 Instance
-    * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist.tar.gz`
+    * Un-tar the Gobblin distribution: `tar -xvf gobblin-dist-[project-version].tar.gz`
 * Download AWS Libraries
     * A few JARs need to be downloaded using some cURL commands:
 ```
