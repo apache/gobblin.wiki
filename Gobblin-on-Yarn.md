@@ -286,7 +286,7 @@ To build Gobblin against a specific version of Hadoop 2.x, e.g., `2.7.0`, run th
 ./gradlew clean build -PuseHadoop2 -PhadoopVersion=2.7.0
 ```
  
-After Gobblin is successfully built, a tarball named `gobblin-dist.tar.gz` should have been created under the root directory of the project. To deploy the Gobblin Yarn application on a unsecured Yarn cluster, uncompress the tarball somewhere and run the following commands:  
+After Gobblin is successfully built, a tarball named `gobblin-dist-[project-version].tar.gz` should have been created under the root directory of the project. To deploy the Gobblin Yarn application on a unsecured Yarn cluster, uncompress the tarball somewhere and run the following commands:  
 
 ```
 cd gobblin-dist
