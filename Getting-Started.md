@@ -44,7 +44,7 @@ A list of commonly used configuration properties can be found here: [Configurati
 * Unpack Gobblin distribution:
 
 ```bash
-tar -zxvf gobblin-dist.tar.gz
+tar -zxvf gobblin-dist-[project-version].tar.gz
 cd gobblin-dist
 ```
 * Launch Gobblin:
