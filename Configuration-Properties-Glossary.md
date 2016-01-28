@@ -788,7 +788,7 @@ None
 No
 ## CsvToJsonConverter Properties <a name="CsvToJsonConverter-Properties"></a>
 This converter takes in text data separated by a delimiter (converter.csv.to.json.delimiter), and splits the data into a JSON format recognized by JsonIntermediateToAvroConverter.
-#### converter.csv.json.delimiter 
+#### converter.csv.to.json.delimiter
 ###### Description
 The regex delimiter between CSV based files, only necessary when using the CsvToJsonConverter - e.g. ",", "/t" or some other regex
 ###### Default Value
