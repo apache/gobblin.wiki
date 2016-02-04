@@ -132,6 +132,8 @@ Where OPTION can be:
   --fs <file system URL>                         Target file system: if not set, taken from ${HADOOP_HOME}/conf
   --jars <comma-separated list of job jars>      Job jar(s): if not set, lib is examined
   --workdir <job work dir>                       Gobblin's base work directory: if not set, taken from ${GOBBLIN_WORK_DIR}
+  --projectversion <version>                     Gobblin version to be used. If set, overrides the distribution build version
+  --logdir <log dir>                             Gobblin's log directory: if not set, taken from ${GOBBLIN_LOG_DIR} if present. Otherwise ./logs is used
   --help                                         Display this help and exit
 ```
 
@@ -153,3 +155,7 @@ This setup will have the minimum set of jars Gobblin needs to run the job added 
 ```
 job.jars=<comma-separated list of jars the job depends on>
 ```
+
+The `--projectversion` controls which version of the Gobblin jars to look for. Typically, this value is dynamically set during the build process. Users should use the `bin/gobblin-mapreduce.sh` script that is copied into the `gobblin-distribution-[project-version].tar.gz` file. This version of the script has the project version already set, in which case users do not need to specify the `--projectversion` parameter. If users want to use the `gobblin/bin/gobblin-mapreduce.sh` script they have to specify this parameter.
+
+The `--logdir` parameter controls the directory where log files are written to. If not set log files are written under a the `./logs` directory.
