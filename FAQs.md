@@ -14,7 +14,7 @@ Table of Contents
         - [How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?](#how-do-i-fix-unsupportedfilesystemexception-no-abstractfilesystem-for-scheme-null)
         - [How do I compile Gobblin against CDH?](#how-do-i-compile-gobblin-against-cdh)
         - [Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`](#resolve-gobblin-on-mr-exception-ioexception-not-all-tasks-running-in-mapper-attempt_id-completed-successfully)
-        - [Gradle Build Fails With `Cannot invoke method getURLs on null object`](#gradle-build-fails-with-cannot-invoke-method-getURLs-on-null-object)
+        - [Gradle Build Fails With `Cannot invoke method getURLs on null object`](#gradle-build-fails-with-cannot-invoke-method-geturls-on-null-object)
 - [Gradle](#gradle)
   - [Technical Questions](#technical-questions)
       - [How do I add a new external dependency?](#how-do-i-add-a-new-external-dependency)
