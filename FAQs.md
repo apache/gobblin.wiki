@@ -14,7 +14,7 @@ Table of Contents
         - [How do I fix `UnsupportedFileSystemException: No AbstractFileSystem for scheme: null`?](#how-do-i-fix-unsupportedfilesystemexception-no-abstractfilesystem-for-scheme-null)
         - [How do I compile Gobblin against CDH?](#how-do-i-compile-gobblin-against-cdh)
         - [Resolve Gobblin-on-MR Exception `IOException: Not all tasks running in mapper attempt_id completed successfully`](#resolve-gobblin-on-mr-exception-ioexception-not-all-tasks-running-in-mapper-attempt_id-completed-successfully)
-        - [Gradle Build Fails With `Cannot invoke method getURLs() on null object`](#gradle-build-fails-with-cannot-invoke-method-getURLs()-on-null-object)
+        - [Gradle Build Fails With `Cannot invoke method getURLs on null object`](#gradle-build-fails-with-cannot-invoke-method-getURLs-on-null-object)
 - [Gradle](#gradle)
   - [Technical Questions](#technical-questions)
       - [How do I add a new external dependency?](#how-do-i-add-a-new-external-dependency)
@@ -77,7 +77,7 @@ To fix this take the following steps:
 
 This exception usually just means that a Hadoop Map Task running Gobblin Tasks threw some exception. Unfortunately, the exception isn't truly indicative of the underlying problem, all it is really saying is that something went wrong in the Gobblin Task. Each Hadoop Map Task has its own log file and it is often easiest to look at the logs of the Map Task when debugging this problem. There are multiple ways to do this, but one of the easiest ways is to execute `yarn logs -applicationId <application ID> [OPTIONS]`
 
-##### Gradle Build Fails With `Cannot invoke method getURLs() on null object`
+##### Gradle Build Fails With `Cannot invoke method getURLs on null object`
 
 Add `-x test` to build the project without running the tests; this will make the exception go away. If one needs to run the tests then make sure [Java Cryptography Extension](https://en.wikipedia.org/wiki/Java_Cryptography_Extension) is installed.
 
