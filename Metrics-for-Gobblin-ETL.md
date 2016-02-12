@@ -32,6 +32,7 @@ Each construct in a Gobblin ETL run computes metrics regarding it's performance 
 * taskId: Gobblin generated id for the task that generated the metric.
 * construct: construct type that generated the metric (e.g. extractor, converter, etc.)
 * class: specific class of the construct that generated the metric.
+* finalMetricReport: metrics are emitted regularly. Sometimes it is useful to select only the last report from each context. To aid with this, some reporters will add this tag with value "true" only to the final report from a metric context.
 
 This is the list of operational metrics implemented by default, grouped by construct.
 
