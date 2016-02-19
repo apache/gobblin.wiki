@@ -14,7 +14,7 @@ The following code excerpt shows the functionality of Gobblin Metrics.
 // ========================================
 
 // Create a Metric context with a Tag
-MetricContext context = MetricContext.builder("MyMetricContext").addTag(new Tag<Int>("key", value)).build();
+MetricContext context = MetricContext.builder("MyMetricContext").addTag(new Tag<Integer>("key", value)).build();
 // Create a child metric context. It will automatically inherit tags from parent.
 // All metrics in the child context will be auto-aggregated in the parent context.
 MetricContext childContext = context.childBuilder("childContext").build();
@@ -24,27 +24,26 @@ MetricContext childContext = context.childBuilder("childContext").build();
 // ========================================
 
 // Create a reporter for metrics. This reporter will write metrics to STDOUT.
-ScheduledReporter metricReporter = OutputStreamReporter.forContext(context).build();
-// Start the metric reporter, scheduled to report every 10 seconds.
-metricReporter.start(10, TimeUnit.SECONDS);
+OutputStreamReporter.Factory.newBuilder().build(new Properties());
+// Start all metric reporters.
+RootMetricContext.get().startReporting();
 
 // Create a counter.
 Counter counter = childContext.counter("my.counter.name");
 // Increase the counter. The next time metrics are reported, "my.counter.name" will be reported as 1.
-counter.inc()
+counter.inc();
 
 // ========================================
 // EVENTS
 // ========================================
 
-// Create an reporter for events. This reporter will write events to STDOUT. 
+// Create an reporter for events. This reporter will write events to STDOUT.
 ScheduledReporter eventReporter = OutputStreamEventReporter.forContext(context).build();
-// Start the event reporter, scheduled to flush events every 10 seconds.
-eventReporter.start(10, TimeUnit.SECONDS);
+eventReporter.start();
 
 // Create an event submitter, can include default metadata.
 EventSubmitter eventSubmitter = new EventSubmitter.Builder(context, "events.namespace").addMetadata("metadataKey", "value").build();
-// Submit an event. Its metadata will contain all tags in context, all metadata in eventSubmitter, 
+// Submit an event. Its metadata will contain all tags in context, all metadata in eventSubmitter,
 // and any additional metadata specified in the call.
 // This event will be displayed the next time the event reporter flushes.
 eventSubmitter.submit("EventName", "additionalMetadataKey", "value");
