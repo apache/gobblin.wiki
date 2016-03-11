@@ -1,3 +1,5 @@
+THIS WIKI HAS BEEN DEPRECATED, FOR UP TO DATE DOCUMENTATION CHECK: http://gobblin.readthedocs.org/en/latest/
+
 <p align="center"><img src=https://github.com/linkedin/gobblin/wiki/images/Gobblin-black.png alt="Gobblin Image" height="200"></p>
 
 Over the years, LinkedIn's data infrastructure team built custom solutions for ingesting diverse data entities into our Hadoop eco-system. At one point, we were running 15 types of ingestion pipelines which created significant data quality, metadata management, development, and operation challenges.
