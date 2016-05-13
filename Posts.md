@@ -1,1 +1,3 @@
-* [Gobblin Metrics: next generation instrumentation for applications](https://github.com/linkedin/gobblin/wiki/Gobblin-Metrics:-next-generation-instrumentation-for-applications)
+The contents of this page have been migrated to http://gobblin.readthedocs.io/en/latest/project/Posts/
+
+Happy Gobble-ing!
