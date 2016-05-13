@@ -1,4 +1,3 @@
-Metrics Collection Basics
------------------
+The contents of this page have been migrated to http://gobblin.readthedocs.io/en/latest/developer-guide/Monitoring-Design/
 
-Please refer to [Gobblin Metrics Architecture](https://github.com/linkedin/gobblin/wiki/Gobblin%20Metrics%20Architecture) section.
+Happy Gobble-ing!
